@@ -1,0 +1,80 @@
+---
+// «О нас»: коротко о компании, основатель, контакты.
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import '../../styles/tokens.css';
+import '../../styles/grain.css';
+import '../../styles/home.css';
+const ld = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  url: 'https://7expeditions.com/about/',
+  mainEntity: { '@id': 'https://7expeditions.com/#org' },
+  about: {
+    '@type': 'Person', '@id': 'https://7expeditions.com/#vadim', name: 'Вадим Рубинов', alternateName: 'Vadim Rubinov',
+    jobTitle: 'Основатель 7 Expeditions', homeLocation: { '@type': 'Place', name: 'Ванкувер, Канада' },
+  },
+}, null, 2);
+---
+<Base charset="UTF-8">
+<Fragment slot="head">
+<title>О нас. Вадим Рубинов, основатель | 7 Expeditions</title>
+<meta name="description" content="7 Expeditions: экспедиции по Канаде и за её пределами под одну компанию. Ванкувер, с 2009 года. Основатель Вадим Рубинов.">
+<link rel="canonical" href="https://7expeditions.com/about/">
+<meta property="og:site_name" content="7 Expeditions">
+<meta property="og:title" content="О нас | 7 Expeditions">
+<meta property="og:description" content="Ванкувер, с 2009 года. Основатель Вадим Рубинов.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://7expeditions.com/about/">
+<meta property="og:image" content="https://7expeditions.com/og-home.jpg">
+<meta property="og:locale" content="ru_RU">
+</Fragment>
+<Fragment slot="head-end">
+<script type="application/ld+json" is:inline set:html={'\n' + ld}></script>
+</Fragment>
+
+<div class="band band-top fixed-ui dark" aria-hidden="true"></div>
+<a class="logo fixed-ui dark" href="/" aria-label="7 Expeditions — на главную"><span class="w1">СЕМЬ&nbsp;</span><span class="w2">ЭКСПЕДИЦИЙ</span></a>
+
+<main class="about">
+  <section class="service" aria-label="О нас">
+    <h1>О нас</h1>
+    <p>Ванкувер, с 2009 года. Создаем экспедиции в Канаде и за её пределами под одну компанию: семью, друзей, партнёров. Трофейная рыбалка, хелиски, большие маршруты. За каждой стоят месяцы подготовки, поэтому проводим лишь несколько каждый год.</p>
+  </section>
+
+  <section class="founder" aria-label="Основатель">
+    <div class="founder-pic"><Pic pic={{ src: '/about/img/vadim.jpg', alt: 'Вадим Рубинов в лодке с чавычей' }} sizes="(max-width:768px) 100vw, 34rem" /></div>
+    <div class="founder-txt">
+      <h2>Вадим Рубинов</h2>
+      <p class="role">Основатель</p>
+      <p>Родился в Сибири, вырос в Ленинграде. С детства в горах: школьные походы, затем серьёзные лыжные маршруты. Армейскую службу проходил в ВДВ.</p>
+      <p>По образованию геофизик-ядерщик, по призванию горнолыжный тренер. В 2009 переехал в Ванкувер и создал компанию. Так хобби превратилось в дело жизни.</p>
+    </div>
+  </section>
+
+  <section class="contact" aria-label="Контакт">
+    <nav class="contact-links">
+      <a href="https://wa.me/17788553539">WhatsApp</a>
+      <a href="https://t.me/VadimRubinov">Telegram</a>
+      <a class="mail" href="mailto:explore@7expeditions.com">explore@7expeditions.com</a>
+    </nav>
+  </section>
+  <footer>
+    <div>© 7 Expeditions, 2009-2026</div>
+    <div class="place">Vancouver, Canada</div>
+  </footer>
+</main>
+<style is:global>
+.about .service{padding-top:clamp(8rem,22svh,12rem);padding-bottom:clamp(3rem,8svh,5rem)}
+.founder{display:grid;grid-template-columns:minmax(0,34rem) minmax(0,30rem);gap:clamp(2rem,5vw,4.5rem);
+  justify-content:center;align-items:center;padding:0 var(--g) clamp(3rem,8svh,5rem)}
+.founder-pic img{display:block;width:100%;height:auto}
+.founder-txt{color:#4A4338}
+.founder-txt h2{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.08em;
+  font-size:clamp(1.1rem,1.4vw,1.35rem);line-height:1.5;-webkit-text-stroke:.3px currentColor}
+.founder-txt .role{font-family:var(--body);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--umber);margin:.5rem 0 1.6rem}
+.founder-txt p{font-family:var(--display);font-size:clamp(1rem,1.2vw,1.0625rem);line-height:1.75}
+.founder-txt p+p{margin-top:1rem}
+@media(max-width:768px){.founder{grid-template-columns:1fr;padding-left:0;padding-right:0}.founder-txt{padding:0 var(--g)}}
+</style>
+</Base>

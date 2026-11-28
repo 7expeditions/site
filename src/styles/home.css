@@ -28,6 +28,9 @@ body{background:var(--bg);color:var(--char);font-family:var(--body);
 .service h1{font-family:var(--display);font-weight:400;max-width:52rem;margin:0 auto;
   text-transform:uppercase;letter-spacing:.08em;color:#4A4338;-webkit-text-stroke:.3px currentColor;
   font-size:clamp(1.1rem,1.4vw,1.35rem);line-height:1.5;text-wrap:balance}
+.service .more{margin-top:clamp(1.6rem,3.5vh,2.2rem);font-family:var(--body);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase}
+.service .more a{color:inherit;text-decoration:none;padding-bottom:.45rem;border-bottom:1px solid var(--line);transition:border-color .4s}
+.service .more a:hover,.service .more a:focus-visible{border-color:var(--char);outline:none}
 .service p{margin:clamp(1.8rem,4vh,2.6rem) auto 0;max-width:44rem;
   font-family:var(--display);font-weight:400;color:#4A4338;
   font-size:clamp(1rem,1.2vw,1.0625rem);line-height:1.75}
@@ -74,11 +77,6 @@ body{background:var(--bg);color:var(--char);font-family:var(--body);
   font-size:clamp(1.25rem,2vw,2rem);line-height:1.3}
 .screen-rule{display:block;width:44px;height:1px;background:currentColor;opacity:.7;margin:1.1rem 0 1rem}
 .screen-note{font-family:var(--body);font-weight:400;font-size:.9rem;line-height:1.6;letter-spacing:.02em;opacity:.85}
-/* Примеры поездок: ссылки на страницы без дат и цен. */
-.screen-links{display:flex;flex-wrap:wrap;gap:.5rem 1.8rem;margin-top:1.3rem}
-.screen-links a{color:inherit;text-decoration:none;font-family:var(--body);font-size:.72rem;letter-spacing:.26em;
-  text-transform:uppercase;padding-bottom:.4rem;border-bottom:1px solid rgba(241,237,228,.55);transition:border-color .4s}
-.screen-links a:hover,.screen-links a:focus-visible{border-color:currentColor;outline:none}
 
 /* Стрелка вниз — на следующий экран. */
 .next{position:absolute;left:50%;bottom:30px;z-index:1;width:30px;height:30px;margin-left:-15px;opacity:.75;transition:opacity .4s}

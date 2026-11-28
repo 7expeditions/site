@@ -6,17 +6,14 @@ import '../styles/grain.css';
 import '../styles/home.css';
 import ld from '../data/home.jsonld?raw';
 const screen = '100vw';
-// Три экрана «что мы делаем». note — одна строка факта, links — примеры поездок без дат и цен.
-// Нет note или links — на экране только заголовок.
+// Три экрана «что мы делаем». note — одна строка факта под заголовком.
 const screens = [
   { title: 'Трофейная рыбалка', note: 'Белый осётр Фрейзера, лосось у Тофино, синий тунец у Кейп-Кода.',
-    links: [
-      { href: '/expeditions/bc-canada-sturgeon-salmon/', text: 'Осётр и лосось' },
-      { href: '/expeditions/northeast-us-tuna-chinook/', text: 'Тунец и чавыча' },
-    ],
-    pic: { src: '/assets/tile-fishing.jpg', alt: 'Группа рыболовов с трофейным белым осетром в реке Фрейзер, Британская Колумбия' } },
-  { title: 'Хелиски', pic: { src: '/assets/tile-heliski.jpg', alt: 'Вертолёт над заснеженным хребтом, лыжник на гребне перед спуском' } },
-  { title: 'Экспедиции', pic: { src: '/assets/tile-expeditions.jpg', alt: 'Палаточный лагерь экспедиции на берегу океана с чёрным вулканическим песком' } },
+    pic: { src: '/assets/tile-fishing.jpg', m: '/assets/tile-fishing-m.jpg', pos: '50% 60%', alt: 'Компания с трофейным белым осетром на мелководье реки Фрейзер, Британская Колумбия' } },
+  { title: 'Хелиски', note: 'Британская Колумбия, Аляска, Исландия. Свой вертолёт, горные гиды, лодж в горах.',
+    pic: { src: '/assets/tile-heliski.jpg', alt: 'Вертолёт над заснеженным хребтом, лыжник на гребне перед спуском' } },
+  { title: 'Экспедиции', note: 'Маршруты под одну компанию по Канаде и за её пределами: вертолёты, снегоходы, рафтинг, удалённые лагеря.',
+    pic: { src: '/assets/tile-expeditions.jpg', alt: 'Палаточный лагерь экспедиции на берегу океана с чёрным вулканическим песком' } },
 ];
 ---
 <Base charset="UTF-8">
@@ -65,9 +62,8 @@ const screens = [
     <Pic pic={s.pic} sizes={screen} />
     <div class="screen-txt">
       <h2 class="screen-title">{s.title}</h2>
-      {(s.note || s.links) && <span class="screen-rule" aria-hidden="true"></span>}
-      {s.note && <p class="screen-note">{s.note}</p>}
-      {s.links && <p class="screen-links">{s.links.map(l => <a href={l.href}>{l.text}</a>)}</p>}
+      <span class="screen-rule" aria-hidden="true"></span>
+      <p class="screen-note">{s.note}</p>
     </div>
     <a class="next" href={`#s${i + 2}`} aria-label="Дальше"></a>
   </section>
@@ -77,6 +73,7 @@ const screens = [
 <section class="service reveal" aria-label="Кто мы">
   <h1>С 2009 года создаем экспедиции в Канаде и за её пределами</h1>
   <p>За каждой стоят месяцы подготовки, поэтому наша команда проводит лишь несколько каждый год. Мы разрабатываем каждую экспедицию под ваш график, стандарты и стиль. От сезонных рекомендаций и брони лучших локаций до организации ВИП-лагерей, индивидуальной логистики, разрешений, личных шеф-поваров и эксклюзивных возможностей.</p>
+  <p class="more"><a href="/about/">О нас</a></p>
 </section>
 
 <section class="contact" aria-label="Контакт">
