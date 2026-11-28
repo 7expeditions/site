@@ -18,8 +18,8 @@ const ld = JSON.stringify({
 ---
 <Base charset="UTF-8">
 <Fragment slot="head">
-<title>О нас. Вадим Рубинов, основатель | 7 Expeditions</title>
-<meta name="description" content="7 Expeditions: экспедиции по Канаде и за её пределами под одну компанию. Ванкувер, с 2009 года. Основатель Вадим Рубинов.">
+<title>7 Expeditions и Вадим Рубинов: о нас</title>
+<meta name="description" content="7 Expeditions, Ванкувер, с 2009 года: трофейная рыбалка, хелиски и экспедиции по Северной Америке для русскоязычных групп. Основатель Вадим Рубинов.">
 <link rel="canonical" href="https://7expeditions.com/about/">
 <meta property="og:site_name" content="7 Expeditions">
 <meta property="og:title" content="О нас | 7 Expeditions">
@@ -39,7 +39,9 @@ const ld = JSON.stringify({
 <main class="about">
   <section class="service" aria-label="О нас">
     <h1>О нас</h1>
-    <p>Ванкувер, с 2009 года. Создаем экспедиции в Канаде и за её пределами под одну компанию: семью, друзей, партнёров. Трофейная рыбалка, хелиски, большие маршруты. За каждой стоят месяцы подготовки, поэтому проводим лишь несколько каждый год.</p>
+    <p>7 Expeditions работает в Ванкувере с 2009 года. Мы устраиваем трофейную рыбалку, хелиски и экспедиции в Северной Америке и за её пределами для русскоязычных семей, компаний друзей и деловых партнёров.</p>
+    <p>За каждой экспедицией стоят месяцы подготовки, поэтому в год их всего несколько. Об этом и число в нашем названии.</p>
+    <p>Готовых туров мы не продаём. Обычно к нам приходят по рекомендации тех, кто уже ездил с нами, и всё начинается с разговора: кто едет, куда и зачем.</p>
   </section>
 
   <section class="founder" aria-label="Основатель">
@@ -47,11 +49,12 @@ const ld = JSON.stringify({
     <div class="founder-txt">
       <h2>Вадим Рубинов</h2>
       <p class="role">Основатель</p>
-      <p>Родился в Сибири, вырос в Ленинграде. С детства в горах: школьные походы, затем серьёзные лыжные маршруты. Армейскую службу проходил в ВДВ.</p>
-      <p>По образованию геофизик-ядерщик, по призванию горнолыжный тренер. В 2009 переехал в Ванкувер и создал компанию. Так хобби превратилось в дело жизни.</p>
+      <p>Родился в Сибири, вырос в Ленинграде. С детства в горах: сначала школьные походы, потом серьёзные лыжные маршруты. Служил в ВДВ.</p>
+      <p>По образованию геофизик-ядерщик, по призванию горнолыжный тренер. В 2009 году переехал в Ванкувер и основал 7 Expeditions.</p>
     </div>
   </section>
 
+  <p class="door">Пишите Вадиму напрямую, он отвечает сам.</p>
   <section class="contact" aria-label="Контакт">
     <nav class="contact-links">
       <a href="https://wa.me/17788553539">WhatsApp</a>
@@ -75,6 +78,9 @@ const ld = JSON.stringify({
 .founder-txt .role{font-family:var(--body);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--umber);margin:.5rem 0 1.6rem}
 .founder-txt p{font-family:var(--display);font-size:clamp(1rem,1.2vw,1.0625rem);line-height:1.75}
 .founder-txt p+p{margin-top:1rem}
+.about .service p+p{margin-top:1.1rem}
+.door{text-align:center;padding:0 var(--g);font-family:var(--display);color:#4A4338;font-size:clamp(1rem,1.2vw,1.0625rem);line-height:1.75}
+.about .contact{padding-top:clamp(1.6rem,4svh,2.4rem)}
 @media(max-width:768px){.founder{grid-template-columns:1fr;padding-left:0;padding-right:0}.founder-txt{padding:0 var(--g)}}
 </style>
 </Base>

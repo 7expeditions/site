@@ -58,7 +58,7 @@ body{background:var(--bg);color:var(--char);font-family:var(--body);
 @media(min-width:769px){.dock{top:40px;right:64px;line-height:22px}}
 @media(max-width:768px){
   .logo{left:24px}
-  .dock{left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));justify-content:center;gap:2.2rem}
+  .dock{left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));justify-content:center;gap:3rem}
   .band-top{height:80px}
   .band-bottom{display:block;bottom:0;height:calc(58px + env(safe-area-inset-bottom))}
 }
@@ -70,7 +70,7 @@ body{background:var(--bg);color:var(--char);font-family:var(--body);
 .screen::before{content:"";position:absolute;left:0;right:0;top:0;height:32%;z-index:1;pointer-events:none;
   background:linear-gradient(to bottom, rgba(24,20,15,.45), rgba(24,20,15,0))}
 .screen::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(to top, rgba(24,20,15,.38), rgba(24,20,15,.08) 55%)}
+  background:linear-gradient(to top, rgba(24,20,15,.6), rgba(24,20,15,.34) 26%, rgba(24,20,15,.08) 55%)}
 .screen-txt{position:absolute;left:64px;bottom:72px;z-index:1;max-width:30rem;color:var(--ivory);
   text-shadow:0 0 3px rgba(24,20,15,.55),0 2px 20px rgba(24,20,15,.6)}
 .screen-title{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.2em;
@@ -87,6 +87,8 @@ body{background:var(--bg);color:var(--char);font-family:var(--body);
 
 @media(max-width:768px){
   .screen-txt{left:24px;right:24px;bottom:112px}
+  /* На телефоне текст занимает больше высоты кадра: затемнение низа плотнее и выше. */
+  .screen::after{background:linear-gradient(to top, rgba(24,20,15,.74), rgba(24,20,15,.6) 30%, rgba(24,20,15,.1) 60%)}
   .hero .shot{bottom:112px}
   .next{bottom:62px}
 }
