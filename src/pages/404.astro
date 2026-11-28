@@ -1,0 +1,35 @@
+---
+// Страница ошибки в общем стиле: название, одна строка, выход на главную и контакты.
+import Base from '../layouts/Base.astro';
+import '../styles/tokens.css';
+import '../styles/grain.css';
+import '../styles/home.css';
+---
+<Base charset="UTF-8">
+<Fragment slot="head">
+<title>Страница не найдена | 7 Expeditions</title>
+<meta name="robots" content="noindex">
+</Fragment>
+<a class="logo fixed-ui dark" href="/" aria-label="7 Expeditions — на главную"><span class="w1">СЕМЬ&nbsp;</span><span class="w2">ЭКСПЕДИЦИЙ</span></a>
+<div class="last">
+<section class="service" aria-label="Страница не найдена">
+  <h1>Такой страницы нет</h1>
+  <p><a class="home-link" href="/">На главную</a></p>
+</section>
+<section class="contact" aria-label="Контакт">
+  <nav class="contact-links">
+    <a href="https://wa.me/17788553539">WhatsApp</a>
+    <a href="https://t.me/VadimRubinov">Telegram</a>
+    <a class="mail" href="mailto:explore@7expeditions.com">explore@7expeditions.com</a>
+  </nav>
+</section>
+<footer>
+  <div>© 7 Expeditions, 2009-2026</div>
+  <div class="place">Vancouver, Canada</div>
+</footer>
+</div>
+<style>
+.home-link{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.home-link:hover{border-color:var(--char)}
+</style>
+</Base>
