@@ -10,10 +10,10 @@ og:
 blocks:
 - type: cover
   pic:
-    src: /expeditions/arnhem-land-barramundi-2027/img/barra-cover.jpg
-    alt: Улыбающийся мужчина в соломенной шляпе держит крупную баррамунди на борту лодки у мангровых зарослей, Арнем-Ленд
+    src: /expeditions/arnhem-land-barramundi-2027/img/cover-poate.jpg
     m: /expeditions/arnhem-land-barramundi-2027/img/m/barra-cover.jpg
-    pos: 50% 30%
+    alt: Два рыболова держат крупную баррамунди 112 см на борту лодки на реке, Арнем-Ленд
+    pos: 50% 0%
     mpos: 50% 50%
   title: За баррамунди в Арнем-Ленд
   sub: Север Австралии
