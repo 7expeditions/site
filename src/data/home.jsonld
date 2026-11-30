@@ -23,7 +23,7 @@
     {
       "@type": "Organization",
       "@id": "https://7expeditions.com/#org",
-      "name": "7 Expeditions",
+      "name": "Семь экспедиций",
       "url": "https://7expeditions.com/",
       "foundingDate": "2009",
       "location": {
@@ -58,8 +58,9 @@
         "en"
       ],
       "alternateName": [
-        "Семь экспедиций",
-        "7Expeditions"
+        "7 Expeditions",
+        "7Expeditions",
+        "7expeditions"
       ],
       "founder": {
         "@id": "https://7expeditions.com/#vadim"
