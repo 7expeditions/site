@@ -71,7 +71,7 @@ blocks:
   pic:
     src: /expeditions/arnhem-land-barramundi-2027/img/hotel-marriott.jpg
     alt: Фасад отеля Courtyard by Marriott Darwin вечером, внизу у входа вывеска с надписью Courtyard by Marriott
-    m: /expeditions/arnhem-land-barramundi-2027/img/m/hotel-marriott.jpg
+    m: /expeditions/arnhem-land-barramundi-2027/img/m/hotel-marriott-v2.jpg
   mods:
   - fit
   cap: Courtyard by Marriott Darwin, Смит-стрит.
