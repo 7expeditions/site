@@ -11,8 +11,8 @@ blocks:
 - type: cover
   pic:
     src: /expeditions/arnhem-land-barramundi-2027/img/cover-poate.jpg
-    m: /expeditions/arnhem-land-barramundi-2027/img/m/barra-cover.jpg
-    alt: Рыболов с крупной баррамунди на борту лодки на реке, Арнем-Ленд
+    m: /expeditions/arnhem-land-barramundi-2027/img/m/barra-cover-poate.jpg
+    alt: Двое рыболовов с крупной баррамунди на борту лодки под синим небом, Арнем-Ленд
     pos: 50% 0%
     mpos: 50% 50%
   title: За баррамунди в Арнем-Ленд
