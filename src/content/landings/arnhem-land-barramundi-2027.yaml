@@ -66,15 +66,15 @@ blocks:
   w: Прилёт в Дарвин
   paras:
   - 'Прилетаем в Дарвин и ночуем в городе: чартер в Манингриду завтра около 07:00. Снасти Shimano выдаёт лодж, потерянное или сломанное заменяет.'
-  stay: <b>Ночь.</b> Дарвин
+  stay: <b>Ночь.</b> Courtyard by Marriott Darwin
 - type: photo
   pic:
-    src: /expeditions/arnhem-land-barramundi-2027/img/lodge.jpg
-    alt: Палаточный домик с зелёной крышей и деревянной террасой среди кустов и деревьев, Arnhem Land Barramundi Lodge
-    m: /expeditions/arnhem-land-barramundi-2027/img/m/lodge.jpg
+    src: /expeditions/arnhem-land-barramundi-2027/img/hotel-marriott.jpg
+    alt: Фасад отеля Courtyard by Marriott Darwin вечером, внизу у входа вывеска с надписью Courtyard by Marriott
+    m: /expeditions/arnhem-land-barramundi-2027/img/m/hotel-marriott.jpg
   mods:
   - fit
-  cap: Домик Arnhem Land Barramundi Lodge с террасой.
+  cap: Courtyard by Marriott Darwin, Смит-стрит.
 - type: day
   d: День 2 · 26 апреля, пн
   w: Чартер в Манингриду, рыбалка
@@ -82,14 +82,18 @@ blocks:
   - 'Чартер вылетает из Дарвина около 07:00, около 08:00 мы в Манингриде, за 300&nbsp;км. Заезжаем не в лодж, а сразу на рыбалку: багаж отвезут без нас. Это первый из пяти дней рыбалки.'
   - 'Вечером заселяемся в лодж, он стоит на краю плато, в 20 км от посёлка. Разрешения на въезд и на рыбалку оформляет лодж.'
   stay: <b>Ночь.</b> Arnhem Land Barramundi Lodge
-- type: photo
-  pic:
-    src: /expeditions/arnhem-land-barramundi-2027/img/suite.jpg
+- type: trio
+  pics:
+  - src: /expeditions/arnhem-land-barramundi-2027/img/lodge.jpg
+    alt: Палаточный домик с зелёной крышей и деревянной террасой среди кустов и деревьев, Arnhem Land Barramundi Lodge
+    m: /expeditions/arnhem-land-barramundi-2027/img/m/lodge.jpg
+  - src: /expeditions/arnhem-land-barramundi-2027/img/suite.jpg
     alt: 'Номер в палаточном домике: большая кровать с белым бельём, две лампы, кондиционер на стене, Arnhem Land Barramundi Lodge'
     m: /expeditions/arnhem-land-barramundi-2027/img/m/suite.jpg
-  mods:
-  - fit
-  cap: Номер в Arnhem Land Barramundi Lodge.
+  - src: /expeditions/arnhem-land-barramundi-2027/img/dish.jpg
+    alt: Запечённая красная рыба целиком с лаймом, лимоном и зеленью на белой тарелке, Arnhem Land Barramundi Lodge
+    m: /expeditions/arnhem-land-barramundi-2027/img/m/dish.jpg
+  cap: Домик, номер и ужин от шефа. Arnhem Land Barramundi Lodge.
 - type: day
   d: Дни 3–6 · 27–30 апреля, вт–пт
   w: Рыбалка на баррамунди
@@ -97,18 +101,22 @@ blocks:
   - 'Незадолго до семи автобус лоджа везёт к лодкам в Манингриду, к половине восьмого мы на воде. Ловим на реках Liverpool, Tomkinson, Mann и Goomadeer и в устьях: у впадения ручьёв, на каменистых перекатах, у коряг. Всё время в лодке. Обед берём с собой из лоджа.'
   - Около четырёх возвращаемся, в лодже мы к половине пятого. Ужин в лодже. Баррамунди длиннее 80&nbsp;см гиды отпускают, вывозить рыбу из Манингриды нельзя.
   stay: <b>Ночь.</b> Arnhem Land Barramundi Lodge
-- type: trio
-  pics:
-  - src: /expeditions/arnhem-land-barramundi-2027/img/river-boat.jpg
+- type: photo
+  pic:
+    src: /expeditions/arnhem-land-barramundi-2027/img/river-boat.jpg
     alt: Белая лодка с рыболовами у зелёной стены мангров на реке, Арнем-Ленд
     m: /expeditions/arnhem-land-barramundi-2027/img/m/river-boat.jpg
-  - src: /expeditions/arnhem-land-barramundi-2027/img/barra-robbo.jpg
+  mods:
+  - fit
+  cap: Лодка на реке. Арнем-Ленд.
+- type: photo
+  pic:
+    src: /expeditions/arnhem-land-barramundi-2027/img/barra-robbo.jpg
     alt: Мужчина в бейсболке держит на борту лодки очень крупную баррамунди, Арнем-Ленд
     m: /expeditions/arnhem-land-barramundi-2027/img/m/barra-robbo.jpg
-  - src: /expeditions/arnhem-land-barramundi-2027/img/dish.jpg
-    alt: Запечённая красная рыба целиком с лаймом, лимоном и зеленью на белой тарелке, Arnhem Land Barramundi Lodge
-    m: /expeditions/arnhem-land-barramundi-2027/img/m/dish.jpg
-  cap: Лодка на реке. Баррамунди. Ужин от шефа.
+  mods:
+  - fit
+  cap: Баррамунди. Арнем-Ленд.
 - type: day
   d: День 7 · 1 мая, сб
   w: Чартер в Дарвин, вылет домой
