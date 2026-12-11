@@ -49,6 +49,15 @@ body{background:var(--bg);color:var(--char);font-family:var(--body);
   text-transform:uppercase;padding-bottom:.4rem;border-bottom:1px solid transparent;transition:border-color .4s}
 .dock a:hover,.dock a:focus-visible{border-color:currentColor;outline:none}
 .dock.off{opacity:0;visibility:hidden}
+/* Меню разделов: строка вверху по центру; на узком экране — ссылка «Меню» к списку разделов внизу страницы. */
+.menu{top:40px;left:50%;transform:translateX(-50%);display:flex;gap:1.6rem;line-height:22px;white-space:nowrap}
+.menu a{color:inherit;text-decoration:none;font-family:var(--body);font-size:.72rem;letter-spacing:.3em;
+  text-transform:uppercase;padding-bottom:.4rem;border-bottom:1px solid transparent;transition:border-color .4s}
+.menu a:hover,.menu a:focus-visible{border-color:currentColor;outline:none}
+.menu-jump{display:none}
+@media(max-width:1239px){.menu-item{display:none}.menu-jump{display:block}}
+@media(max-width:768px){.menu{left:auto;right:24px;transform:none}}
+.screen-title a{color:inherit;text-decoration:none}
 /* Подложка цвета страницы под лого и контактами — только над светлым фоном, чтобы текст не наезжал. */
 .band{left:0;right:0;z-index:9;background:var(--bg);opacity:0;pointer-events:none}
 .band.dark{opacity:1}
@@ -94,7 +103,7 @@ body{background:var(--bg);color:var(--char);font-family:var(--body);
   .next{bottom:62px}
 }
 
-/* Простой список перенесённых страниц русского раздела (public/, адрес = имя папки). */
+/* Список разделов внизу страницы (якорь #menu). */
 .pages{display:flex;flex-direction:column;align-items:center;gap:.9rem;padding:0 var(--g)}
 .pages a{color:var(--char);font-size:.95rem;text-underline-offset:.25em;text-decoration-color:var(--line)}
 .pages a:hover,.pages a:focus-visible{text-decoration-color:var(--char);outline:none}

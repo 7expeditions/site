@@ -2,6 +2,7 @@
 // «О нас»: коротко о компании, основатель, контакты.
 import Base from '../../layouts/Base.astro';
 import Pic from '../../components/Pic.astro';
+import SiteMenu from '../../components/SiteMenu.astro';
 import '../../styles/tokens.css';
 import '../../styles/grain.css';
 import '../../styles/home.css';
@@ -36,13 +37,14 @@ const ld = JSON.stringify({
 
 <div class="band band-top fixed-ui dark" aria-hidden="true"></div>
 <a class="logo fixed-ui dark" href="/" aria-label="Семь экспедиций — на главную"><span class="w1">СЕМЬ&nbsp;</span><span class="w2">ЭКСПЕДИЦИЙ</span></a>
+<SiteMenu place="top" dark />
 
 <main class="about">
   <section class="service" aria-label="О нас">
     <h1>О нас</h1>
     <p>«Семь экспедиций» работает в Ванкувере с 2009 года. Мы устраиваем трофейную рыбалку, хелиски и экспедиции в Северной Америке и за её пределами для русскоязычных семей, компаний друзей и деловых партнёров.</p>
     <p>За каждой экспедицией стоят месяцы подготовки, поэтому в год их всего несколько. Об этом и число в нашем названии.</p>
-    <p>Готовых туров мы не продаём. Обычно к нам приходят по рекомендации тех, кто уже ездил с нами, и всё начинается с разговора: кто едет, куда и зачем.</p>
+    <p>Обычно к нам приходят по рекомендации тех, кто уже с нами ездил. Всё начинается с разговора: кто едет, куда и зачем. А дальше мы собираем поездку под эту компанию.</p>
   </section>
 
   <section class="founder" aria-label="Основатель">
@@ -55,6 +57,7 @@ const ld = JSON.stringify({
     </div>
   </section>
 
+  <SiteMenu place="list" />
   <p class="door">Пишите Вадиму напрямую, он отвечает сам.</p>
   <section class="contact" aria-label="Контакт">
     <nav class="contact-links">

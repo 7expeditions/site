@@ -5,7 +5,7 @@
 Репозиторий = живой сайт: пуш в main автоматически выкладывается на Render.
 
 ## Что это за сайт
-Сайт тур-компании: главная, раздел «Рыбалка», лендинги туров в /expeditions/. Машинный слой (JSON-LD, meta, alt) держать в порядке: по нему сайт находят поиск и ИИ.
+Сайт тур-компании. Структура (владелец, 11.12.2026): главная, разделы «Рыбалка» /rybalka/, «Хели-ски» /heli-ski/, «Экспедиции» /expeditions/, «Статьи» /stati/ (в нём «Частые вопросы» /voprosy/), «О нас» /about/. Меню из этих пяти пунктов одно на всех открытых страницах: на главной и «О нас» — `src/components/SiteMenu.astro`, на белых страницах — `SECTIONS` в `tools/ru/build.py`; менять в обоих местах. Два вида: тёмный (главная, «О нас», страницы под группы) и белый «Репортаж» (всё, что под поиск). Страницы под группы `/expeditions/<адрес>/` закрыты от поиска и в меню не входят. Откат к виду до структуры: ветка `backup/pre-struktura-2026-12-11`. Машинный слой (JSON-LD, meta, alt) держать в порядке: по нему сайт находят поиск и ИИ.
 
 ## Устройство (Astro, статическая сборка)
 - Сборка: `npm ci && npm run build` → папка `dist/`. Render публикует `dist/`. Проверка локально: `npm run build`, затем `npx astro preview`.
@@ -23,9 +23,9 @@
   - Предупреждение (не ошибка): «на странице N заглушек вместо фото», если остались блоки `placeholder`.
   - Правила абзацев и шапки — `src/lib/rules.ts`. Четыре прежних лендинга (список `LEGACY` там же) по ним получают предупреждение, а не ошибку, пока их тексты не переделаны.
 - Примеры для агента: `src/content/examples/example-min.yaml` (одно место, шесть дней, только необходимое) и `example-max.yaml` (три места, девять дней, все виды блоков). Порядок блоков в них и есть образец: обложка, анонс по дням, карта, «Почему именно сюда», «Программа». Сборка проверяет их теми же правилами и удаляет из `dist`; посмотреть: `KEEP_EXAMPLES=1 npm run build`, страницы `/x-examples/<имя>/`.
-- Главная, «Рыбалка», каталог: `src/pages/index.astro`, `fishing/index.astro`, `catalogue/index.astro`; JSON-LD главной — `src/data/home.jsonld`, таблица каталога — `src/data/catalogue.html`.
+- Главная, «О нас», каталог: `src/pages/index.astro`, `about/index.astro`, `catalogue/index.astro`; `fishing/index.astro` — переадресация прежнего адреса на /rybalka/; JSON-LD главной — `src/data/home.jsonld`, таблица каталога — `src/data/catalogue.html`.
 - Фото: `src/media/` повторяет адреса сайта (`src/media/expeditions/<адрес>/img/...` = `/expeditions/<адрес>/img/...`). В YAML пишется прежний адрес. Astro делает webp нескольких ширин (srcset); `m` — отдельный кадр для вертикального экрана, `pos`/`mpos` — точка кадра. Оригиналы копируются в `dist` по тем же адресам (og:image, «открыть карту крупно»).
-- Страницы поездок и статьи вне шаблона (закрыты от поиска `noindex, nofollow`): страницы `public/<адрес>/index.html` (avtorskie-tury — главная раздела, osetr-na-den, freyzer-tofino, heli-ski, belyy-osetr, chto-takoe-heli-ski), их фото, стили и шрифт — `public/avtorskie-tury/img` и `assets`. Собираются из текстов: `python3 tools/ru/build.py` (тексты — `tools/ru/content/`); правила раздела — `tools/ru/README.md`. Эти `index.html` руками не править. Список ссылок на них — `nav.pages` на главной.
+- Белые страницы вне шаблона (закрыты от поиска `noindex, nofollow`): `public/<адрес>/index.html` (rybalka, expeditions, stati — разделы; osetr-na-den, freyzer-tofino, heli-ski — поездки; belyy-osetr, chto-takoe-heli-ski, voprosy — статьи; avtorskie-tury — страница «Канада»), их фото, стили и шрифт — `public/avtorskie-tury/img` и `assets`. Собираются из текстов: `python3 tools/ru/build.py` (тексты — `tools/ru/content/`); правила раздела — `tools/ru/README.md`. Эти `index.html` руками не править. `public/expeditions/index.html` — страница раздела «Экспедиции» из того же сборщика; рядом с ней Astro кладёт страницы под группы.
 - `public/` копируется как есть: robots.txt, sitemap.xml, видео хиро, страницы вне шаблона (alberta-rockies-indigenous, alberta-rockies-alaska-indigenous, tuna-chinook-2027-21g, northeast-us-tuna-chinook).
 
 ## Пуш и деплой — главное правило

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Собирает страницы русского раздела (перенесён с bestvancouvertours.com/ru 11.12.2026) из текстов в tools/ru/content/.
-Страницы пишутся в public/<адрес>/index.html, главная раздела — public/avtorskie-tury/.
+"""Собирает белые страницы сайта (дизайн «Репортаж») из текстов в tools/ru/content/: разделы, поездки, статьи.
+Страницы пишутся в public/<адрес>/index.html; public/avtorskie-tury/ — страница «Канада».
 
 Запуск из корня репозитория: python3 tools/ru/build.py
 Тексты страниц — content/<имя>.txt (сверху title/description, после --- текст),
@@ -34,18 +34,20 @@ CSS_V = '10'
 # У страницы поездки layout — порядок разделов и их макеты;
 # раздел, которого нет в layout, выводится простым макетом, так что новый текст не пропадёт.
 
-# Меню (10.12.2026, владелец): «Экспедиции» — поездки, «Статьи» — справки под поиск. Новая страница — строка в своём списке.
-MENU = [
-    ('Экспедиции', [
-        ('/osetr-na-den/', 'Осётр на один день', 'Из Ванкувера на Фрейзер и обратно'),
-        ('/freyzer-tofino/', 'Неделя: Фрейзер и Тофино', 'Осётр в реке, лосось в океане'),
-        ('/heli-ski/', 'Хели-ски', 'Канада, Аляска, Исландия, Россия'),
-    ]),
-    ('Статьи', [
-        ('/belyy-osetr/', 'Белый осётр', 'Размеры, сезоны, правила'),
-        ('/chto-takoe-heli-ski/', 'Что такое хели-ски', 'Как устроено, уровень, сезоны'),
-    ]),
+# Структура сайта (владелец, 11.12.2026): одно меню на всех страницах — «Рыбалка», «Хели-ски», «Экспедиции», «Статьи», «О нас».
+# То же меню стоит на главной и «О нас» (src/pages/index.astro, about/index.astro): менять в трёх местах.
+# Новая страница — строка в PAGES и в списке своего раздела здесь; раздел без списка — одна страница.
+SECTIONS = [
+    ('Рыбалка', '/rybalka/', ['/osetr-na-den/', '/freyzer-tofino/']),
+    ('Хели-ски', '/heli-ski/', []),
+    ('Экспедиции', '/expeditions/', []),
+    ('Статьи', '/stati/', ['/belyy-osetr/', '/chto-takoe-heli-ski/', '/voprosy/']),
+    ('О нас', '/about/', []),
 ]
+BRAND = 'Семь экспедиций'
+BRAND_SUB = 'Трофейная рыбалка, хели-ски, экспедиции'
+FOOT_LINE = 'Семь экспедиций · Ванкувер, Британская Колумбия, Канада · с 2009 года'
+ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": BRAND, "url": SITE + "/"}
 
 STATS = [  # число и слова при нём — дословно из текста справки
     ('118', 'лет', 'возраст самого старого осетра нижнего Фрейзера', '1', ''),
@@ -56,10 +58,20 @@ STATS = [  # число и слова при нём — дословно из т
 
 
 PAGES = {
-    'glavnaya': dict(path='public/avtorskie-tury/index.html', url='/avtorskie-tury/', kind='home',
+    'glavnaya': dict(path='public/avtorskie-tury/index.html', url='/avtorskie-tury/', kind='home', section=None,
         hero='osetr-pyatero', hero_alt='Пятеро в реке Фрейзер держат огромного белого осетра, за ними лес и горы, у берега лодка',
-        hero_y='80%', wa='главной русского раздела', index=True),
-    'osetr-na-den': dict(path='public/osetr-na-den/index.html', url='/osetr-na-den/', group='Рыбалка',
+        hero_y='80%', wa='главной русского раздела', index=True, short='Авторские туры в Канаду'),
+    'rybalka': dict(short='Рыбалка', path='public/rybalka/index.html', url='/rybalka/', kind='hub', section='/rybalka/',
+        hero='vyvazhivanie-kanyon', hero_alt='Вываживание осетра в каньоне у Хоупа',
+        related=['/osetr-na-den/', '/freyzer-tofino/', '/belyy-osetr/'], cta_img='kanyon-dzhet', wa='раздела «Рыбалка»', index=True),
+    'expeditions': dict(short='Экспедиции', path='public/expeditions/index.html', url='/expeditions/', section='/expeditions/', crumb=('Экспедиции', None),
+        hero='ekspeditsiya-lager', hero_alt='Палаточный лагерь экспедиции на берегу океана с чёрным вулканическим песком',
+        wa='страницы «Экспедиции»', index=True, trip=False, updated_iso='2026-12-11'),
+    'stati': dict(short='Статьи', path='public/stati/index.html', url='/stati/', kind='hub', section='/stati/', hero=None,
+        related=['/belyy-osetr/', '/chto-takoe-heli-ski/', '/voprosy/'], wa='раздела «Статьи»', index=True),
+    'voprosy': dict(short='Частые вопросы', path='public/voprosy/index.html', url='/voprosy/', kind='faq', section='/stati/', crumb=('Статьи', '/stati/'), hero=None,
+        wa='страницы «Частые вопросы»', index=True, updated_iso='2026-12-11'),
+    'osetr-na-den': dict(short='Осётр на один день', path='public/osetr-na-den/index.html', url='/osetr-na-den/', section='/rybalka/', crumb=('Рыбалка', '/rybalka/'),
         hero='osetr-troe-gory', hero_alt='Трое в реке Фрейзер держат крупного белого осетра, за ними горы со снегом',
         cta_img='vyvazhivanie-vershina', related=['/freyzer-tofino/', '/belyy-osetr/'],
         wa='«Рыбалка на осетра на один день»', hero_y='62%', updated_iso='2026-12-09',
@@ -70,26 +82,26 @@ PAGES = {
         layout=[('measure', 'белый осётр'), ('steps', 'как проходит день'), ('deep_gallery', 'правила'), ('calendar', 'когда ехать'),
                 ('cols', ['кому подходит', 'что взять с собой']), ('faq', 'частые вопросы'), ('related', 'больше одного дня')],
         index=False),  # открыть для поиска вместе с переадресацией старой страницы (после сверки 15.12.2026)
-    'freyzer-tofino': dict(path='public/freyzer-tofino/index.html', url='/freyzer-tofino/', group='Рыбалка',
+    'freyzer-tofino': dict(short='Неделя: Фрейзер и Тофино', path='public/freyzer-tofino/index.html', url='/freyzer-tofino/', section='/rybalka/', crumb=('Рыбалка', '/rybalka/'),
         hero='kanyon-dzhet', hero_alt='След лодки с водомётом в каньоне Фрейзера, удилища на корме, горы и облака',
         cta_img='tofino-bereg', related=['/osetr-na-den/', '/belyy-osetr/'],
         wa='«Неделя рыбалки: Фрейзер и Тофино»', index=True,
         layout=[('map', ''), ('bento', 'река', dict(label='Дни 1 - 4')), ('bento', 'океан', dict(light=True, label='Дни 5 - 7')),
                 ('days', 'программа по дням'), ('cols', ['что можно поменять', 'почему'], dict(light=False))]),
-    'heliski': dict(path='public/heli-ski/index.html', url='/heli-ski/', group='Хелиски', updated_iso='2026-12-10',
+    'heliski': dict(short='Хели-ски', path='public/heli-ski/index.html', url='/heli-ski/', section='/heli-ski/', crumb=('Хели-ски', None), updated_iso='2026-12-10',
         hero='heli-vertolet-oblaka', hero_alt='Вертолёт над заснеженной вершиной среди облаков',
         cta_img='heli-sklon-fjord', related=['/osetr-na-den/', '/freyzer-tofino/'],
         wa='«Хели-ски туры»', index=True, itinerary=['Британская Колумбия', 'Аляска', 'Исландия', 'Камчатка'],
         layout=[('plain', 'где кататься'), ('plain', 'как идут дни'),
                 ('photo_split', 'свой вертолёт', dict(img='heli-vertolet-sneg', alt='Вертолёт для хелиски на снежном склоне под вершиной')),
                 ('plain', 'наш опыт'), ('plain', 'логистика'), ('faq', 'частые вопросы'), ('sources', 'источники')]),
-    'belyy-osetr': dict(path='public/belyy-osetr/index.html', url='/belyy-osetr/', group='Статьи',
+    'belyy-osetr': dict(short='Белый осётр', path='public/belyy-osetr/index.html', url='/belyy-osetr/', section='/stati/', crumb=('Статьи', '/stati/'),
         hero='osetr-osen', hero_alt='Трое рыболовов в реке Фрейзер держат огромного белого осетра перед отпуском',
         related=['/osetr-na-den/', '/freyzer-tofino/'], updated_iso='2026-12-09',
         wa='справки «Белый осётр реки Фрейзер»', index=True, article=True, stats=STATS,
         about={"@type": "Thing", "name": "Белый осётр", "alternateName": "Acipenser transmontanus",
                "sameAs": ["https://en.wikipedia.org/wiki/White_sturgeon"]}),
-    'chto-takoe-heli-ski': dict(path='public/chto-takoe-heli-ski/index.html', url='/chto-takoe-heli-ski/', group='Статьи',
+    'chto-takoe-heli-ski': dict(short='Что такое хели-ски', path='public/chto-takoe-heli-ski/index.html', url='/chto-takoe-heli-ski/', section='/stati/', crumb=('Статьи', '/stati/'),
         hero='heli-pukhlyak', hero_alt='Лыжник в глубоком снегу на крутом склоне', updated_iso='2026-12-10',
         wa='статьи «Что такое хели-ски»', index=True, article=True,
         about={"@type": "Thing", "name": "Хели-ски", "alternateName": ["хелиски", "heli-skiing"],
@@ -103,6 +115,7 @@ TILES = {
     '/belyy-osetr/': dict(img=None, alt=''),
     '/chto-takoe-heli-ski/': dict(img='heli-lyzhnik', alt='Лыжник на склоне под скалистой вершиной'),
     '/heli-ski/': dict(img='heli-vertolet-sneg', alt='Вертолёт для хелиски на снежном склоне под вершиной'),
+    '/voprosy/': dict(img=None, alt=''),
 }
 
 REVIEWS = [  # настоящие отзывы со страницы /we-speak-russian, дословно; ссылка только проверенная (8.12.2026)
@@ -380,32 +393,37 @@ RIVER = ('<div class="river" role="img" aria-label="Нижний Фрейзер 
 
 
 # ---------- общие части ----------
+def crumbs(meta):
+    """Путь над заголовком: «Семь экспедиций / раздел»."""
+    name, url = meta.get('crumb') or (None, None)
+    tail = (f' / <a href="{url}">{esc(name)}</a>' if url else f' / {esc(name)}') if name else ''
+    return f'<p class="crumbs"><a href="/">{BRAND}</a>{tail}</p>'
+
+
 def header(meta, wa):
-    cur = meta['url']
-    parts = []
-    for name, items in MENU:
-        links = ''.join(f'<a href="{u}"' + (' aria-current="page"' if u == cur else '') + f'><b>{esc(t)}</b><span>{esc(d)}</span></a>' for u, t, d in items)
-        parts.append(f'<div class="dd"><button type="button" aria-haspopup="true">{esc(name)}{CHEV}</button><div class="panel">{links}</div></div>')
-    parts.append('<a href="/avtorskie-tury/#voprosy">Вопросы</a>')
-    mob = ''.join(f'<p class="mh">{esc(name)}</p>' + ''.join(f'<a href="{u}">{esc(t)}</a>' for u, t, d in items) for name, items in MENU)
+    cur = meta.get('section')
+    links = ''.join(f'<a href="{u}"' + (' aria-current="page"' if u == cur else '') + f'>{esc(name)}</a>' for name, u, _ in SECTIONS)
     return f'''<a class="skip" href="#main">Перейти к основному тексту</a>
 <header class="top" id="top"><div class="wrap">
-<a class="brand" href="/avtorskie-tury/">Авторские туры в Канаду<small>Трофейная рыбалка и хелиски</small></a>
-<nav class="nav" aria-label="Разделы">{''.join(parts)}</nav>
-<a class="lang" href="https://bestvancouvertours.com/" hreflang="en" lang="en">English</a>
+<a class="brand" href="/">{BRAND}<small>{BRAND_SUB}</small></a>
+<nav class="nav" aria-label="Разделы">{links}</nav>
 {wa_btn(wa, 'WhatsApp', 'btn', label='Написать в WhatsApp')}
 <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mnav">{BURGER}</button>
 </div>
-<nav class="mnav" id="mnav" aria-label="Меню">{mob}<p class="mh">Ещё</p><a href="/avtorskie-tury/#voprosy">Частые вопросы</a><a href="https://bestvancouvertours.com/" hreflang="en" lang="en">English</a>{wa_btn(wa)}</nav>
+<nav class="mnav" id="mnav" aria-label="Меню">{links}{wa_btn(wa)}</nav>
 </header>'''
 
 
-def footer(wa, cta_off=False):
-    cols = ''.join(f'<div><p class="fh">{esc(name)}</p>' + ''.join(f'<a href="{u}">{esc(t)}</a>' for u, t, d in items) + '</div>' for name, items in MENU)
+def footer(wa, cta_off=False, docs=None):
+    docs = docs or {}
+    name = lambda u: esc(PAGES_BY_URL[u].get('short') or plain(docs[u]['h1'])) if u in docs else u
+    first = ''.join(f'<a href="{u}">{esc(n)}</a>' for n, u, sub in SECTIONS if not sub)
+    cols = ''.join(f'<div><p class="fh"><a href="{u}">{esc(n)}</a></p>' + ''.join(f'<a href="{x}">{name(x)}</a>' for x in sub) + '</div>'
+                   for n, u, sub in SECTIONS if sub)
     mbar = '' if cta_off else f'<div class="mbar hide" id="mbar">{wa_btn(wa)}</div>'
     return f'''<footer class="foot"><div class="wrap">
-<div class="cols"><div><p class="fh">Авторские туры в Канаду</p><a href="/avtorskie-tury/">Главная</a><a href="/avtorskie-tury/#voprosy">Частые вопросы</a><a href="https://bestvancouvertours.com/" hreflang="en" lang="en">English</a></div>{cols}</div>
-<p class="small">Best Vancouver Tours · Вадим Рубинов · Ванкувер, Британская Колумбия, Канада</p>
+<div class="cols"><div><p class="fh"><a href="/">{BRAND}</a></p>{first}<a href="/avtorskie-tury/">{name('/avtorskie-tury/')}</a></div>{cols}</div>
+<p class="small">{FOOT_LINE}</p>
 </div></footer>
 {mbar}
 <script>
@@ -413,9 +431,7 @@ def footer(wa, cta_off=False):
 function s(){{t.classList.toggle('solid',window.scrollY>40);if(m)m.classList.toggle('hide',window.scrollY<120)}}
 s();window.addEventListener('scroll',s,{{passive:true}});
 b.addEventListener('click',function(){{var o=t.classList.toggle('menu-open');b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}});
-t.querySelectorAll('.mnav a').forEach(function(a){{a.addEventListener('click',function(){{t.classList.remove('menu-open');document.body.style.overflow=''}})}});
-var dd=t.querySelectorAll('.dd');dd.forEach(function(d){{d.querySelector('button').addEventListener('click',function(e){{e.stopPropagation();var o=!d.classList.contains('open');dd.forEach(function(x){{x.classList.remove('open')}});d.classList.toggle('open',o);this.setAttribute('aria-expanded',o)}})}});
-document.addEventListener('click',function(){{dd.forEach(function(x){{x.classList.remove('open')}})}});}})();
+t.querySelectorAll('.mnav a').forEach(function(a){{a.addEventListener('click',function(){{t.classList.remove('menu-open');document.body.style.overflow=''}})}});}})();
 </script>'''
 
 
@@ -434,7 +450,9 @@ def head_html(meta, doc, ld):
     robots = 'noindex, nofollow'  # раздел закрыт от поиска до решения владельца; meta['index'] пока не используется
     alt = ''.join(f'\n<link rel="alternate" hreflang="{h}" href="{u}">' for h, u in meta.get('alternates', []))
     ldjson = '\n'.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
-    h = meta['hero']
+    h = meta.get('hero')
+    og_img = f'{SITE}/avtorskie-tury/img/{h}-1600.webp' if h else f'{SITE}/og-home.jpg'
+    pre_img = (f'\n<link rel="preload" as="image" href="/avtorskie-tury/img/{h}-1600.webp" imagesrcset="/avtorskie-tury/img/{h}-800.webp 800w, /avtorskie-tury/img/{h}-1600.webp 1600w" imagesizes="100vw">' if h else '')
     return f'''<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -450,11 +468,11 @@ def head_html(meta, doc, ld):
 <meta property="og:title" content="{esc(doc["title"])}">
 <meta property="og:description" content="{esc(doc["description"])}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/avtorskie-tury/img/{h}-1600.webp">
+<meta property="og:site_name" content="{BRAND}">
+<meta property="og:image" content="{og_img}">
 <link rel="icon" href="/favicon.ico">
 <link rel="preload" href="/avtorskie-tury/assets/fonts/geologica-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/avtorskie-tury/assets/fonts/geologica-cyrillic-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/avtorskie-tury/img/{h}-1600.webp" imagesrcset="/avtorskie-tury/img/{h}-800.webp 800w, /avtorskie-tury/img/{h}-1600.webp 1600w" imagesizes="100vw">
+<link rel="preload" href="/avtorskie-tury/assets/fonts/geologica-cyrillic-300-normal.woff2" as="font" type="font/woff2" crossorigin>{pre_img}
 <link rel="stylesheet" href="/avtorskie-tury/assets/ru.css?v={CSS_V}">
 {ldjson}
 </head>'''
@@ -462,6 +480,8 @@ def head_html(meta, doc, ld):
 
 def hero_pic(meta):
     """Фото первого экрана во всю ширину; подпись повторяет alt и скрыта от экранного диктора."""
+    if not meta.get('hero'):
+        return ''
     img = picture(meta['hero'], meta['hero_alt'], '100vw', eager=True, style='object-position:center ' + meta.get('hero_y', '50%'))
     return f'<figure class="hero-pic"><div class="wrap">{img}<figcaption aria-hidden="true">{esc(meta["hero_alt"])}</figcaption></div></figure>'
 
@@ -487,7 +507,7 @@ def mono(html_):
     return MONO_SEG.sub(fix, html_)
 
 
-def shell(meta, doc, wa, body, cta_off=False, cls=''):
+def shell(meta, doc, wa, body, cta_off=False, cls='', docs=None):
     c = f' class="{cls}"' if cls else ''
     return f'''{head_html(meta, doc, ld_base(meta, doc))}
 <body{c}>
@@ -495,7 +515,7 @@ def shell(meta, doc, wa, body, cta_off=False, cls=''):
 <main id="main">
 {mono(body)}
 </main>
-{footer(wa, cta_off)}
+{footer(wa, cta_off, docs or DOCS)}
 </body>
 </html>
 '''
@@ -526,7 +546,7 @@ def home(meta, doc):
 {scale_svg()}
 </div></section>''']
     fish, heli, work = sec_by(doc, 'рыбалка'), sec_by(doc, 'хелиски'), sec_by(doc, 'как мы работаем')
-    rev, qa = sec_by(doc, 'отзывы'), sec_by(doc, 'частые вопросы')
+    rev = sec_by(doc, 'отзывы')
     if fish:
         urls = ['/osetr-na-den/', '/freyzer-tofino/', '/belyy-osetr/']
         cs = list(zip(urls, fish['cards']))
@@ -586,10 +606,6 @@ def home(meta, doc):
     if rev:
         out.append(f'''<section class="sec deep"><div class="wrap"><h2 class="l" style="margin-bottom:56px">{esc(rev['title'])}</h2>
 <div class="quotes">{''.join(quote(n, 's' if n == 0 else '') for n in range(len(REVIEWS)))}</div></div></section>''')
-    if qa:
-        out.append(f'''<section class="sec light" id="voprosy"><div class="wrap"><div class="row">
-<div style="flex:1 1 340px"><h2 class="l" style="margin-bottom:20px">{esc(qa['title'])}</h2><p class="updated" style="margin:0">Обновлено: {UPDATED}</p></div>
-<div style="flex:2 1 560px">{faq(qa['faq'])}</div></div></div></section>''')
     out.append(cta(wa, 'kanyon-dzhet'))
     return shell(meta, doc, wa, '\n'.join(out), cls='home')
 
@@ -671,7 +687,8 @@ def rel_tiles(meta, docs):
             cards.append(f'<a class="trip" href="{u}">{picture(TILES[u]["img"], TILES[u]["alt"], "(max-width: 760px) 100vw, 50vw")}'
                          f'<span><h3>{esc(plain(d["h1"]))}</h3><p>{esc(d["description"])}</p></span></a>')
         else:
-            cards.append(f'<a class="trip ref" href="{u}" style="justify-content:space-between"><span class="n">118<small>лет</small></span>'
+            badge = '<span class="n">118<small>лет</small></span>' if u == '/belyy-osetr/' else '<span></span>'
+            cards.append(f'<a class="trip ref" href="{u}" style="justify-content:space-between">{badge}'
                          f'<span><h3>{esc(plain(d["h1"]))}</h3><p>{esc(d["description"])}</p></span></a>')
     return f'<div class="related">{"".join(cards)}</div>'
 
@@ -756,7 +773,7 @@ def page(meta, doc, all_docs):
         facts = (f'<section class="brief" aria-labelledby="korotko"><div class="wrap"><h2 id="korotko" class="cap">{esc(short["title"])}</h2>'
                  f'<dl class="facts">{cells}</dl>{foot}</div></section>')
     hero = f'''<section class="hero"><div class="wrap">
-<p class="crumbs"><a href="/avtorskie-tury/">Авторские туры в Канаду</a> / {esc(meta.get("group", ""))}</p>
+{crumbs(meta)}
 <div class="hh"><h1>{inline(doc['h1'])}</h1>
 <div class="side"><p class="sub">{inline(doc['sub'])}</p></div></div>
 </div></section>
@@ -789,6 +806,39 @@ def page(meta, doc, all_docs):
     out.append(f'<div class="wrap"><p class="updated dark-updated" style="margin:0;padding:24px 0">Обновлено: {UPDATED}</p></div>')
     out.append(cta(wa, meta.get('cta_img')))
     return shell(meta, doc, wa, '\n'.join(out))
+
+
+# ---------- раздел и вопросы ----------
+def hub(meta, doc, all_docs):
+    """Страница раздела: заголовок, фото, вводный абзац и плитки страниц раздела."""
+    wa = wa_link(meta['wa'])
+    out = f'''<section class="hero"><div class="wrap">
+{crumbs(meta)}
+<div class="hh"><h1>{inline(doc['h1'])}</h1>
+<div class="side"><p class="sub">{inline(doc['sub'])}</p></div></div>
+</div></section>
+{hero_pic(meta)}
+{standfirst(doc)}
+<section class="sec"><div class="wrap">{rel_tiles(meta, all_docs)}</div></section>
+{cta(wa, meta.get('cta_img'))}'''
+    return shell(meta, doc, wa, out)
+
+
+def faq_page(meta, doc, all_docs):
+    """Отдельная страница частых вопросов."""
+    wa = wa_link(meta['wa'])
+    qa = sec_by(doc, 'частые вопросы')
+    more = ''.join(f'<p style="margin-top:40px">{inline(v)}</p>' for s_ in doc['sections'] if s_ is not qa for k, v in s_['blocks'] if k == 'p')
+    out = f'''<section class="hero"><div class="wrap">
+{crumbs(meta)}
+<div class="hh"><h1>{inline(doc['h1'])}</h1>
+<div class="side"><p class="sub">{inline(doc['sub'])}</p></div></div>
+</div></section>
+<section class="sec" id="voprosy"><div class="wrap"><div class="row">
+<div style="flex:1 1 340px"><p class="updated" style="margin:0">Обновлено: {UPDATED}</p></div>
+<div style="flex:2 1 560px">{faq(qa['faq'])}{more}</div></div></div></section>
+{cta(wa)}'''
+    return shell(meta, doc, wa, out)
 
 
 # ---------- справка ----------
@@ -857,7 +907,7 @@ def article(meta, doc, all_docs):
     nsrc = len(blocks_of(src, 'p') + [x for u in blocks_of(src, 'ul') for x in u]) if src else 0
     words = len(re.findall(r'\w+', re.sub(r'<[^>]+>', ' ', ''.join(body))))
     out = f'''<section class="art-hero"><div class="wrap">
-<p class="crumbs"><a href="/avtorskie-tury/">Авторские туры в Канаду</a> / {esc(meta.get("group", ""))}</p>
+{crumbs(meta)}
 {f'<p class="latin">{latin.group(1)}</p>' if latin else ''}
 <h1>{inline(doc['h1'])}</h1>
 <p class="sub">{inline(doc['sub'])}</p>
@@ -877,22 +927,22 @@ def ld_base(meta, doc):
     url = SITE + meta['url']
     upd = meta.get('updated_iso', UPDATED_ISO)
     person = {"@type": "Person", "name": "Вадим Рубинов", "address": {"@type": "PostalAddress", "addressLocality": "Vancouver", "addressRegion": "BC", "addressCountry": "CA"}}
-    img = SITE + f"/avtorskie-tury/img/{meta['hero']}-1600.webp"
+    img = SITE + (f"/avtorskie-tury/img/{meta['hero']}-1600.webp" if meta.get('hero') else '/og-home.jpg')
     if meta.get('article'):
         main = {"@context": "https://schema.org", "@type": "Article", "headline": plain(doc['h1']), "description": doc['description'], "inLanguage": "ru",
                 "url": url, "mainEntityOfPage": url, "datePublished": UPDATED_ISO, "dateModified": upd, "image": img,
                 "author": {"@type": "Person", "name": "Вадим Рубинов", "address": person["address"]},
-                "publisher": {"@type": "Organization", "name": "Best Vancouver Tours", "url": "https://bestvancouvertours.com"},
+                "publisher": ORG,
                 "about": meta.get('about', {"@type": "Thing", "name": plain(doc['h1'])}),
                 "citation": [m.group(1) for m in re.finditer(r'(https?://\S+)', ' '.join(x for s_ in doc['sections'] if (s_['title'] or '').lower().startswith('источники') for x in blocks_of(s_, 'p')))]}
     else:
         main = {"@context": "https://schema.org", "@type": "WebPage", "name": plain(doc['h1']), "description": doc['description'], "inLanguage": "ru",
-                "url": url, "dateModified": upd, "image": img, "publisher": person}
+                "url": url, "dateModified": upd, "image": img, "publisher": ORG}
     ld = [main]
-    if meta.get('kind') != 'home' and not meta.get('article'):
+    if not meta.get('kind') and not meta.get('article') and meta.get('trip', True):
         trip = {"@context": "https://schema.org", "@type": "TouristTrip", "name": plain(doc['h1']), "description": doc['description'],
                 "url": url, "image": img, "inLanguage": "ru",
-                "provider": {"@type": "Organization", "name": "Best Vancouver Tours", "url": "https://bestvancouvertours.com", "foundingDate": "2009",
+                "provider": {"@type": "Organization", "@id": SITE + "/#org", "name": BRAND, "url": SITE + "/", "foundingDate": "2009",
                              "founder": {"@type": "Person", "name": "Вадим Рубинов"},
                              "address": {"@type": "PostalAddress", "addressLocality": "Vancouver", "addressRegion": "BC", "addressCountry": "CA"},
                              "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "url": wa_link(meta['wa']), "availableLanguage": ["ru", "en"]}}}
@@ -904,10 +954,13 @@ def ld_base(meta, doc):
     if faqs:
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ru", "mainEntity": [
             {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in faqs]})
-    if meta.get('kind') != 'home':
-        ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Авторские туры в Канаду", "item": SITE + '/avtorskie-tury/'},
-            {"@type": "ListItem", "position": 2, "name": plain(doc['h1']), "item": url}]})
+    path = [(BRAND, SITE + '/')]
+    cn, cu = meta.get('crumb') or (None, None)
+    if cn and cu:
+        path.append((cn, SITE + cu))
+    path.append((meta.get('short') or plain(doc['h1']), url))
+    ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(path, 1)]})
     return ld
 
 
@@ -916,16 +969,21 @@ def slug(s):
     return re.sub(r'[^a-z0-9]+', '-', ''.join(tr.get(c, c) for c in (s or '').lower())).strip('-')
 
 
+PAGES_BY_URL = {m['url']: m for m in PAGES.values()}
+DOCS = {}
+KINDS = dict(home=lambda meta, doc, docs: home(meta, doc), hub=hub, faq=faq_page)
+
+
 def main():
-    docs = {}
+    docs = DOCS
     for key, meta in PAGES.items():
         docs[meta['url']] = parse(open(os.path.join(CONTENT, key + '.txt'), encoding='utf-8').read())
     for key, meta in PAGES.items():
         doc = docs[meta['url']]
         out = os.path.join(ROOT, meta['path'])
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        open(out, 'w', encoding='utf-8').write(home(meta, doc) if meta.get('kind') == 'home' else page(meta, doc, docs))
-        print('ok', meta['path'], len(doc['description']), 'знаков в description')
+        open(out, 'w', encoding='utf-8').write(KINDS.get(meta.get('kind'), page)(meta, doc, docs))
+        print('ok', meta['path'], len(doc['title']), 'знаков в title,', len(doc['description']), 'в description')
 
 
 if __name__ == '__main__':
