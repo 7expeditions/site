@@ -1,0 +1,18 @@
+---
+// Плитки экспедиций: фото и название. Список и порядок — src/data/expeditions.json.
+// Запись со "stub": true — заглушка: серое поле вместо фото.
+interface Item { url: string; name: string; img?: string; alt?: string; stub?: boolean }
+interface Props { items: Item[] }
+const { items } = Astro.props;
+const src = (n: string, w: number) => `/avtorskie-tury/img/${n}-${w}.webp`;
+---
+<div class="xgrid">
+  {items.map(e => (
+    <a class="xt" href={e.url}>
+      {e.img
+        ? <img src={src(e.img, 800)} srcset={`${src(e.img, 800)} 800w, ${src(e.img, 1600)} 1600w`} sizes="(max-width:768px) 100vw, 33vw" alt={e.alt} loading="lazy" decoding="async" width="800" height="600" />
+        : <span class="xph">Заглушка</span>}
+      <span class="xname">{e.name}</span>
+    </a>
+  ))}
+</div>

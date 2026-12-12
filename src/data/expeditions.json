@@ -1,0 +1,10 @@
+[
+  {"url": "/osetr-na-den/", "name": "Осётр на один день", "img": "osetr-troe-gory", "alt": "Трое в реке Фрейзер держат крупного белого осетра, за ними горы со снегом"},
+  {"url": "/freyzer-tofino/", "name": "Неделя: Фрейзер и Тофино", "img": "kanyon-dzhet", "alt": "След лодки с водомётом в каньоне Фрейзера, удилища на корме, горы и облака"},
+  {"url": "/heli-ski/", "name": "Хели-ски", "img": "heli-vertolet-oblaka", "alt": "Вертолёт над заснеженной вершиной среди облаков"},
+  {"url": "/rybalka-na-tuntsa/", "name": "Рыбалка на тунца в Атлантике", "stub": true},
+  {"url": "/dalnyaya-rybalka-2/", "name": "Дальняя рыбалка: направление 2", "stub": true},
+  {"url": "/ekspeditsiya-1/", "name": "Экспедиция под заказ 1", "stub": true},
+  {"url": "/ekspeditsiya-2/", "name": "Экспедиция под заказ 2", "stub": true},
+  {"url": "/ekspeditsiya-3/", "name": "Экспедиция под заказ 3", "stub": true}
+]

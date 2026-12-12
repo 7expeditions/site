@@ -49,14 +49,15 @@ body{background:var(--bg);color:var(--char);font-family:var(--body);
   text-transform:uppercase;padding-bottom:.4rem;border-bottom:1px solid transparent;transition:border-color .4s}
 .dock a:hover,.dock a:focus-visible{border-color:currentColor;outline:none}
 .dock.off{opacity:0;visibility:hidden}
-/* Меню разделов: строка вверху по центру; на узком экране — ссылка «Меню» к списку разделов внизу страницы. */
-.menu{top:40px;left:50%;transform:translateX(-50%);display:flex;gap:1.6rem;line-height:22px;white-space:nowrap}
+/* Меню: вверху справа, перед контактами, как на белых страницах; на узком экране — ссылка «Меню» к списку внизу страницы. */
+.menu{top:40px;right:64px;display:flex;gap:clamp(1.6rem,3vw,2.6rem);line-height:22px;white-space:nowrap}
+.menu:has(+ .dock){right:calc(64px + 19.5rem)}
 .menu a{color:inherit;text-decoration:none;font-family:var(--body);font-size:.72rem;letter-spacing:.3em;
   text-transform:uppercase;padding-bottom:.4rem;border-bottom:1px solid transparent;transition:border-color .4s}
 .menu a:hover,.menu a:focus-visible{border-color:currentColor;outline:none}
 .menu-jump{display:none}
-@media(max-width:1399px){.menu-item{display:none}.menu-jump{display:block}}
-@media(max-width:768px){.menu{left:auto;right:24px;transform:none}}
+@media(max-width:900px){.menu-item{display:none}.menu-jump{display:block}}
+@media(max-width:768px){.menu,.menu:has(+ .dock){right:24px}}
 .screen-title a{color:inherit;text-decoration:none}
 /* Подложка цвета страницы под лого и контактами — только над светлым фоном, чтобы текст не наезжал. */
 .band{left:0;right:0;z-index:9;background:var(--bg);opacity:0;pointer-events:none}
@@ -103,7 +104,23 @@ body{background:var(--bg);color:var(--char);font-family:var(--body);
   .next{bottom:62px}
 }
 
-/* Список разделов внизу страницы (якорь #menu). */
+/* Плитки экспедиций: главная (три главные) и список «Экспедиции». */
+.xgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.6rem,3vw,2.6rem) clamp(1rem,2vw,1.75rem);padding:0 var(--g);max-width:88rem;margin:0 auto}
+.xt{display:block;color:var(--char);text-decoration:none}
+.xt img,.xph{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
+.xph{display:flex;align-items:center;justify-content:center;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--umber)}
+.xname{display:block;margin-top:.9rem;font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;font-size:.95rem;line-height:1.4}
+.xt:hover .xname,.xt:focus-visible .xname{text-decoration:underline;text-underline-offset:.3em}
+.picks,.xlist{padding:clamp(6.5rem,16svh,9rem) 0 clamp(3rem,8svh,5rem);text-align:center}
+.picks h2,.xlist h1{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.2em;color:#4A4338;
+  font-size:clamp(1.25rem,2vw,2rem);line-height:1.3;margin-bottom:clamp(2rem,5vh,3.2rem)}
+.picks .xt,.xlist .xt{text-align:left}
+.picks .more{margin-top:clamp(2rem,5vh,3rem);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase}
+.picks .more a{color:var(--char);text-decoration:none;padding-bottom:.45rem;border-bottom:1px solid var(--line)}
+.picks .more a:hover,.picks .more a:focus-visible{border-color:var(--char);outline:none}
+@media(max-width:768px){.xgrid{grid-template-columns:1fr}}
+
+/* Список страниц внизу (якорь #menu). */
 .pages{display:flex;flex-direction:column;align-items:center;gap:.9rem;padding:0 var(--g)}
 .pages a{color:var(--char);font-size:.95rem;text-underline-offset:.25em;text-decoration-color:var(--line)}
 .pages a:hover,.pages a:focus-visible{text-decoration-color:var(--char);outline:none}

@@ -2,18 +2,20 @@
 import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
 import SiteMenu from '../components/SiteMenu.astro';
+import ExpTiles from '../components/ExpTiles.astro';
+import expeditions from '../data/expeditions.json';
 import '../styles/tokens.css';
 import '../styles/grain.css';
 import '../styles/home.css';
 import ld from '../data/home.jsonld?raw';
 const screen = '100vw';
-// Три экрана «что мы делаем». note — абзацы текста под заголовком, href — страница раздела.
+// Три экрана «что мы делаем». note — абзацы текста под заголовком; все три ведут в список экспедиций.
 const screens = [
-  { title: 'Трофейная рыбалка', href: '/rybalka/', note: [
+  { title: 'Трофейная рыбалка', href: '/ekspeditsii/', note: [
       'Трофейная рыбалка в самых удалённых уголках планеты, с безупречной организацией и лучшими местными гидами.',
     ],
     pic: { src: '/assets/tile-fishing.jpg', alt: 'Группа рыболовов с трофейным белым осетром в реке Фрейзер, Британская Колумбия' } },
-  { title: 'Хелиски', href: '/heli-ski/', note: [
+  { title: 'Хелиски', href: '/ekspeditsii/', note: [
       'Британская Колумбия, Аляска и Исландия. Нетронутые склоны и комфортабельные лоджи. Хелиски в его идеальной форме для тех, кто ценит исключительность.',
     ],
     pic: { src: '/assets/tile-heliski.jpg', alt: 'Вертолёт над заснеженным хребтом, лыжник на гребне перед спуском' } },
@@ -78,7 +80,13 @@ const screens = [
   </section>
 ))}
 
-<div class="last" id="s4">
+<section class="picks" id="s4" aria-label="Экспедиции">
+  <h2>Экспедиции</h2>
+  <ExpTiles items={expeditions.filter(e => !e.stub).slice(0, 3)} />
+  <p class="more"><a href="/ekspeditsii/">Все экспедиции</a></p>
+</section>
+
+<div class="last" id="s5">
 <section class="service reveal" aria-label="Кто мы">
   <h1>С 2009 года создаем экспедиции в Канаде и за её пределами</h1>
   <p>За каждой стоят месяцы подготовки, поэтому наша команда проводит лишь несколько каждый год. Мы разрабатываем каждую экспедицию под ваш график, стандарты и стиль. От сезонных рекомендаций и брони лучших локаций до организации ВИП-лагерей, индивидуальной логистики, разрешений, личных шеф-поваров и эксклюзивных возможностей.</p>

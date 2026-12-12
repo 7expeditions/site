@@ -1,0 +1,49 @@
+---
+// «Экспедиции»: один список всего, что мы делаем (владелец, 12.12.2026). Только плитки, без вводных текстов.
+import Base from '../../layouts/Base.astro';
+import SiteMenu from '../../components/SiteMenu.astro';
+import ExpTiles from '../../components/ExpTiles.astro';
+import items from '../../data/expeditions.json';
+import '../../styles/tokens.css';
+import '../../styles/grain.css';
+import '../../styles/home.css';
+---
+<Base charset="UTF-8">
+<Fragment slot="head">
+<title>Экспедиции | Семь экспедиций</title>
+<meta name="description" content="С 2009 года создаем экспедиции в Канаде и за её пределами.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://7expeditions.com/ekspeditsii/">
+<meta property="og:site_name" content="Семь экспедиций">
+<meta property="og:title" content="Экспедиции | Семь экспедиций">
+<meta property="og:description" content="С 2009 года создаем экспедиции в Канаде и за её пределами.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://7expeditions.com/ekspeditsii/">
+<meta property="og:image" content="https://7expeditions.com/og-home.jpg">
+<meta property="og:locale" content="ru_RU">
+</Fragment>
+
+<div class="band band-top fixed-ui dark" aria-hidden="true"></div>
+<a class="logo fixed-ui dark" href="/" aria-label="Семь экспедиций — на главную"><span class="w1">СЕМЬ&nbsp;</span><span class="w2">ЭКСПЕДИЦИЙ</span></a>
+<SiteMenu place="top" dark />
+
+<main class="xlist">
+  <h1>Экспедиции</h1>
+  <ExpTiles items={items} />
+</main>
+
+<SiteMenu place="list" />
+
+<section class="contact" aria-label="Контакт">
+  <nav class="contact-links">
+    <a href="https://wa.me/17788553539">WhatsApp</a>
+    <a href="https://t.me/VadimRubinov">Telegram</a>
+    <a class="mail" href="mailto:explore@7expeditions.com">explore@7expeditions.com</a>
+  </nav>
+</section>
+
+<footer>
+  <div>© Семь экспедиций, 2009-2026</div>
+  <div class="place">Vancouver, Canada</div>
+</footer>
+</Base>
