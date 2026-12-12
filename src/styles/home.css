@@ -55,7 +55,7 @@ body{background:var(--bg);color:var(--char);font-family:var(--body);
   text-transform:uppercase;padding-bottom:.4rem;border-bottom:1px solid transparent;transition:border-color .4s}
 .menu a:hover,.menu a:focus-visible{border-color:currentColor;outline:none}
 .menu-jump{display:none}
-@media(max-width:1239px){.menu-item{display:none}.menu-jump{display:block}}
+@media(max-width:1399px){.menu-item{display:none}.menu-jump{display:block}}
 @media(max-width:768px){.menu{left:auto;right:24px;transform:none}}
 .screen-title a{color:inherit;text-decoration:none}
 /* Подложка цвета страницы под лого и контактами — только над светлым фоном, чтобы текст не наезжал. */

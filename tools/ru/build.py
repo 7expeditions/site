@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Собирает белые страницы сайта (дизайн «Репортаж») из текстов в tools/ru/content/: разделы, поездки, статьи.
-Страницы пишутся в public/<адрес>/index.html; public/avtorskie-tury/ — страница «Канада».
+Страницы пишутся в public/<адрес>/index.html; в public/avtorskie-tury/ лежат общие фото, стили и шрифт.
 
 Запуск из корня репозитория: python3 tools/ru/build.py
 Тексты страниц — content/<имя>.txt (сверху title/description, после --- текст),
@@ -38,12 +38,15 @@ CSS_V = '10'
 # То же меню стоит на главной и «О нас» (src/pages/index.astro, about/index.astro): менять в трёх местах.
 # Новая страница — строка в PAGES и в списке своего раздела здесь; раздел без списка — одна страница.
 SECTIONS = [
-    ('Рыбалка', '/rybalka/', ['/osetr-na-den/', '/freyzer-tofino/']),
+    ('Рыбалка', '/rybalka/', ['/osetr-na-den/', '/freyzer-tofino/', '/rybalka-na-tuntsa/', '/dalnyaya-rybalka-2/', '/dalnyaya-rybalka-3/']),
     ('Хели-ски', '/heli-ski/', []),
-    ('Экспедиции', '/expeditions/', []),
-    ('Статьи', '/stati/', ['/belyy-osetr/', '/chto-takoe-heli-ski/', '/voprosy/']),
+    ('Экспедиции', '/ekspeditsii/', []),
+    ('Отчёты', '/otchety/', []),
+    ('Статьи', '/stati/', ['/belyy-osetr/', '/tunets/', '/losos/', '/paltus/', '/reka-freyzer/', '/tofino/', '/chto-takoe-heli-ski/', '/voprosy/']),
     ('О нас', '/about/', []),
 ]
+# Ссылки первой колонки подвала сверх разделов: страница направления и страница для партнёров.
+FOOT_EXTRA = ['/kanada/', '/partneram/']
 BRAND = 'Семь экспедиций'
 BRAND_SUB = 'Трофейная рыбалка, хели-ски, экспедиции'
 FOOT_LINE = 'Семь экспедиций · Ванкувер, Британская Колумбия, Канада · с 2009 года'
@@ -58,22 +61,29 @@ STATS = [  # число и слова при нём — дословно из т
 
 
 PAGES = {
-    'glavnaya': dict(path='public/avtorskie-tury/index.html', url='/avtorskie-tury/', kind='home', section=None,
+    'glavnaya': dict(path='public/kanada/index.html', url='/kanada/', kind='home', section=None,
         hero='osetr-pyatero', hero_alt='Пятеро в реке Фрейзер держат огромного белого осетра, за ними лес и горы, у берега лодка',
-        hero_y='80%', wa='главной русского раздела', index=True, short='Авторские туры в Канаду'),
+        hero_y='80%', wa='страницы «Канада»', index=True, short='Канада'),
     'rybalka': dict(short='Рыбалка', path='public/rybalka/index.html', url='/rybalka/', kind='hub', section='/rybalka/',
         hero='vyvazhivanie-kanyon', hero_alt='Вываживание осетра в каньоне у Хоупа',
-        related=['/osetr-na-den/', '/freyzer-tofino/', '/belyy-osetr/'], cta_img='kanyon-dzhet', wa='раздела «Рыбалка»', index=True),
-    'expeditions': dict(short='Экспедиции', path='public/expeditions/index.html', url='/expeditions/', section='/expeditions/', crumb=('Экспедиции', None),
+        groups=[('Рядом с домом: Британская Колумбия', ['/osetr-na-den/', '/freyzer-tofino/']),
+                ('Дальняя рыбалка', ['/rybalka-na-tuntsa/', '/dalnyaya-rybalka-2/', '/dalnyaya-rybalka-3/']),
+                ('О рыбе', ['/belyy-osetr/', '/tunets/', '/losos/', '/paltus/']),
+                ('Отчёты о рыбалке', ['/otchety/primer-1/', '/otchety/primer-2/'])],
+        cta_img='kanyon-dzhet', wa='раздела «Рыбалка»', index=True),
+    'expeditions': dict(short='Экспедиции', path='public/ekspeditsii/index.html', url='/ekspeditsii/', section='/ekspeditsii/', crumb=('Экспедиции', None),
+        groups=[('Примеры экспедиций', ['/primer-ekspeditsii-1/', '/primer-ekspeditsii-2/', '/primer-ekspeditsii-3/']), ('Отчёты', ['/otchety/primer-3/'])],
         hero='ekspeditsiya-lager', hero_alt='Палаточный лагерь экспедиции на берегу океана с чёрным вулканическим песком',
         wa='страницы «Экспедиции»', index=True, trip=False, updated_iso='2026-12-11'),
     'stati': dict(short='Статьи', path='public/stati/index.html', url='/stati/', kind='hub', section='/stati/', hero=None,
-        related=['/belyy-osetr/', '/chto-takoe-heli-ski/', '/voprosy/'], wa='раздела «Статьи»', index=True),
+        groups=[('Рыбы', ['/belyy-osetr/', '/tunets/', '/losos/', '/paltus/']), ('Места', ['/reka-freyzer/', '/tofino/']),
+                ('Как это устроено', ['/chto-takoe-heli-ski/']), ('Вопросы', ['/voprosy/'])],
+        wa='раздела «Статьи»', index=True),
     'voprosy': dict(short='Частые вопросы', path='public/voprosy/index.html', url='/voprosy/', kind='faq', section='/stati/', crumb=('Статьи', '/stati/'), hero=None,
         wa='страницы «Частые вопросы»', index=True, updated_iso='2026-12-11'),
     'osetr-na-den': dict(short='Осётр на один день', path='public/osetr-na-den/index.html', url='/osetr-na-den/', section='/rybalka/', crumb=('Рыбалка', '/rybalka/'),
         hero='osetr-troe-gory', hero_alt='Трое в реке Фрейзер держат крупного белого осетра, за ними горы со снегом',
-        cta_img='vyvazhivanie-vershina', related=['/freyzer-tofino/', '/belyy-osetr/'],
+        cta_img='vyvazhivanie-vershina', related=['/freyzer-tofino/', '/belyy-osetr/', '/otchety/primer-1/', '/kanada/'],
         wa='«Рыбалка на осетра на один день»', hero_y='62%', updated_iso='2026-12-09',
         brief_cta='Вадим Рубинов, Ванкувер. Возим гостей на Фрейзер с 2009 года.',
         measure=dict(img='osetr-gigant', alt='Рыболов стоит в реке Фрейзер рядом с огромным белым осетром', big='3,20', unit='м',
@@ -84,20 +94,20 @@ PAGES = {
         index=False),  # открыть для поиска вместе с переадресацией старой страницы (после сверки 15.12.2026)
     'freyzer-tofino': dict(short='Неделя: Фрейзер и Тофино', path='public/freyzer-tofino/index.html', url='/freyzer-tofino/', section='/rybalka/', crumb=('Рыбалка', '/rybalka/'),
         hero='kanyon-dzhet', hero_alt='След лодки с водомётом в каньоне Фрейзера, удилища на корме, горы и облака',
-        cta_img='tofino-bereg', related=['/osetr-na-den/', '/belyy-osetr/'],
+        cta_img='tofino-bereg', related=['/osetr-na-den/', '/belyy-osetr/', '/otchety/primer-2/', '/kanada/'],
         wa='«Неделя рыбалки: Фрейзер и Тофино»', index=True,
         layout=[('map', ''), ('bento', 'река', dict(label='Дни 1 - 4')), ('bento', 'океан', dict(light=True, label='Дни 5 - 7')),
                 ('days', 'программа по дням'), ('cols', ['что можно поменять', 'почему'], dict(light=False))]),
     'heliski': dict(short='Хели-ски', path='public/heli-ski/index.html', url='/heli-ski/', section='/heli-ski/', crumb=('Хели-ски', None), updated_iso='2026-12-10',
         hero='heli-vertolet-oblaka', hero_alt='Вертолёт над заснеженной вершиной среди облаков',
-        cta_img='heli-sklon-fjord', related=['/osetr-na-den/', '/freyzer-tofino/'],
+        cta_img='heli-sklon-fjord', related=['/chto-takoe-heli-ski/', '/kanada/'],
         wa='«Хели-ски туры»', index=True, itinerary=['Британская Колумбия', 'Аляска', 'Исландия', 'Камчатка'],
         layout=[('plain', 'где кататься'), ('plain', 'как идут дни'),
                 ('photo_split', 'свой вертолёт', dict(img='heli-vertolet-sneg', alt='Вертолёт для хелиски на снежном склоне под вершиной')),
                 ('plain', 'наш опыт'), ('plain', 'логистика'), ('faq', 'частые вопросы'), ('sources', 'источники')]),
     'belyy-osetr': dict(short='Белый осётр', path='public/belyy-osetr/index.html', url='/belyy-osetr/', section='/stati/', crumb=('Статьи', '/stati/'),
         hero='osetr-osen', hero_alt='Трое рыболовов в реке Фрейзер держат огромного белого осетра перед отпуском',
-        related=['/osetr-na-den/', '/freyzer-tofino/'], updated_iso='2026-12-09',
+        related=['/osetr-na-den/', '/freyzer-tofino/', '/reka-freyzer/', '/otchety/primer-1/'], updated_iso='2026-12-09',
         wa='справки «Белый осётр реки Фрейзер»', index=True, article=True, stats=STATS,
         about={"@type": "Thing", "name": "Белый осётр", "alternateName": "Acipenser transmontanus",
                "sameAs": ["https://en.wikipedia.org/wiki/White_sturgeon"]}),
@@ -109,6 +119,49 @@ PAGES = {
 }
 
 # Плитки поездок (главная и «ещё поездки»)
+# Заглушки (владелец, 12.12.2026: «если предполагается страница, но нет содержания, поставь заглушку»).
+# Каждая строка — страница новой структуры без содержания: (адрес, тип, название, раздел, крошка, что здесь будет, связанные страницы).
+# Когда появляется настоящий текст: строку отсюда убрать, страницу завести в PAGES с текстом в content/.
+T_TRIP = ['Коротко: где, когда, сколько дней, для кого', 'Фото и ролик из наших поездок', 'Программа по дням', 'Что входит и что можно поменять', 'Частые вопросы', 'Ссылки на справку о рыбе и на отчёты']
+T_REF = ['Прямой ответ в первом абзаце', 'Разделы с проверяемыми цифрами и источниками', 'Частые вопросы', 'Ссылки на поездки, где это можно увидеть самому', 'Список источников']
+T_REP = ['Дата, место, рыба или маршрут', 'Свои фото и ролик', 'Короткий рассказ: как прошло', 'Ссылки на поездку и на справку']
+T_EXP = ['Задача, с которой пришла компания', 'Маршрут и что было устроено', 'Фото и ролик', 'Без цен, имён и дат гостей']
+RYB, STA, EKS, OTC = ('Рыбалка', '/rybalka/'), ('Статьи', '/stati/'), ('Экспедиции', '/ekspeditsii/'), ('Отчёты', '/otchety/')
+STUBS = [
+    ('/rybalka-na-tuntsa/', 'поездка', 'Рыбалка на тунца в Атлантике', RYB, T_TRIP, ['/tunets/', '/rybalka/']),
+    ('/dalnyaya-rybalka-2/', 'поездка', 'Дальняя рыбалка: направление 2', RYB, T_TRIP, ['/rybalka/']),
+    ('/dalnyaya-rybalka-3/', 'поездка', 'Дальняя рыбалка: направление 3', RYB, T_TRIP, ['/rybalka/']),
+    ('/tunets/', 'справка', 'Тунец', STA, T_REF, ['/rybalka-na-tuntsa/', '/stati/']),
+    ('/losos/', 'справка', 'Тихоокеанский лосось', STA, T_REF, ['/freyzer-tofino/', '/tofino/']),
+    ('/paltus/', 'справка', 'Палтус', STA, T_REF, ['/freyzer-tofino/', '/tofino/']),
+    ('/reka-freyzer/', 'справка о месте', 'Река Фрейзер', STA, T_REF, ['/osetr-na-den/', '/freyzer-tofino/', '/belyy-osetr/']),
+    ('/tofino/', 'справка о месте', 'Тофино', STA, T_REF, ['/freyzer-tofino/', '/losos/', '/paltus/']),
+    ('/otchety/primer-1/', 'отчёт', 'Отчёт 1: осётр на Фрейзере', OTC, T_REP, ['/osetr-na-den/', '/belyy-osetr/']),
+    ('/otchety/primer-2/', 'отчёт', 'Отчёт 2: неделя на Фрейзере и в Тофино', OTC, T_REP, ['/freyzer-tofino/', '/losos/']),
+    ('/otchety/primer-3/', 'отчёт', 'Отчёт 3: экспедиция', OTC, T_REP, ['/ekspeditsii/', '/primer-ekspeditsii-1/']),
+    ('/primer-ekspeditsii-1/', 'пример экспедиции', 'Пример экспедиции 1', EKS, T_EXP, ['/ekspeditsii/', '/otchety/primer-3/']),
+    ('/primer-ekspeditsii-2/', 'пример экспедиции', 'Пример экспедиции 2', EKS, T_EXP, ['/ekspeditsii/']),
+    ('/primer-ekspeditsii-3/', 'пример экспедиции', 'Пример экспедиции 3', EKS, T_EXP, ['/ekspeditsii/']),
+    ('/partneram/', 'страница для партнёров', 'Партнёрам', ('О нас', '/about/'),
+     ['Кто мы: одна страница для банка, консьержа, клуба', 'Примеры поездок без цен', 'Как мы работаем с партнёром', 'Контакт для партнёров'], ['/ekspeditsii/', '/rybalka/']),
+]
+STUB_URLS = {x[0] for x in STUBS}
+for _u, _kind, _name, _crumb, _will, _rel in STUBS:
+    PAGES['stub' + _u.strip('/').replace('/', '-')] = dict(
+        short=_name, path='public' + _u + 'index.html', url=_u, kind='stub', section=_crumb[1], crumb=_crumb, hero=None,
+        stub=dict(kind=_kind, will=_will), related=_rel, wa=f'страницы «{_name}»', index=False, trip=False)
+PAGES['otchety'] = dict(short='Отчёты', path='public/otchety/index.html', url='/otchety/', kind='hub', section='/otchety/', hero=None,
+    stub=dict(kind='раздел', will=['Лента отчётов: новые сверху', 'У каждого отчёта дата, место, рыба или маршрут, кадры и ролик', 'Отбор по разделам: рыбалка, хели-ски, экспедиции']),
+    groups=[('Последние отчёты', ['/otchety/primer-1/', '/otchety/primer-2/', '/otchety/primer-3/'])], wa='раздела «Отчёты»', index=False)
+
+
+def stub_doc(meta):
+    """Текст страницы-заглушки: название и пометка, что содержания пока нет."""
+    n = meta['short']
+    return dict(title=f'{n} (заглушка)', description=f'Заглушка: {meta["stub"]["kind"]}. Содержания пока нет.', h1=n,
+                sub=f'Заглушка: {meta["stub"]["kind"]}', lead='', sections=[])
+
+
 TILES = {
     '/osetr-na-den/': dict(img='vyvazhivanie-gid', alt='Рыболов в лодке вываживает осетра, гид подсказывает, впереди горы со снегом'),
     '/freyzer-tofino/': dict(img='tofino-ostrova-gora', alt='Залив Клейоквот у Тофино: острова с лесом и гора в облаках'),
@@ -116,6 +169,9 @@ TILES = {
     '/chto-takoe-heli-ski/': dict(img='heli-lyzhnik', alt='Лыжник на склоне под скалистой вершиной'),
     '/heli-ski/': dict(img='heli-vertolet-sneg', alt='Вертолёт для хелиски на снежном склоне под вершиной'),
     '/voprosy/': dict(img=None, alt=''),
+    '/kanada/': dict(img='osetr-pyatero', alt='Пятеро в реке Фрейзер держат огромного белого осетра, за ними лес и горы, у берега лодка'),
+    '/rybalka/': dict(img='vyvazhivanie-kanyon', alt='Вываживание осетра в каньоне у Хоупа'),
+    '/ekspeditsii/': dict(img='ekspeditsiya-lager', alt='Палаточный лагерь экспедиции на берегу океана с чёрным вулканическим песком'),
 }
 
 REVIEWS = [  # настоящие отзывы со страницы /we-speak-russian, дословно; ссылка только проверенная (8.12.2026)
@@ -422,7 +478,7 @@ def footer(wa, cta_off=False, docs=None):
                    for n, u, sub in SECTIONS if sub)
     mbar = '' if cta_off else f'<div class="mbar hide" id="mbar">{wa_btn(wa)}</div>'
     return f'''<footer class="foot"><div class="wrap">
-<div class="cols"><div><p class="fh"><a href="/">{BRAND}</a></p>{first}<a href="/avtorskie-tury/">{name('/avtorskie-tury/')}</a></div>{cols}</div>
+<div class="cols"><div><p class="fh"><a href="/">{BRAND}</a></p>{first}{''.join(f'<a href="{u}">{name(u)}</a>' for u in FOOT_EXTRA)}</div>{cols}</div>
 <p class="small">{FOOT_LINE}</p>
 </div></footer>
 {mbar}
@@ -515,6 +571,7 @@ def shell(meta, doc, wa, body, cta_off=False, cls='', docs=None):
 <main id="main">
 {mono(body)}
 </main>
+{STUB_CSS}
 {footer(wa, cta_off, docs or DOCS)}
 </body>
 </html>
@@ -679,18 +736,64 @@ def lay_cols(secs, light=True, cls='two'):
     return f'<section class="sec {t}"><div class="wrap"><div class="{cls}">{"".join(col(s) for s in secs)}</div></div></section>' + ''.join(review_bands(s) for s in secs)
 
 
-def rel_tiles(meta, docs):
+def tiles(urls, docs):
     cards = []
-    for u in meta.get('related', []):
-        d = docs[u]
-        if TILES[u]['img']:
-            cards.append(f'<a class="trip" href="{u}">{picture(TILES[u]["img"], TILES[u]["alt"], "(max-width: 760px) 100vw, 50vw")}'
-                         f'<span><h3>{esc(plain(d["h1"]))}</h3><p>{esc(d["description"])}</p></span></a>')
+    for u in urls:
+        d, t = docs[u], TILES.get(u, dict(img=None, alt=''))
+        name = esc(plain(d["h1"]))
+        if t['img']:
+            cards.append(f'<a class="trip" href="{u}">{picture(t["img"], t["alt"], "(max-width: 760px) 100vw, 50vw")}'
+                         f'<span><h3>{name}</h3><p>{esc(d["description"])}</p></span></a>')
         else:
-            badge = '<span class="n">118<small>лет</small></span>' if u == '/belyy-osetr/' else '<span></span>'
-            cards.append(f'<a class="trip ref" href="{u}" style="justify-content:space-between">{badge}'
-                         f'<span><h3>{esc(plain(d["h1"]))}</h3><p>{esc(d["description"])}</p></span></a>')
+            badge = ('<span class="n">118<small>лет</small></span>' if u == '/belyy-osetr/'
+                     else '<span class="stub-tag">заглушка</span>' if u in STUB_URLS else '<span></span>')
+            cards.append(f'<a class="trip ref{" stub" if u in STUB_URLS else ""}" href="{u}" style="justify-content:space-between">{badge}'
+                         f'<span><h3>{name}</h3><p>{esc(d["description"])}</p></span></a>')
     return f'<div class="related">{"".join(cards)}</div>'
+
+
+def rel_tiles(meta, docs):
+    return tiles(meta.get('related', []), docs)
+
+
+def group_tiles(meta, docs):
+    """Плитки раздела по группам (meta['groups']) или одним списком (meta['related'])."""
+    if not meta.get('groups'):
+        return f'<section class="sec"><div class="wrap">{rel_tiles(meta, docs)}</div></section>' if meta.get('related') else ''
+    return ''.join(f'<section class="sec"><div class="wrap"><h2 class="grp">{esc(h)}</h2>{tiles(us, docs)}</div></section>'
+                   for h, us in meta['groups'])
+
+
+STUB_CSS = ('<style>.stub-note{border:1px dashed var(--grey);padding:28px 32px;margin:0 0 8px;max-width:820px}'
+            '.stub-note b{display:block;font:500 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-bottom:12px}'
+            '.stub-note ul{margin:14px 0 0;padding-left:20px}.stub-note li{margin:6px 0}'
+            '.stub-ph{background:#e9e9e9;aspect-ratio:16/7;display:flex;align-items:center;justify-content:center;color:#8a8a8a;font:500 14px var(--sans);letter-spacing:.14em;text-transform:uppercase}'
+            '.stub-tag{font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.6}.trip.ref.stub{background:#6e6e6e}'
+            'h2.grp{font:500 clamp(22px,2.4vw,30px)/1.15 var(--sans);letter-spacing:-.015em;margin:0 0 22px}</style>')
+
+
+def stub_note(meta):
+    st = meta.get('stub')
+    if not st:
+        return ''
+    will = ''.join(f'<li>{esc(x)}</li>' for x in st['will'])
+    return (f'<section class="sec"><div class="wrap"><div class="stub-note"><b>Заглушка · {esc(st["kind"])}</b>'
+            f'Содержания пока нет. Здесь будет:<ul>{will}</ul></div></div></section>')
+
+
+def stub_page(meta, doc, all_docs):
+    """Страница-заглушка: место страницы в структуре видно, содержания нет."""
+    wa = wa_link(meta['wa'])
+    out = f'''<section class="hero"><div class="wrap">
+{crumbs(meta)}
+<div class="hh"><h1>{inline(doc['h1'])}</h1>
+<div class="side"><p class="sub">{inline(doc['sub'])}</p></div></div>
+</div></section>
+<div class="wrap"><div class="stub-ph">место для фото</div></div>
+{stub_note(meta)}
+{group_tiles(meta, all_docs)}
+{cta(wa)}'''
+    return shell(meta, doc, wa, out)
 
 
 def lay_related(sec, meta, docs):
@@ -803,6 +906,8 @@ def page(meta, doc, all_docs):
     out.extend(generic(s) for s in rest)
     if 'related' not in [st[0] for st in meta.get('layout', [])] and meta.get('related'):
         out.append(lay_related(None, meta, all_docs))
+    if meta.get('groups'):
+        out.append(group_tiles(meta, all_docs))
     out.append(f'<div class="wrap"><p class="updated dark-updated" style="margin:0;padding:24px 0">Обновлено: {UPDATED}</p></div>')
     out.append(cta(wa, meta.get('cta_img')))
     return shell(meta, doc, wa, '\n'.join(out))
@@ -818,8 +923,9 @@ def hub(meta, doc, all_docs):
 <div class="side"><p class="sub">{inline(doc['sub'])}</p></div></div>
 </div></section>
 {hero_pic(meta)}
-{standfirst(doc)}
-<section class="sec"><div class="wrap">{rel_tiles(meta, all_docs)}</div></section>
+{standfirst(doc) if doc.get('lead') else ''}
+{stub_note(meta)}
+{group_tiles(meta, all_docs)}
 {cta(wa, meta.get('cta_img'))}'''
     return shell(meta, doc, wa, out)
 
@@ -971,19 +1077,29 @@ def slug(s):
 
 PAGES_BY_URL = {m['url']: m for m in PAGES.values()}
 DOCS = {}
-KINDS = dict(home=lambda meta, doc, docs: home(meta, doc), hub=hub, faq=faq_page)
+KINDS = dict(home=lambda meta, doc, docs: home(meta, doc), hub=hub, faq=faq_page, stub=stub_page)
+
+
+REDIRECTS = {'public/avtorskie-tury/index.html': '/kanada/', 'public/expeditions/index.html': '/ekspeditsii/'}
 
 
 def main():
     docs = DOCS
     for key, meta in PAGES.items():
-        docs[meta['url']] = parse(open(os.path.join(CONTENT, key + '.txt'), encoding='utf-8').read())
+        f = os.path.join(CONTENT, key + '.txt')
+        docs[meta['url']] = parse(open(f, encoding='utf-8').read()) if os.path.exists(f) else stub_doc(meta)
     for key, meta in PAGES.items():
         doc = docs[meta['url']]
         out = os.path.join(ROOT, meta['path'])
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, 'w', encoding='utf-8').write(KINDS.get(meta.get('kind'), page)(meta, doc, docs))
         print('ok', meta['path'], len(doc['title']), 'знаков в title,', len(doc['description']), 'в description')
+    for path, to in REDIRECTS.items():  # прежние адреса
+        open(os.path.join(ROOT, path), 'w', encoding='utf-8').write(
+            f'<!DOCTYPE html>\n<html lang="ru">\n<head>\n<meta charset="utf-8">\n<meta name="robots" content="noindex">\n'
+            f'<meta http-equiv="refresh" content="0; url={to}">\n<link rel="canonical" href="{SITE}{to}">\n<title>Семь экспедиций</title>\n</head>\n'
+            f'<body><a href="{to}">Перейти</a></body>\n</html>\n')
+        print('ok', path, '→', to)
 
 
 if __name__ == '__main__':

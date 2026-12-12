@@ -8,7 +8,8 @@ const { place, dark = false } = Astro.props;
 const items = [
   ['/rybalka/', 'Рыбалка'],
   ['/heli-ski/', 'Хели-ски'],
-  ['/expeditions/', 'Экспедиции'],
+  ['/ekspeditsii/', 'Экспедиции'],
+  ['/otchety/', 'Отчёты'],
   ['/stati/', 'Статьи'],
   ['/about/', 'О нас'],
 ];
@@ -22,6 +23,7 @@ const items = [
 {place === 'list' && (
   <nav class="pages" id="menu" aria-label="Разделы сайта">
     {items.map(([u, t]) => <a href={u}>{t}</a>)}
-    <a href="/avtorskie-tury/">Авторские туры в Канаду</a>
+    <a href="/kanada/">Канада</a>
+    <a href="/partneram/">Партнёрам</a>
   </nav>
 )}
