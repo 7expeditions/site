@@ -1035,6 +1035,11 @@ KINDS = dict(home=lambda meta, doc, docs: home(meta, doc), hub=hub, faq=faq_page
 
 REDIRECTS = {x: '/ekspeditsii/' for x in ('public/avtorskie-tury/index.html', 'public/expeditions/index.html', 'public/kanada/index.html',
                                           'public/rybalka/index.html', 'public/otchety/index.html')}
+# Убранные 12.12.2026 заглушки: хостинг продолжает отдавать удалённые файлы, поэтому на их месте стоят переадресации.
+REDIRECTS.update({f'public/{x}/index.html': '/ekspeditsii/' for x in (
+    'dalnyaya-rybalka-3', 'primer-ekspeditsii-1', 'primer-ekspeditsii-2', 'primer-ekspeditsii-3',
+    'otchety/primer-1', 'otchety/primer-2', 'otchety/primer-3')})
+REDIRECTS.update({f'public/{x}/index.html': '/stati/' for x in ('tunets', 'losos', 'paltus', 'reka-freyzer', 'tofino')})
 
 
 def main():
@@ -1049,6 +1054,7 @@ def main():
         open(out, 'w', encoding='utf-8').write(KINDS.get(meta.get('kind'), page)(meta, doc, docs))
         print('ok', meta['path'], len(doc['title']), 'знаков в title,', len(doc['description']), 'в description')
     for path, to in REDIRECTS.items():  # прежние адреса
+        os.makedirs(os.path.dirname(os.path.join(ROOT, path)), exist_ok=True)
         open(os.path.join(ROOT, path), 'w', encoding='utf-8').write(
             f'<!DOCTYPE html>\n<html lang="ru">\n<head>\n<meta charset="utf-8">\n<meta name="robots" content="noindex">\n'
             f'<meta http-equiv="refresh" content="0; url={to}">\n<link rel="canonical" href="{SITE}{to}">\n<title>Семь экспедиций</title>\n</head>\n'
