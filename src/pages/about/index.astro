@@ -17,7 +17,7 @@ const ld = JSON.stringify({
   },
 }, null, 2);
 ---
-<Base charset="UTF-8">
+<Base charset="UTF-8" fonts="geo">
 <Fragment slot="head">
 <title>Семь экспедиций и Вадим Рубинов: о нас</title>
 <meta name="description" content="«Семь экспедиций», Ванкувер, с 2009 года: трофейная рыбалка, хелиски и экспедиции по Северной Америке для русскоязычных групп. Основатель Вадим Рубинов.">
@@ -68,10 +68,7 @@ const ld = JSON.stringify({
       <a class="mail" href="mailto:explore@7expeditions.com">explore@7expeditions.com</a>
     </nav>
   </section>
-  <footer>
-    <div>© Семь экспедиций, 2009-2026</div>
-    <div class="place">Vancouver, Canada</div>
-  </footer>
+  <SiteMenu place="foot" />
 </main>
 <style is:global>
 .about .service{padding-top:clamp(8rem,22svh,12rem);padding-bottom:clamp(3rem,8svh,5rem)}
@@ -79,14 +76,15 @@ const ld = JSON.stringify({
   justify-content:center;align-items:center;padding:0 var(--g) clamp(3rem,8svh,5rem)}
 .founder-pic img{display:block;width:100%;height:auto}
 .founder-txt{color:#4A4338}
-.founder-txt h2{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.08em;
-  font-size:clamp(1.1rem,1.4vw,1.35rem);line-height:1.5;-webkit-text-stroke:.3px currentColor}
+.founder-txt h2{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.08em;
+  font-size:clamp(1.1rem,1.4vw,1.35rem);line-height:1.5}
 .founder-txt .role{font-family:var(--body);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--umber);margin:.5rem 0 1.6rem}
-.founder-txt p{font-family:var(--display);font-size:clamp(1rem,1.2vw,1.0625rem);line-height:1.75}
+.founder-txt p{font-family:var(--display);font-weight:300;font-size:clamp(1rem,1.2vw,1.0625rem);line-height:1.75}
 .founder-txt p+p{margin-top:1rem}
 .about .service p+p{margin-top:1.1rem}
-.door{text-align:center;padding:0 var(--g);font-family:var(--display);color:#4A4338;font-size:clamp(1rem,1.2vw,1.0625rem);line-height:1.75}
+.door{text-align:center;padding:0 var(--g);font-family:var(--display);font-weight:300;color:#4A4338;font-size:clamp(1rem,1.2vw,1.0625rem);line-height:1.75}
 .about .contact{padding-top:clamp(1.6rem,4svh,2.4rem)}
+.about .pages{margin-bottom:clamp(2.5rem,6svh,4rem)}
 @media(max-width:768px){.founder{grid-template-columns:1fr;padding-left:0;padding-right:0}.founder-txt{padding:0 var(--g)}}
 </style>
 </Base>

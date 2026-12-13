@@ -1,0 +1,107 @@
+---
+// Английская страница о компании (владелец, 13.12.2026): для поставщиков, которым приходит наш запрос.
+// Ссылка на неё — EN в нижней строке сайта и в подписи писем. Название по-английски словом: Seven Expeditions.
+// Факты те же, что на «О нас» и на страницах экспедиций; новых нет.
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import SiteMenu from '../../components/SiteMenu.astro';
+import '../../styles/tokens.css';
+import '../../styles/grain.css';
+import '../../styles/home.css';
+const ld = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  url: 'https://7expeditions.com/en/',
+  inLanguage: 'en',
+  mainEntity: { '@id': 'https://7expeditions.com/#org' },
+  about: {
+    '@type': 'Organization', '@id': 'https://7expeditions.com/#org', name: 'Seven Expeditions',
+    alternateName: ['7 Expeditions', 'Семь экспедиций'], url: 'https://7expeditions.com/', foundingDate: '2009',
+    email: 'explore@7expeditions.com',
+    address: { '@type': 'PostalAddress', addressLocality: 'Vancouver', addressRegion: 'BC', addressCountry: 'CA' },
+    founder: { '@type': 'Person', '@id': 'https://7expeditions.com/#vadim', name: 'Vadim Rubinov' },
+  },
+}, null, 2);
+---
+<Base charset="UTF-8" fonts="geo" lang="en">
+<Fragment slot="head">
+<title>Seven Expeditions: trophy fishing, heli-skiing and expeditions. Vancouver, since 2009</title>
+<meta name="description" content="Seven Expeditions (7expeditions.com) is a Vancouver company that has organised trophy fishing, heli-skiing and expeditions for Russian-speaking private groups since 2009.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://7expeditions.com/en/">
+<meta property="og:site_name" content="Seven Expeditions">
+<meta property="og:title" content="Seven Expeditions">
+<meta property="og:description" content="Trophy fishing, heli-skiing and expeditions for Russian-speaking private groups. Vancouver, since 2009.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://7expeditions.com/en/">
+<meta property="og:image" content="https://7expeditions.com/og-home.jpg">
+<meta property="og:locale" content="en_CA">
+</Fragment>
+<Fragment slot="head-end">
+<script type="application/ld+json" is:inline set:html={'\n' + ld}></script>
+</Fragment>
+
+<div class="band band-top fixed-ui dark" aria-hidden="true"></div>
+<a class="logo fixed-ui dark" href="/en/" aria-label="Seven Expeditions"><span class="w1">SEVEN&nbsp;</span><span class="w2">EXPEDITIONS</span></a>
+<SiteMenu place="top" dark en />
+
+<main class="about en">
+  <section class="service" aria-label="About us">
+    <h1>Seven Expeditions</h1>
+    <p>Seven Expeditions is a Vancouver company. Since 2009 we have organised trophy fishing, heli-skiing and expeditions in North America and beyond for Russian-speaking guests: families, groups of friends and business partners.</p>
+    <p>Every expedition takes months of preparation, so we run only a few each year. That is what the number in our name stands for.</p>
+    <p>Each trip is built for one private group. We book the lodges, guides, boats and helicopters ourselves, so if you have received an enquiry from us, it comes on behalf of such a group.</p>
+  </section>
+
+  <section class="what" aria-label="What we do">
+    <h2>What we do</h2>
+    <ul>
+      <li>White sturgeon on the Fraser River, British Columbia</li>
+      <li>Salmon and halibut in the Pacific off Tofino, Vancouver Island</li>
+      <li>Heli-skiing in British Columbia, Alaska and Iceland</li>
+      <li>Custom expeditions in Canada and beyond</li>
+    </ul>
+  </section>
+
+  <section class="founder" aria-label="Founder">
+    <div class="founder-pic"><Pic pic={{ src: '/about/img/vadim.jpg', alt: 'Vadim Rubinov in a boat holding a chinook salmon' }} sizes="(max-width:768px) 100vw, 34rem" /></div>
+    <div class="founder-txt">
+      <h2>Vadim Rubinov</h2>
+      <p class="role">Founder</p>
+      <p>Born in Siberia, raised in Leningrad. In the mountains since childhood: school hiking trips first, serious ski routes later. Served in the airborne forces.</p>
+      <p>A nuclear geophysicist by training and a ski coach by vocation. In 2009 he moved to Vancouver and founded Seven Expeditions.</p>
+    </div>
+  </section>
+
+  <p class="door">Our website is in Russian. We speak Russian and English, and Vadim answers himself.</p>
+  <section class="contact" aria-label="Contact">
+    <nav class="contact-links">
+      <a class="mail" href="mailto:explore@7expeditions.com">explore@7expeditions.com</a>
+      <a href="https://wa.me/17788553539">WhatsApp</a>
+      <a href="https://t.me/VadimRubinov">Telegram</a>
+    </nav>
+  </section>
+  <p class="door same">Seven Expeditions · 7expeditions.com · Vancouver, British Columbia, Canada</p>
+  <SiteMenu place="foot" en />
+</main>
+<style is:global>
+.about .service{padding-top:clamp(8rem,22svh,12rem);padding-bottom:clamp(3rem,8svh,5rem)}
+.about .service p+p{margin-top:1.1rem}
+.what{text-align:center;padding:0 var(--g) clamp(3.5rem,9svh,5.5rem);color:#4A4338}
+.what h2,.founder-txt h2{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.08em;
+  font-size:clamp(1.1rem,1.4vw,1.35rem);line-height:1.5}
+.what ul{list-style:none;margin-top:1.4rem;font-weight:300;font-size:clamp(1rem,1.2vw,1.0625rem);line-height:1.75}
+.what li+li{margin-top:.35rem}
+.founder{display:grid;grid-template-columns:minmax(0,34rem) minmax(0,30rem);gap:clamp(2rem,5vw,4.5rem);
+  justify-content:center;align-items:center;padding:0 var(--g) clamp(3rem,8svh,5rem)}
+.founder-pic img{display:block;width:100%;height:auto}
+.founder-txt{color:#4A4338}
+.founder-txt .role{font-family:var(--body);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--umber);margin:.5rem 0 1.6rem}
+.founder-txt p{font-family:var(--display);font-weight:300;font-size:clamp(1rem,1.2vw,1.0625rem);line-height:1.75}
+.founder-txt p+p{margin-top:1rem}
+.door{text-align:center;padding:0 var(--g);font-family:var(--display);font-weight:300;color:#4A4338;font-size:clamp(1rem,1.2vw,1.0625rem);line-height:1.75}
+.door.same{padding-bottom:clamp(2.5rem,6svh,4rem);font-size:.84rem;letter-spacing:.06em;color:var(--umber)}
+.about .contact{padding-top:clamp(1.6rem,4svh,2.4rem);padding-bottom:clamp(1.6rem,4svh,2.4rem)}
+@media(max-width:768px){.founder{grid-template-columns:1fr;padding-left:0;padding-right:0}.founder-txt{padding:0 var(--g)}}
+</style>
+</Base>

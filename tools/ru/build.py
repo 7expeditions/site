@@ -27,20 +27,21 @@ SITE = 'https://7expeditions.com'
 WA = '17788553539'
 UPDATED = 'декабрь 2026'
 UPDATED_ISO = '2026-12-08'
-CSS_V = '10'
+CSS_V = '11'
 
 # Дизайн v4 «Репортаж» (9.12.2026): белый фон, чёрный текст, все фото чёрно-белые (фильтр в ru.css), шрифт Geologica.
 # Первый экран: заголовок и кнопка, под ними фото во всю ширину с подписью (подпись = alt), под фото вводный абзац.
 # У страницы поездки layout — порядок разделов и их макеты;
 # раздел, которого нет в layout, выводится простым макетом, так что новый текст не пропадёт.
 
+# Верх один на весь сайт (владелец, 13.12.2026): название прописными с разрядкой, «Экспедиции», «О нас», отдельно значки WhatsApp и Telegram;
+# нижние ссылки в строку. Тот же вид на цветных страницах: src/components/SiteMenu.astro и src/styles/home.css.
 # Структура сайта (владелец, 12.12.2026): разделов нет. Меню: «Экспедиции» (один список всего, что мы делаем) и «О нас».
 # Статьи, частые вопросы и «Партнёрам» — в подвале. То же меню и подвал на цветных страницах: src/components/SiteMenu.astro.
-# Список экспедиций (порядок плиток, заглушки) — src/data/expeditions.json; сама страница списка — src/pages/ekspeditsii/index.astro.
-SECTIONS = [('Экспедиции', '/ekspeditsii/'), ('О нас', '/about/')]
-FOOT = [('Статьи', '/stati/'), ('Частые вопросы', '/voprosy/'), ('Партнёрам', '/partneram/')]
+# Список экспедиций (порядок плиток, заглушки) — src/data/expeditions.json; сама страница списка — src/pages/expeditions/index.astro.
+SECTIONS = [('Экспедиции', '/expeditions/'), ('О нас', '/about/')]
+FOOT = [('Статьи', '/articles/'), ('Частые вопросы', '/faq/'), ('Партнёрам', '/partners/')]
 BRAND = 'Семь экспедиций'
-BRAND_SUB = 'Трофейная рыбалка, хели-ски, экспедиции'
 FOOT_LINE = 'Семь экспедиций · Ванкувер, Британская Колумбия, Канада · с 2009 года'
 ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": BRAND, "url": SITE + "/"}
 
@@ -53,13 +54,13 @@ STATS = [  # число и слова при нём — дословно из т
 
 
 PAGES = {
-    'stati': dict(short='Статьи', path='public/stati/index.html', url='/stati/', kind='hub', section=None, hero=None,
-        related=['/belyy-osetr/', '/chto-takoe-heli-ski/'], wa='страницы «Статьи»', index=True),
-    'voprosy': dict(short='Частые вопросы', path='public/voprosy/index.html', url='/voprosy/', kind='faq', section=None, hero=None,
+    'stati': dict(short='Статьи', path='public/articles/index.html', url='/articles/', kind='hub', section=None, hero=None,
+        related=['/white-sturgeon/', '/what-is-heli-ski/'], wa='страницы «Статьи»', index=True),
+    'voprosy': dict(short='Частые вопросы', path='public/faq/index.html', url='/faq/', kind='faq', section=None, hero=None,
         wa='страницы «Частые вопросы»', index=True, updated_iso='2026-12-11'),
-    'osetr-na-den': dict(short='Осётр на один день', path='public/osetr-na-den/index.html', url='/osetr-na-den/', section='/ekspeditsii/', crumb=('Экспедиции', '/ekspeditsii/'),
+    'osetr-na-den': dict(short='Осётр на один день', path='public/sturgeon-day/index.html', url='/sturgeon-day/', section='/expeditions/', crumb=('Экспедиции', '/expeditions/'),
         hero='osetr-troe-gory', hero_alt='Трое в реке Фрейзер держат крупного белого осетра, за ними горы со снегом',
-        cta_img='vyvazhivanie-vershina', related=['/freyzer-tofino/', '/belyy-osetr/'],
+        cta_img='vyvazhivanie-vershina', related=['/fraser-tofino/', '/white-sturgeon/'],
         wa='«Рыбалка на осетра на один день»', hero_y='62%', updated_iso='2026-12-09',
         brief_cta='Вадим Рубинов, Ванкувер. Возим гостей на Фрейзер с 2009 года.',
         measure=dict(img='osetr-gigant', alt='Рыболов стоит в реке Фрейзер рядом с огромным белым осетром', big='3,20', unit='м',
@@ -68,26 +69,26 @@ PAGES = {
         layout=[('measure', 'белый осётр'), ('steps', 'как проходит день'), ('deep_gallery', 'правила'), ('calendar', 'когда ехать'),
                 ('cols', ['кому подходит', 'что взять с собой']), ('faq', 'частые вопросы'), ('related', 'больше одного дня')],
         index=False),  # открыть для поиска вместе с переадресацией старой страницы (после сверки 15.12.2026)
-    'freyzer-tofino': dict(short='Неделя: Фрейзер и Тофино', path='public/freyzer-tofino/index.html', url='/freyzer-tofino/', section='/ekspeditsii/', crumb=('Экспедиции', '/ekspeditsii/'),
+    'freyzer-tofino': dict(short='Неделя: Фрейзер и Тофино', path='public/fraser-tofino/index.html', url='/fraser-tofino/', section='/expeditions/', crumb=('Экспедиции', '/expeditions/'),
         hero='kanyon-dzhet', hero_alt='След лодки с водомётом в каньоне Фрейзера, удилища на корме, горы и облака',
-        cta_img='tofino-bereg', related=['/osetr-na-den/', '/belyy-osetr/'],
+        cta_img='tofino-bereg', related=['/sturgeon-day/', '/white-sturgeon/'],
         wa='«Неделя рыбалки: Фрейзер и Тофино»', index=True,
         layout=[('map', ''), ('bento', 'река', dict(label='Дни 1 - 4')), ('bento', 'океан', dict(light=True, label='Дни 5 - 7')),
                 ('days', 'программа по дням'), ('cols', ['что можно поменять', 'почему'], dict(light=False))]),
-    'heliski': dict(short='Хели-ски', path='public/heli-ski/index.html', url='/heli-ski/', section='/ekspeditsii/', crumb=('Экспедиции', '/ekspeditsii/'), updated_iso='2026-12-10',
+    'heliski': dict(short='Хели-ски', path='public/heli-ski/index.html', url='/heli-ski/', section='/expeditions/', crumb=('Экспедиции', '/expeditions/'), updated_iso='2026-12-10',
         hero='heli-vertolet-oblaka', hero_alt='Вертолёт над заснеженной вершиной среди облаков',
-        cta_img='heli-sklon-fjord', related=['/chto-takoe-heli-ski/'],
+        cta_img='heli-sklon-fjord', related=['/what-is-heli-ski/'],
         wa='«Хели-ски туры»', index=True, itinerary=['Британская Колумбия', 'Аляска', 'Исландия', 'Камчатка'],
         layout=[('plain', 'где кататься'), ('plain', 'как идут дни'),
                 ('photo_split', 'свой вертолёт', dict(img='heli-vertolet-sneg', alt='Вертолёт для хелиски на снежном склоне под вершиной')),
                 ('plain', 'наш опыт'), ('plain', 'логистика'), ('faq', 'частые вопросы'), ('sources', 'источники')]),
-    'belyy-osetr': dict(short='Белый осётр', path='public/belyy-osetr/index.html', url='/belyy-osetr/', section=None, crumb=('Статьи', '/stati/'),
+    'belyy-osetr': dict(short='Белый осётр', path='public/white-sturgeon/index.html', url='/white-sturgeon/', section=None, crumb=('Статьи', '/articles/'),
         hero='osetr-osen', hero_alt='Трое рыболовов в реке Фрейзер держат огромного белого осетра перед отпуском',
-        related=['/osetr-na-den/', '/freyzer-tofino/'], updated_iso='2026-12-09',
+        related=['/sturgeon-day/', '/fraser-tofino/'], updated_iso='2026-12-09',
         wa='справки «Белый осётр реки Фрейзер»', index=True, article=True, stats=STATS,
         about={"@type": "Thing", "name": "Белый осётр", "alternateName": "Acipenser transmontanus",
                "sameAs": ["https://en.wikipedia.org/wiki/White_sturgeon"]}),
-    'chto-takoe-heli-ski': dict(short='Что такое хели-ски', path='public/chto-takoe-heli-ski/index.html', url='/chto-takoe-heli-ski/', section=None, crumb=('Статьи', '/stati/'),
+    'chto-takoe-heli-ski': dict(short='Что такое хели-ски', path='public/what-is-heli-ski/index.html', url='/what-is-heli-ski/', section=None, crumb=('Статьи', '/articles/'),
         hero='heli-pukhlyak', hero_alt='Лыжник в глубоком снегу на крутом склоне', updated_iso='2026-12-10',
         wa='статьи «Что такое хели-ски»', index=True, article=True,
         about={"@type": "Thing", "name": "Хели-ски", "alternateName": ["хелиски", "heli-skiing"],
@@ -100,8 +101,8 @@ PAGES = {
 # страницу завести в PAGES с текстом в content/.
 T_EXP = ['Что это было: место, рыба или маршрут', 'Свои фото и ролик', 'Как это устроено и что можно поменять', 'Частые вопросы']
 EXPEDITIONS = json.load(open(os.path.join(ROOT, 'src/data/expeditions.json'), encoding='utf-8'))
-STUBS = [(e['url'], 'экспедиция', e['name'], ('Экспедиции', '/ekspeditsii/'), T_EXP, []) for e in EXPEDITIONS if e.get('stub')] + [
-    ('/partneram/', 'страница для партнёров', 'Партнёрам', None,
+STUBS = [(e['url'], 'экспедиция', e['name'], ('Экспедиции', '/expeditions/'), T_EXP, []) for e in EXPEDITIONS if e.get('stub')] + [
+    ('/partners/', 'страница для партнёров', 'Партнёрам', None,
      ['Кто мы: одна страница для банка, консьержа, клуба', 'Примеры поездок без цен', 'Как мы работаем с партнёром', 'Контакт для партнёров'], []),
 ]
 STUB_URLS = {x[0] for x in STUBS}
@@ -119,15 +120,15 @@ def stub_doc(meta):
 
 
 TILES = {
-    '/osetr-na-den/': dict(img='vyvazhivanie-gid', alt='Рыболов в лодке вываживает осетра, гид подсказывает, впереди горы со снегом'),
-    '/freyzer-tofino/': dict(img='tofino-ostrova-gora', alt='Залив Клейоквот у Тофино: острова с лесом и гора в облаках'),
-    '/belyy-osetr/': dict(img=None, alt=''),
-    '/chto-takoe-heli-ski/': dict(img='heli-lyzhnik', alt='Лыжник на склоне под скалистой вершиной'),
+    '/sturgeon-day/': dict(img='vyvazhivanie-gid', alt='Рыболов в лодке вываживает осетра, гид подсказывает, впереди горы со снегом'),
+    '/fraser-tofino/': dict(img='tofino-ostrova-gora', alt='Залив Клейоквот у Тофино: острова с лесом и гора в облаках'),
+    '/white-sturgeon/': dict(img=None, alt=''),
+    '/what-is-heli-ski/': dict(img='heli-lyzhnik', alt='Лыжник на склоне под скалистой вершиной'),
     '/heli-ski/': dict(img='heli-vertolet-sneg', alt='Вертолёт для хелиски на снежном склоне под вершиной'),
-    '/voprosy/': dict(img=None, alt=''),
+    '/faq/': dict(img=None, alt=''),
     '/kanada/': dict(img='osetr-pyatero', alt='Пятеро в реке Фрейзер держат огромного белого осетра, за ними лес и горы, у берега лодка'),
     '/rybalka/': dict(img='vyvazhivanie-kanyon', alt='Вываживание осетра в каньоне у Хоупа'),
-    '/ekspeditsii/': dict(img='ekspeditsiya-lager', alt='Палаточный лагерь экспедиции на берегу океана с чёрным вулканическим песком'),
+    '/expeditions/': dict(img='ekspeditsiya-lager', alt='Палаточный лагерь экспедиции на берегу океана с чёрным вулканическим песком'),
 }
 
 REVIEWS = [  # настоящие отзывы со страницы /we-speak-russian, дословно; ссылка только проверенная (8.12.2026)
@@ -242,7 +243,9 @@ def add(sec, kind, item):
 
 WA_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.2 1.3 15.2 0 12 0 5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.6-8.3z"/></svg>')
 CHEV = '<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
-BURGER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="b-open" d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="1.8" fill="none"/><path class="b-close" d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>'
+BURGER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="b-open" d="M3 7.5h18M3 16.5h18" stroke="currentColor" stroke-width="1.4" fill="none"/><path class="b-close" d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>'
+TG = 'VadimRubinov'
+TG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.3 3.2 1.9 11.1c-1 .4-1 1.3-.1 1.6l5.1 1.6 2 6.2c.2.7.9.8 1.4.4l2.9-2.7 5.2 3.8c.7.5 1.4.2 1.6-.7L23.6 4.6c.3-1.1-.5-1.7-1.3-1.4zM9.8 14.9l9.2-7.6c.3-.2.5.1.3.3l-7.4 7.9-.4 3.6-1.7-4.2z"/></svg>'
 ARR = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg>'
 PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>'
 
@@ -417,9 +420,9 @@ def header(meta, wa):
     links = ''.join(f'<a href="{u}"' + (' aria-current="page"' if u == cur else '') + f'>{esc(name)}</a>' for name, u in SECTIONS)
     return f'''<a class="skip" href="#main">Перейти к основному тексту</a>
 <header class="top" id="top"><div class="wrap">
-<a class="brand" href="/">{BRAND}<small>{BRAND_SUB}</small></a>
+<a class="brand" href="/"><span class="w1">Семь&nbsp;</span><span class="w2">экспедиций</span></a>
 <nav class="nav" aria-label="Разделы">{links}</nav>
-{wa_btn(wa, 'WhatsApp', 'btn', label='Написать в WhatsApp')}
+<span class="msg"><a href="{wa}" rel="nofollow" aria-label="WhatsApp" title="WhatsApp">{WA_ICON}</a><a href="https://t.me/{TG}" rel="nofollow" aria-label="Telegram" title="Telegram">{TG_ICON}</a></span>
 <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mnav">{BURGER}</button>
 </div>
 <nav class="mnav" id="mnav" aria-label="Меню">{links}{wa_btn(wa)}</nav>
@@ -431,8 +434,8 @@ def footer(wa, cta_off=False, docs=None):
     links = ''.join(f'<a href="{u}">{esc(n)}</a>' for n, u in SECTIONS + FOOT)
     mbar = '' if cta_off else f'<div class="mbar hide" id="mbar">{wa_btn(wa)}</div>'
     return f'''<footer class="foot"><div class="wrap">
-<div class="cols"><div><p class="fh"><a href="/">{BRAND}</a></p>{links}</div></div>
-<p class="small">{FOOT_LINE}</p>
+<nav class="flinks" aria-label="Страницы сайта">{links}</nav>
+<p class="small"><span>{FOOT_LINE}</span><a href="/en/" hreflang="en" lang="en">EN</a></p>
 </div></footer>
 {mbar}
 <script>
@@ -558,7 +561,7 @@ def home(meta, doc):
     fish, heli, work = sec_by(doc, 'рыбалка'), sec_by(doc, 'хелиски'), sec_by(doc, 'как мы работаем')
     rev = sec_by(doc, 'отзывы')
     if fish:
-        urls = ['/osetr-na-den/', '/freyzer-tofino/', '/belyy-osetr/']
+        urls = ['/sturgeon-day/', '/fraser-tofino/', '/white-sturgeon/']
         cs = list(zip(urls, fish['cards']))
         def mk(n, u, c, cls, sizes):
             m = c['meta'] + ['', '']
@@ -698,7 +701,7 @@ def tiles(urls, docs):
             cards.append(f'<a class="trip" href="{u}">{picture(t["img"], t["alt"], "(max-width: 760px) 100vw, 50vw")}'
                          f'<span><h3>{name}</h3><p>{esc(d["description"])}</p></span></a>')
         else:
-            badge = ('<span class="n">118<small>лет</small></span>' if u == '/belyy-osetr/'
+            badge = ('<span class="n">118<small>лет</small></span>' if u == '/white-sturgeon/'
                      else '<span class="stub-tag">заглушка</span>' if u in STUB_URLS else '<span></span>')
             cards.append(f'<a class="trip ref{" stub" if u in STUB_URLS else ""}" href="{u}" style="justify-content:space-between">{badge}'
                          f'<span><h3>{name}</h3><p>{esc(d["description"])}</p></span></a>')
@@ -1033,13 +1036,19 @@ DOCS = {}
 KINDS = dict(home=lambda meta, doc, docs: home(meta, doc), hub=hub, faq=faq_page, stub=stub_page)
 
 
-REDIRECTS = {x: '/ekspeditsii/' for x in ('public/avtorskie-tury/index.html', 'public/expeditions/index.html', 'public/kanada/index.html',
-                                          'public/rybalka/index.html', 'public/otchety/index.html')}
+REDIRECTS = {x: '/expeditions/' for x in ('public/avtorskie-tury/index.html', 'public/kanada/index.html',
+                                          'public/rybalka/index.html', 'public/otchety/index.html', 'public/ekspeditsii/index.html')}
 # Убранные 12.12.2026 заглушки: хостинг продолжает отдавать удалённые файлы, поэтому на их месте стоят переадресации.
-REDIRECTS.update({f'public/{x}/index.html': '/ekspeditsii/' for x in (
+REDIRECTS.update({f'public/{x}/index.html': '/expeditions/' for x in (
     'dalnyaya-rybalka-3', 'primer-ekspeditsii-1', 'primer-ekspeditsii-2', 'primer-ekspeditsii-3',
     'otchety/primer-1', 'otchety/primer-2', 'otchety/primer-3')})
-REDIRECTS.update({f'public/{x}/index.html': '/stati/' for x in ('tunets', 'losos', 'paltus', 'reka-freyzer', 'tofino')})
+REDIRECTS.update({f'public/{x}/index.html': '/articles/' for x in ('tunets', 'losos', 'paltus', 'reka-freyzer', 'tofino')})
+# Адреса до 13.12.2026 (транслит): отправляют на английские.
+REDIRECTS.update({f'public/{a}/index.html': f'/{b}/' for a, b in (
+    ('osetr-na-den', 'sturgeon-day'), ('freyzer-tofino', 'fraser-tofino'), ('belyy-osetr', 'white-sturgeon'),
+    ('chto-takoe-heli-ski', 'what-is-heli-ski'), ('stati', 'articles'), ('voprosy', 'faq'), ('partneram', 'partners'),
+    ('rybalka-na-tuntsa', 'bluefin-tuna'), ('dalnyaya-rybalka-2', 'fishing-2'),
+    ('ekspeditsiya-1', 'expedition-1'), ('ekspeditsiya-2', 'expedition-2'), ('ekspeditsiya-3', 'expedition-3'))})
 
 
 def main():

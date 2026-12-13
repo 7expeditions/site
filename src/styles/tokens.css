@@ -23,9 +23,10 @@
   --fs-body:clamp(1rem,1.2vw,1.0625rem);  /* текст абзацев */
   --lh-body:1.75;
 
-  /* старые имена на главной и служебных страницах */
+  /* главная, список, «О нас», /en/, 404; --serif и --sans остались у страниц под группы */
   --char:var(--ink);
   --umber:var(--dim);
-  --display:var(--serif);
-  --body:var(--sans);
+  --geo:'Geologica',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --display:var(--geo);   /* один шрифт сайта, тот же, что в «Репортаже» (владелец, 13.12.2026) */
+  --body:var(--geo);
 }

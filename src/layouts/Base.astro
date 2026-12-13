@@ -3,11 +3,13 @@
 // Свой head страницы (title, description, og, canonical, robots, JSON-LD) передаётся как есть.
 interface Props {
   head?: string;                      // готовый HTML из содержания страницы
-  fonts?: 'all' | 'golos' | 'none';
+  fonts?: 'all' | 'golos' | 'geo' | 'none';   // geo — Geologica со своего сервера (@font-face в home.css)
+  lang?: string;
   icon?: 'seven' | 'none' | 'off';   // off — без фавикона
   charset?: string;
 }
-const { head, fonts = 'all', icon = 'seven', charset = 'utf-8' } = Astro.props;
+const { head, fonts = 'all', icon = 'seven', charset = 'utf-8', lang = 'ru' } = Astro.props;
+const google = fonts === 'all' || fonts === 'golos';
 const FONT_URL = {
   all: 'https://fonts.googleapis.com/css2?family=Prata&family=Golos+Text:wght@400;500&display=swap',
   golos: 'https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500&display=swap',
@@ -16,7 +18,7 @@ const FONT_URL = {
 // Иконка для экрана телефона: public/apple-touch-icon.png, 180×180, та же «7» на тёмном фоне #221E18. public/favicon.ico — для страниц вне шаблона.
 ---
 <!DOCTYPE html>
-<html lang="ru">
+<html lang={lang}>
 <head>
 <meta charset={charset}>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,9 +28,11 @@ const FONT_URL = {
 {icon === 'seven' && <link rel="icon" href="/favicon.svg" type="image/svg+xml">}
 {icon === 'seven' && <link rel="apple-touch-icon" href="/apple-touch-icon.png">}
 {icon === 'none' && <link rel="icon" href="data:,">}
-{fonts !== 'none' && <link rel="preconnect" href="https://fonts.googleapis.com">}
-{fonts !== 'none' && <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>}
-{fonts !== 'none' && <link href={FONT_URL[fonts]} rel="stylesheet">}
+{google && <link rel="preconnect" href="https://fonts.googleapis.com">}
+{google && <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>}
+{google && <link href={FONT_URL[fonts]} rel="stylesheet">}
+{fonts === 'geo' && <link rel="preload" href="/avtorskie-tury/assets/fonts/geologica-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>}
+{fonts === 'geo' && <link rel="preload" href="/avtorskie-tury/assets/fonts/geologica-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>}
 <slot name="head-end" />
 </head>
 <body>

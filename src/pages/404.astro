@@ -1,11 +1,12 @@
 ---
 // Страница ошибки в общем стиле: название, одна строка, выход на главную и контакты.
 import Base from '../layouts/Base.astro';
+import SiteMenu from '../components/SiteMenu.astro';
 import '../styles/tokens.css';
 import '../styles/grain.css';
 import '../styles/home.css';
 ---
-<Base charset="UTF-8">
+<Base charset="UTF-8" fonts="geo">
 <Fragment slot="head">
 <title>Страница не найдена | Семь экспедиций</title>
 <meta name="robots" content="noindex">
@@ -23,10 +24,7 @@ import '../styles/home.css';
     <a class="mail" href="mailto:explore@7expeditions.com">explore@7expeditions.com</a>
   </nav>
 </section>
-<footer>
-  <div>© Семь экспедиций, 2009-2026</div>
-  <div class="place">Vancouver, Canada</div>
-</footer>
+<SiteMenu place="foot" />
 </div>
 <style is:global>
 .home-link{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:.3rem}
