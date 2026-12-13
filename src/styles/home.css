@@ -11,7 +11,7 @@
 html{scroll-behavior:smooth;scroll-snap-type:y proximity}
 .hero,.screen{scroll-snap-align:start}
 .last{min-height:100svh;display:flex;flex-direction:column;scroll-snap-align:start}
-.last .service{flex:1;display:flex;flex-direction:column;justify-content:center}
+.last .service{flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:clamp(9rem,22svh,12rem)}  /* верх не уже закреплённой шапки: заголовок не уходит под неё на низком окне */
 body{background:var(--bg);color:var(--char);font-family:var(--body);
   font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 .hero{position:relative;height:100svh;isolation:isolate}
@@ -60,7 +60,6 @@ body{background:var(--bg);color:var(--char);font-family:var(--body);
 .menu-item,.dock a{font-family:var(--body);font-size:.72rem;letter-spacing:.3em;
   text-transform:uppercase;padding-bottom:.4rem;border-bottom:1px solid transparent;transition:border-color .4s}
 .menu-item:hover,.menu-item:focus-visible,.dock a:hover,.dock a:focus-visible{border-color:currentColor;outline:none}
-.dock.off{opacity:0;visibility:hidden}
 .menu-jump{display:none;align-items:center;justify-content:center;width:34px;height:34px;margin:-6px 0;transition:opacity .3s}
 .menu-jump:hover,.menu-jump:focus-visible{opacity:.6;outline:none}
 .menu-jump svg{width:24px;height:24px}
@@ -72,6 +71,7 @@ body{background:var(--bg);color:var(--char);font-family:var(--body);
 @media(max-width:768px){
   .menu{right:16px;top:38px}
   .menu:has(.keep){right:24px;top:42px}
+  .dock.off{opacity:0;visibility:hidden}  /* только на телефоне: внизу экрана, прячется у подвала */
   .dock.low{display:flex;top:auto;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));justify-content:center;gap:3rem}
 }
 .screen-title a{color:inherit;text-decoration:none}
