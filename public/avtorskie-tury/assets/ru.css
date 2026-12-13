@@ -63,18 +63,16 @@ strong,b{font-weight:500}
 /* шапка */
 .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:29px 0;transition:padding .3s,box-shadow .3s}
 .top.solid{padding:17px 0;box-shadow:0 1px 0 var(--line)}
-.top>.wrap{display:flex;align-items:center;gap:16px clamp(26px,3vw,42px);line-height:22px}
-/* верх как на цветных страницах: название прописными с разрядкой, пункты меню, за чертой значки WhatsApp и Telegram */
-.brand{margin-right:auto;text-decoration:none;font-size:15px;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap}
+.top>.wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px clamp(26px,3vw,42px);line-height:22px}
+/* верх как на цветных страницах: название прописными с разрядкой слева, меню по центру, WhatsApp и Telegram словами справа */
+.brand{justify-self:start;text-decoration:none;font-size:15px;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap}
 .brand .w1{font-weight:500}.brand .w2{font-weight:400;opacity:.85}
 .nav{display:flex;align-items:center;gap:clamp(26px,3vw,42px);font-size:11.5px;font-weight:400;letter-spacing:.3em;text-transform:uppercase;white-space:nowrap}
 .nav>a,.dd>button{color:var(--ink);text-decoration:none;background:none;border:0;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:0 0 6px;border-bottom:1px solid transparent;display:flex;align-items:center;gap:6px;transition:border-color .4s}
 .nav>a:hover,.nav>a:focus-visible,.nav>a[aria-current],.dd>button:hover,.dd:focus-within>button{border-bottom-color:currentColor;outline:none}
-.msg{display:flex;align-items:center;gap:6px}
-.msg::before{content:"";width:1px;height:15px;background:currentColor;opacity:.45;margin-right:clamp(11px,1.6vw,24px)}
-.msg a{display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin:-6px 0;color:var(--ink);transition:opacity .3s}
-.msg a:hover,.msg a:focus-visible{opacity:.55;outline:none}
-.msg svg{width:18px;height:18px;fill:currentColor}
+.msg{justify-self:end;display:flex;align-items:center;gap:clamp(26px,3vw,42px);font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;white-space:nowrap}
+.msg a{color:var(--ink);text-decoration:none;padding:0 0 6px;border-bottom:1px solid transparent;transition:border-color .4s}
+.msg a:hover,.msg a:focus-visible{border-bottom-color:currentColor;outline:none}
 .dd>button svg{width:10px;height:6px}
 .dd{position:relative}
 .panel{position:absolute;top:100%;left:-18px;min-width:320px;padding:10px;background:#fff;color:var(--ink);border:1px solid var(--ink);opacity:0;visibility:hidden;transform:translateY(6px);transition:.2s}
@@ -86,12 +84,12 @@ strong,b{font-weight:500}
 .top .btn{min-height:44px;padding:0 20px;font-size:15px;background:var(--ink);color:#fff}
 .top .btn svg{width:17px;height:17px}
 .top .btn:hover{background:#3a3a3a}
-.burger{display:none;width:34px;height:34px;margin:-6px 0;padding:0;align-items:center;justify-content:center;background:none;border:0;color:var(--ink);cursor:pointer}
+.burger{display:none;justify-self:end;width:34px;height:34px;margin:-6px 0;padding:0;align-items:center;justify-content:center;background:none;border:0;color:var(--ink);cursor:pointer}
 .burger svg{width:24px;height:24px}.burger .b-close{display:none}
 .menu-open .burger .b-open{display:none}.menu-open .burger .b-close{display:block}
 .mnav{display:none}
 @media (max-width:900px){
-  .nav,.top .lang{display:none}.burger{display:flex}.msg::before{display:none}.top>.wrap{gap:6px}
+  .nav,.top .lang,.msg{display:none}.burger{display:flex}.top>.wrap{grid-template-columns:1fr auto}
   .mnav{position:fixed;inset:0;top:0;z-index:-1;background:#fff;padding:100px var(--pad) 40px;overflow:auto;flex-direction:column}
   .menu-open .mnav{display:flex}
   .top.menu-open{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}  /* размытие делает шапку рамкой для меню, и оно обрезается по её высоте */
@@ -253,11 +251,14 @@ strong,b{font-weight:500}
 
 /* подвал */
 .foot{padding:72px 0 40px}
-.foot .flinks{display:flex;flex-wrap:wrap;gap:16px clamp(26px,3.4vw,48px);font-size:11.5px;letter-spacing:.3em;text-transform:uppercase}
+.foot .fcols{display:flex;justify-content:space-between;gap:48px}
+.foot .fcols nav{display:flex;flex-direction:column;gap:17px;align-items:flex-start;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase}
+.foot .fcols nav+nav{align-items:flex-end}
+.foot .fcols a.mail{text-transform:none;letter-spacing:.08em;font-size:13.5px}
 .foot a{color:var(--ink);text-decoration:none;padding-bottom:6px;border-bottom:1px solid transparent;transition:border-color .4s}.foot a:hover,.foot a:focus-visible{border-bottom-color:currentColor;outline:none}
 .foot .small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin:56px 0 0;padding-top:24px;border-top:1px solid var(--line);font:400 14px var(--sans);color:var(--grey)}
 .foot .small a{color:var(--grey);letter-spacing:.22em;font-size:11.5px;border-bottom-color:var(--line);padding-bottom:3px}
-@media (max-width:640px){.foot .flinks{flex-direction:column;gap:18px}}
+@media (max-width:640px){.foot .fcols{flex-direction:column;gap:42px}.foot .fcols nav+nav{align-items:flex-start}}
 .mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:15;display:none;transition:transform .3s}
 .mbar .btn{width:100%;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .mbar.hide{transform:translateY(140%)}

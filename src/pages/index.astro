@@ -2,8 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
 import SiteMenu from '../components/SiteMenu.astro';
-import ExpTiles from '../components/ExpTiles.astro';
-import expeditions from '../data/expeditions.json';
 import '../styles/tokens.css';
 import '../styles/grain.css';
 import '../styles/home.css';
@@ -50,15 +48,16 @@ const screens = [
 </Fragment>
 
 <div class="band band-top fixed-ui" aria-hidden="true"></div>
+<div class="band band-bottom fixed-ui" aria-hidden="true"></div>
 <a class="logo fixed-ui" href="#top" aria-label="Семь экспедиций — наверх"><span class="w1">СЕМЬ&nbsp;</span><span class="w2">ЭКСПЕДИЦИЙ</span></a>
-<SiteMenu place="top" />
+<SiteMenu place="top" low />
 
 <header class="hero" id="top">
   <div class="hero-media" aria-hidden="true">
     <video src="assets/hero.mp4" poster="assets/hero-poster.jpg" width="640" height="360" autoplay loop muted playsinline></video>
   </div>
   <div class="txt claim">
-    <div class="slogan">ВСЁ<br>ПО&#8209;НАСТОЯЩЕМУ</div>
+    <div class="slogan"><b>ВСЁ</b><br>ПО&#8209;НАСТОЯЩЕМУ</div>
   </div>
   <div class="txt shot">* Все кадры сняты в наших экспедициях</div>
   <a class="next" href="#s1" aria-label="Дальше"></a>
@@ -76,27 +75,13 @@ const screens = [
   </section>
 ))}
 
-<section class="picks" id="s4" aria-label="Экспедиции">
-  <h2>Экспедиции</h2>
-  <ExpTiles items={expeditions.filter(e => !e.stub).slice(0, 3)} />
-  <p class="more"><a href="/expeditions/">Все экспедиции</a></p>
-</section>
-
-<div class="last" id="s5">
+<div class="last" id="s4">
 <section class="service reveal" aria-label="Кто мы">
   <h1>С 2009 года создаем экспедиции в Канаде и за её пределами</h1>
   <p>За каждой стоят месяцы подготовки, поэтому наша команда проводит лишь несколько каждый год. Мы разрабатываем каждую экспедицию под ваш график, стандарты и стиль. От сезонных рекомендаций и брони лучших локаций до организации ВИП-лагерей, индивидуальной логистики, разрешений, личных шеф-поваров и эксклюзивных возможностей.</p>
 </section>
 
-<SiteMenu place="list" />
 
-<section class="contact" aria-label="Контакт">
-  <nav class="contact-links">
-    <a href="https://wa.me/17788553539">WhatsApp</a>
-    <a href="https://t.me/VadimRubinov">Telegram</a>
-    <a class="mail" href="mailto:explore@7expeditions.com">explore@7expeditions.com</a>
-  </nav>
-</section>
 
 <SiteMenu place="foot" />
 </div>
@@ -105,6 +90,10 @@ const screens = [
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.2});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 document.querySelectorAll('.reveal')[0]?.classList.add('in');
+// WhatsApp и Telegram внизу экрана (телефон) прячутся, когда виден подвал со связью.
+const dock=document.querySelector('.dock'),end=document.querySelector('.sitefoot');
+const bb=document.querySelector('.band-bottom');
+new IntersectionObserver(([e])=>{dock.classList.toggle('off',e.isIntersecting);bb.classList.toggle('off',e.isIntersecting)}).observe(end);
 // Лого и контакты: светлые над фото, тёмные над светлым фоном.
 const ui=[...document.querySelectorAll('.fixed-ui')];
 const tone=()=>ui.forEach(el=>{const r=el.getBoundingClientRect(),y=r.top+r.height/2;

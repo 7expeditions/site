@@ -1,11 +1,12 @@
 ---
-// Верх, список страниц и подвал цветных страниц. Верх один на весь сайт (владелец, 13.12.2026):
-// название, «Экспедиции», «О нас», отдельно значки WhatsApp и Telegram; на узком экране вместо пунктов — значок меню
-// (ведёт к списку внизу страницы). То же на белых страницах: SECTIONS, FOOT и header() в tools/ru/build.py. Менять в обоих местах.
-// place="top" — верх; place="list" — список страниц внизу (якорь #menu); place="foot" — нижняя строка.
-// en — английская страница: вместо пунктов ссылка RU на главную.
-interface Props { place: 'top' | 'list' | 'foot'; dark?: boolean; en?: boolean }
-const { place, dark = false, en = false } = Astro.props;
+// Верх и подвал цветных страниц. Верх один на весь сайт (владелец, 13.12.2026): название слева, меню по центру
+// («Экспедиции», «О нас»), WhatsApp и Telegram словами справа. На узком экране вместо пунктов значок меню (ведёт к подвалу);
+// low — на узком экране WhatsApp и Telegram стоят внизу экрана (главная).
+// Подвал: слева страницы столбиком, справа связь, ниже строка с годом, EN и городом.
+// То же на белых страницах: SECTIONS, FOOT, header() и footer() в tools/ru/build.py. Менять в обоих местах.
+// en — английская страница: вместо пунктов ссылка RU, в подвале только нижняя строка.
+interface Props { place: 'top' | 'foot'; dark?: boolean; en?: boolean; low?: boolean }
+const { place, dark = false, en = false, low = false } = Astro.props;
 const menu = [
   ['/expeditions/', 'Экспедиции'],
   ['/about/', 'О нас'],
@@ -15,28 +16,35 @@ const foot = [
   ['/faq/', 'Частые вопросы'],
   ['/partners/', 'Партнёрам'],
 ];
-const WA = 'M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.2 1.3 15.2 0 12 0 5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.6-8.3z';
-const TG = 'M22.3 3.2 1.9 11.1c-1 .4-1 1.3-.1 1.6l5.1 1.6 2 6.2c.2.7.9.8 1.4.4l2.9-2.7 5.2 3.8c.7.5 1.4.2 1.6-.7L23.6 4.6c.3-1.1-.5-1.7-1.3-1.4zM9.8 14.9l9.2-7.6c.3-.2.5.1.3.3l-7.4 7.9-.4 3.6-1.7-4.2z';
 ---
 {place === 'top' && (
   <nav class:list={['menu', 'fixed-ui', { dark }]} aria-label={en ? 'Menu' : 'Меню'}>
     {!en && menu.map(([u, t]) => <a class="menu-item" href={u}>{t}</a>)}
     {en && <a class="menu-item keep" href="/" hreflang="ru" lang="ru">RU</a>}
-    <span class="msg">
-      <a href="https://wa.me/17788553539" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={WA} /></svg></a>
-      <a href="https://t.me/VadimRubinov" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={TG} /></svg></a>
-    </span>
-    {!en && <a class="menu-jump" href="#menu" aria-label="Меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5h18M3 16.5h18" stroke="currentColor" stroke-width="1.4" fill="none" /></svg></a>}
+    {!en && <a class="menu-jump" href="#menu" aria-label="Меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18M3 12h18M3 17.5h18" stroke="currentColor" stroke-width="1.4" fill="none" /></svg></a>}
   </nav>
-)}
-{place === 'list' && (
-  <nav class="pages" id="menu" aria-label="Страницы сайта">
-    {[...menu, ...foot].map(([u, t]) => <a href={u}>{t}</a>)}
+  <nav class:list={['dock', 'fixed-ui', { dark, low }]} aria-label={en ? 'Contact' : 'Связаться'}>
+    <a href="https://wa.me/17788553539">WhatsApp</a>
+    <a href="https://t.me/VadimRubinov">Telegram</a>
   </nav>
 )}
 {place === 'foot' && (
-  <footer>
-    <div>{en ? '© Seven Expeditions, 2009-2026' : '© Семь экспедиций, 2009-2026'}</div>
-    <div class="place">{en ? <a href="/" hreflang="ru" lang="ru">RU</a> : <a href="/en/" hreflang="en" lang="en">EN</a>}<span>Vancouver, Canada</span></div>
+  <footer class="sitefoot" id="menu">
+    {!en && (
+      <div class="fcols">
+        <nav aria-label="Страницы сайта">
+          {[...menu, ...foot].map(([u, t]) => <a href={u}>{t}</a>)}
+        </nav>
+        <nav aria-label="Связаться">
+          <a href="https://wa.me/17788553539">WhatsApp</a>
+          <a href="https://t.me/VadimRubinov">Telegram</a>
+          <a class="mail" href="mailto:explore@7expeditions.com">explore@7expeditions.com</a>
+        </nav>
+      </div>
+    )}
+    <div class="fline">
+      <div>{en ? '© Seven Expeditions, 2009-2026' : '© Семь экспедиций, 2009-2026'}</div>
+      <div class="place">{en ? <a href="/" hreflang="ru" lang="ru">RU</a> : <a href="/en/" hreflang="en" lang="en">EN</a>}<span>Vancouver, Canada</span></div>
+    </div>
   </footer>
 )}

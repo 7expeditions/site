@@ -57,17 +57,9 @@ const ld = JSON.stringify({
     </div>
   </section>
 
-  <SiteMenu place="list" />
   <!-- Заглушка (владелец, 12.12.2026): блок для тех, кто проверяет компанию. Заменить настоящими данными. -->
   <p class="door" id="kontakty" style="border:1px dashed #8A8071;max-width:34rem;margin:0 auto 2.5rem;padding:1.2rem 1.5rem">Заглушка: контакты компании. Здесь будут юридическое название, адрес в Ванкувере и телефон.</p>
   <p class="door">Пишите Вадиму напрямую, он отвечает сам.</p>
-  <section class="contact" aria-label="Контакт">
-    <nav class="contact-links">
-      <a href="https://wa.me/17788553539">WhatsApp</a>
-      <a href="https://t.me/VadimRubinov">Telegram</a>
-      <a class="mail" href="mailto:explore@7expeditions.com">explore@7expeditions.com</a>
-    </nav>
-  </section>
   <SiteMenu place="foot" />
 </main>
 <style is:global>
@@ -84,7 +76,7 @@ const ld = JSON.stringify({
 .about .service p+p{margin-top:1.1rem}
 .door{text-align:center;padding:0 var(--g);font-family:var(--display);font-weight:300;color:#4A4338;font-size:clamp(1rem,1.2vw,1.0625rem);line-height:1.75}
 .about .contact{padding-top:clamp(1.6rem,4svh,2.4rem)}
-.about .pages{margin-bottom:clamp(2.5rem,6svh,4rem)}
+.about .door:last-of-type{padding-bottom:clamp(3rem,8svh,5rem)}
 @media(max-width:768px){.founder{grid-template-columns:1fr;padding-left:0;padding-right:0}.founder-txt{padding:0 var(--g)}}
 </style>
 </Base>
