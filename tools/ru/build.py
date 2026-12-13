@@ -27,7 +27,7 @@ SITE = 'https://7expeditions.com'
 WA = '17788553539'
 UPDATED = 'декабрь 2026'
 UPDATED_ISO = '2026-12-08'
-CSS_V = '12'
+CSS_V = '13'
 
 # Дизайн v4 «Репортаж» (9.12.2026): белый фон, чёрный текст, все фото чёрно-белые (фильтр в ru.css), шрифт Geologica.
 # Первый экран: заголовок и кнопка, под ними фото во всю ширину с подписью (подпись = alt), под фото вводный абзац.
@@ -361,7 +361,7 @@ def calendar():
 def route_map():
     return '''<div class="wrap" style="padding-top:clamp(64px,8vw,110px)">
 <div class="map-legend"><span><i style="width:26px;height:4px;background:#1b75ba;display:block"></i>река</span><span><i style="width:26px;border-top:2px dashed #fff;display:block"></i>дорога и паром</span><span><i style="width:26px;border-top:2px dotted #c51f26;display:block"></i>перелёт</span></div>
-<div class="map"><svg viewBox="0 0 1100 380" role="img" aria-label="Маршрут: Ванкувер, лодж в Агассизе, каньон у Хоупа, паром на остров Ванкувер, Cathedral Grove, Тофино, Hot Springs Cove, перелёт в Ванкувер">
+<div class="map-box"><div class="map"><svg viewBox="0 0 1100 380" role="img" aria-label="Маршрут: Ванкувер, лодж в Агассизе, каньон у Хоупа, паром на остров Ванкувер, Cathedral Grove, Тофино, Hot Springs Cove, перелёт в Ванкувер">
 <g font-family="Geologica, sans-serif" font-size="13" fill="rgba(255,255,255,.7)"><text x="40" y="40">Тихий океан</text><text x="500" y="356">Пролив Джорджия</text><text x="780" y="120">Долина Фрейзера</text></g>
 <path d="M640,230 C720,215 780,212 860,206 C920,201 960,190 1020,176" fill="none" stroke="#1b75ba" stroke-width="7" stroke-linecap="round"/>
 <path d="M640,230 C590,250 540,262 480,250 C420,238 380,230 330,232 C260,236 200,250 150,262" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="7 7"/>
@@ -373,9 +373,10 @@ def route_map():
 <circle cx="1020" cy="176" r="9" fill="#1b75ba" stroke="#fff" stroke-width="3"/><text x="1020" y="150" font-size="18" font-weight="700" text-anchor="middle">Хоуп</text><text x="1020" y="214" font-size="12" font-family="Geologica, sans-serif" fill="rgba(255,255,255,.75)" text-anchor="middle">каньон · день 4</text>
 <circle cx="480" cy="250" r="6" fill="#08141d" stroke="#fff" stroke-width="2"/><text x="480" y="232" font-size="13" font-weight="600" text-anchor="middle">паром</text>
 <circle cx="330" cy="232" r="6" fill="#08141d" stroke="#fff" stroke-width="2"/><text x="330" y="214" font-size="13" font-weight="600" text-anchor="middle">Cathedral Grove</text><text x="330" y="256" font-size="12" font-family="Geologica, sans-serif" fill="rgba(255,255,255,.75)" text-anchor="middle">день 5</text>
-<circle cx="150" cy="262" r="9" fill="#fff" stroke="#fff" stroke-width="3"/><text x="172" y="290" font-size="18" font-weight="700">Тофино</text><text x="172" y="308" font-size="12" font-family="Geologica, sans-serif" fill="rgba(255,255,255,.75)">Wickaninnish Inn · дни 5 - 7</text>
+<circle cx="150" cy="262" r="9" fill="#fff" stroke="#fff" stroke-width="3"/><text x="136" y="294" font-size="18" font-weight="700" text-anchor="end">Тофино</text><text x="136" y="312" font-size="12" font-family="Geologica, sans-serif" fill="rgba(255,255,255,.75)" text-anchor="end">Wickaninnish Inn</text><text x="136" y="327" font-size="12" font-family="Geologica, sans-serif" fill="rgba(255,255,255,.75)" text-anchor="end">дни 5 - 7</text>
 <circle cx="108" cy="140" r="6" fill="#08141d" stroke="#fff" stroke-width="2"/><text x="128" y="136" font-size="13" font-weight="600">Hot Springs Cove</text><text x="128" y="154" font-size="12" font-family="Geologica, sans-serif" fill="rgba(255,255,255,.75)">день 7</text>
-</g></svg></div></div>'''
+</g></svg></div></div>
+<script>(function(){var m=document.querySelector('.map');if(m&&m.scrollWidth>m.clientWidth)m.scrollLeft=(m.scrollWidth-m.clientWidth)/2})();</script></div>'''
 
 
 TOPO = ('<svg class="topo" aria-hidden="true" viewBox="-300 -300 600 600" fill="none" stroke="#1b75ba" stroke-opacity=".22">' +
@@ -702,8 +703,9 @@ def tiles(urls, docs):
                          f'<span><h3>{name}</h3><p>{esc(d["description"])}</p></span></a>')
         else:
             badge = ('<span class="n">118<small>лет</small></span>' if u == '/white-sturgeon/'
-                     else '<span class="stub-tag">заглушка</span>' if u in STUB_URLS else '<span></span>')
-            cards.append(f'<a class="trip ref{" stub" if u in STUB_URLS else ""}" href="{u}" style="justify-content:space-between">{badge}'
+                     else '<span class="stub-tag">заглушка</span>' if u in STUB_URLS else '')
+            # вместо фото — блок того же размера: заголовки соседних плиток на одной высоте (13.12.2026)
+            cards.append(f'<a class="trip ref{" stub" if u in STUB_URLS else ""}" href="{u}"><span class="ref-pic">{badge}</span>'
                          f'<span><h3>{name}</h3><p>{esc(d["description"])}</p></span></a>')
     return f'<div class="related">{"".join(cards)}</div>'
 
@@ -723,7 +725,7 @@ def group_tiles(meta, docs):
 STUB_CSS = ('<style>.stub-note{border:1px dashed var(--grey);padding:28px 32px;margin:0 0 8px;max-width:820px}'
             '.stub-note b{display:block;font:500 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-bottom:12px}'
             '.stub-note ul{margin:14px 0 0;padding-left:20px}.stub-note li{margin:6px 0}'
-            '.stub-ph{background:#e9e9e9;aspect-ratio:16/7;display:flex;align-items:center;justify-content:center;color:#8a8a8a;font:500 14px var(--sans);letter-spacing:.14em;text-transform:uppercase}'
+            '.stub-ph{margin-top:clamp(28px,5vh,56px);background:#e9e9e9;aspect-ratio:16/7;display:flex;align-items:center;justify-content:center;color:#8a8a8a;font:500 14px var(--sans);letter-spacing:.14em;text-transform:uppercase}'
             '.stub-tag{font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.6}.trip.ref.stub{background:#6e6e6e}'
             'h2.grp{font:500 clamp(22px,2.4vw,30px)/1.15 var(--sans);letter-spacing:-.015em;margin:0 0 22px}</style>')
 
@@ -864,7 +866,8 @@ def page(meta, doc, all_docs):
         out.append(lay_related(None, meta, all_docs))
     if meta.get('groups'):
         out.append(group_tiles(meta, all_docs))
-    out.append(f'<div class="wrap"><p class="updated dark-updated" style="margin:0;padding:24px 0">Обновлено: {UPDATED}</p></div>')
+    # отдельной строкой ниже плиток, чтобы не читалась как подпись к одной из них (13.12.2026)
+    out.append(f'<div class="wrap"><p class="updated dark-updated" style="margin:0;padding:clamp(56px,6vw,88px) 0 0">Обновлено: {UPDATED}</p></div>')
     out.append(cta(wa, meta.get('cta_img')))
     return shell(meta, doc, wa, '\n'.join(out))
 

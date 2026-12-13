@@ -19,18 +19,17 @@ body{background:var(--bg);color:var(--char);font-family:var(--body);
 .hero-media img,.hero-media video{width:100%;height:100%;object-fit:cover;filter:brightness(.82) saturate(.92)}
 .hero-media::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.22);pointer-events:none}
 .hero .txt{text-shadow:0 0 2px rgba(0,0,0,.5),0 2px 28px rgba(0,0,0,.45)}
-.hero .claim{position:absolute;left:64px;top:50%;transform:translateY(-60%)}
+.hero .claim{position:absolute;left:var(--side-x);top:50%;transform:translateY(-60%)}
 .hero .slogan{font-family:var(--display);font-weight:300;text-transform:uppercase;
-  font-size:clamp(22px,1.9vw,32px);letter-spacing:.2em;line-height:1.5;color:var(--ivory)}
+  font-size:clamp(26px,2.6vw,44px);letter-spacing:.2em;line-height:1.5;color:var(--ivory)}
 .hero .slogan b{font-weight:500}  /* акценты как в названии: первое слово плотнее */
-.hero .shot{position:absolute;left:64px;bottom:44px;
+.hero .shot{position:absolute;left:var(--side-x);bottom:44px;
   font-family:var(--body);font-weight:400;font-size:11.5px;
   letter-spacing:.06em;color:#E4DED2;white-space:nowrap}
 @media(max-width:768px){
-  .hero .claim,.hero .shot{left:24px}
-  .hero .claim{right:24px}
+  .hero .claim{right:var(--side)}
 }
-@media(max-width:359px){.hero .slogan{font-size:19px}}
+@media(max-width:359px){.hero .slogan{font-size:22px}}
 
 .service{padding:clamp(4.5rem,13svh,8.5rem) var(--g);text-align:center}
 .service h1{font-family:var(--display);font-weight:500;max-width:52rem;margin:0 auto;
@@ -48,29 +47,40 @@ body{background:var(--bg);color:var(--char);font-family:var(--body);
   text-shadow:0 0 2px rgba(0,0,0,.35),0 1px 12px rgba(0,0,0,.25);
   transition:color .4s,text-shadow .4s,opacity .4s,visibility .4s}
 .fixed-ui.dark{color:var(--ink);text-shadow:none}
-.logo{top:40px;left:64px;
+.logo{top:32px;left:var(--side-x);
   font-family:var(--body);font-size:15px;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap}
 .logo .w1{font-weight:500}
 .logo .w2{font-weight:400;opacity:.85}
 /* Верх: название слева, меню по центру, WhatsApp и Telegram словами справа (владелец, 13.12.2026).
-   На узком экране: название и значок меню (три полоски, ведёт к подвалу); на главной WhatsApp и Telegram внизу экрана. */
-.menu{top:40px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:clamp(1.6rem,3vw,2.6rem);line-height:22px;white-space:nowrap}
-.dock{top:40px;right:64px;display:flex;gap:clamp(1.6rem,3vw,2.6rem);line-height:22px;white-space:nowrap}
+   На узком экране: название и значок меню (три полоски, открывают меню на весь экран); на главной WhatsApp и Telegram внизу экрана. */
+.menu{top:29px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:clamp(1.6rem,3vw,2.6rem);line-height:22px;white-space:nowrap}
+.dock{top:29px;right:var(--side-x);display:flex;gap:clamp(1.6rem,3vw,2.6rem);line-height:22px;white-space:nowrap}
 .menu a,.dock a{color:inherit;text-decoration:none}
 .menu-item,.dock a{font-family:var(--body);font-size:.72rem;letter-spacing:.3em;
   text-transform:uppercase;padding-bottom:.4rem;border-bottom:1px solid transparent;transition:border-color .4s}
-.menu-item:hover,.menu-item:focus-visible,.dock a:hover,.dock a:focus-visible{border-color:currentColor;outline:none}
+.menu-item:hover,.menu-item:focus-visible,.menu-item[aria-current],.dock a:hover,.dock a:focus-visible{border-color:currentColor;outline:none}
 .menu-jump{display:none;align-items:center;justify-content:center;width:34px;height:34px;margin:-6px 0;transition:opacity .3s}
 .menu-jump:hover,.menu-jump:focus-visible{opacity:.6;outline:none}
-.menu-jump svg{width:24px;height:24px}
+.menu-jump{background:none;border:0;padding:0;color:inherit;cursor:pointer}
+.menu-jump svg{width:24px;height:24px}.menu-jump .b-close{display:none}
+.mnav{display:none}
+.menu-open .menu-jump .b-open{display:none}.menu-open .menu-jump .b-close{display:block}
+.menu-open .fixed-ui{color:var(--ink);text-shadow:none}
 @media(max-width:900px){
-  .menu{left:auto;right:64px;transform:none}
+  .mnav{position:fixed;inset:0;z-index:9;background:var(--bg);padding:100px var(--side) 40px;overflow:auto;flex-direction:column;align-items:flex-start}
+  .menu-open .mnav{display:flex}
+  .menu-open .dock.low{opacity:0;visibility:hidden}
+  .mnav a{color:var(--ink);text-decoration:none;font-family:var(--body);font-size:24px;font-weight:500;letter-spacing:-.015em;padding:8px 0}
+  .mnav .wa{display:inline-flex;align-items:center;gap:10px;min-height:54px;margin-top:28px;padding:0 26px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:16px;letter-spacing:0}
+  .mnav .wa svg{width:19px;height:19px;fill:currentColor}
+}
+@media(max-width:900px){
+  .menu{left:auto;right:var(--side-x);transform:none}
   .menu-item:not(.keep){display:none}.menu-jump{display:flex}
   .dock{display:none}
 }
 @media(max-width:768px){
-  .menu{right:16px;top:38px}
-  .menu:has(.keep){right:24px;top:42px}
+  .menu{top:29px}
   .dock.off{opacity:0;visibility:hidden}  /* только на телефоне: внизу экрана, прячется у подвала */
   .dock.low{display:flex;top:auto;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));justify-content:center;gap:3rem}
 }
@@ -82,7 +92,7 @@ body{background:var(--bg);color:var(--char);font-family:var(--body);
 .band-top{top:0;height:84px}
 .band-bottom{display:none}
 @media(max-width:768px){
-  .logo{left:24px;font-size:13px;letter-spacing:.26em;top:42px}
+  .logo{font-size:13px;letter-spacing:.26em;top:29px}
   .band-top{height:80px}
   .band-bottom{display:block;bottom:0;height:calc(58px + env(safe-area-inset-bottom))}
 }
@@ -95,7 +105,7 @@ body{background:var(--bg);color:var(--char);font-family:var(--body);
   background:linear-gradient(to bottom, rgba(24,20,15,.45), rgba(24,20,15,0))}
 .screen::after{content:"";position:absolute;inset:0;
   background:linear-gradient(to top, rgba(24,20,15,.6), rgba(24,20,15,.34) 26%, rgba(24,20,15,.08) 55%)}
-.screen-txt{position:absolute;left:64px;bottom:72px;z-index:1;max-width:30rem;color:var(--ivory);
+.screen-txt{position:absolute;left:var(--side-x);bottom:72px;z-index:1;max-width:30rem;color:var(--ivory);
   text-shadow:0 0 3px rgba(24,20,15,.55),0 2px 20px rgba(24,20,15,.6)}
 .screen-title{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.2em;
   font-size:clamp(1.25rem,2vw,2rem);line-height:1.3}
@@ -111,7 +121,7 @@ body{background:var(--bg);color:var(--char);font-family:var(--body);
 .next:hover,.next:focus-visible{opacity:1;outline:none}
 
 @media(max-width:768px){
-  .screen-txt{left:24px;right:24px;bottom:112px}
+  .screen-txt{right:var(--side);bottom:112px}
   /* На телефоне текст занимает больше высоты кадра: затемнение низа плотнее и выше. */
   .screen::after{background:linear-gradient(to top, rgba(24,20,15,.74), rgba(24,20,15,.6) 30%, rgba(24,20,15,.1) 60%)}
   .hero .shot{bottom:112px}
@@ -119,7 +129,7 @@ body{background:var(--bg);color:var(--char);font-family:var(--body);
 }
 
 /* Плитки экспедиций: главная (три главные) и список «Экспедиции». */
-.xgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.6rem,3vw,2.6rem) clamp(1rem,2vw,1.75rem);padding:0 var(--g);max-width:88rem;margin:0 auto}
+.xgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.6rem,3vw,2.6rem) clamp(1rem,2vw,1.75rem);padding:0 var(--side);max-width:1440px;margin:0 auto}
 .xt{display:block;color:var(--char);text-decoration:none}
 .xt img,.xph{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
 .xph{display:flex;align-items:center;justify-content:center;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--umber)}
@@ -134,10 +144,10 @@ body{background:var(--bg);color:var(--char);font-family:var(--body);
 .picks .more a:hover,.picks .more a:focus-visible{border-color:var(--char);outline:none}
 @media(max-width:768px){.xgrid{grid-template-columns:1fr}}
 
-/* Список страниц внизу (якорь #menu). */
-/* Подвал: слева страницы столбиком, справа связь, под ними строка с годом и городом (якорь #menu). */
-.sitefoot{margin:0 var(--edge)}
-.fcols{display:flex;justify-content:space-between;gap:3rem;padding:clamp(3rem,8svh,5rem) calc(var(--g) - var(--edge)) clamp(2.5rem,6svh,4rem);border-top:1px solid var(--line)}
+/* Подвал: слева страницы столбиком, справа связь, под ними строка с городом и EN (якорь #menu).
+   Края и нижняя строка — как у подвала белых страниц (.foot в ru.css). */
+.sitefoot{width:100%;max-width:1440px;margin:0 auto;padding:0 var(--side)}
+.fcols{display:flex;justify-content:space-between;gap:3rem;padding:clamp(3rem,8svh,5rem) 0 clamp(2.5rem,6svh,4rem);border-top:1px solid var(--line)}
 .fcols nav{display:flex;flex-direction:column;gap:1.05rem;align-items:flex-start}
 .fcols nav+nav{align-items:flex-end}
 .fcols a{color:var(--char);text-decoration:none;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;padding-bottom:.4rem;border-bottom:1px solid transparent;transition:border-color .4s}
@@ -153,14 +163,13 @@ body{background:var(--bg);color:var(--char);font-family:var(--body);
 .contact-links a:hover,.contact-links a:focus-visible{border-color:var(--char);outline:none}
 .contact-links a.mail{text-transform:none;letter-spacing:.08em}
 
-.fline{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:baseline;
-  padding:1.9rem 0 2.2rem;border-top:1px solid var(--line);
-  font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--umber)}
-.fline .place{text-transform:none;letter-spacing:.06em;display:flex;gap:1.6rem;align-items:baseline}
-.fline .place a{color:inherit;text-decoration:none;letter-spacing:.22em;border-bottom:1px solid var(--line);padding-bottom:.2rem}
-.fline .place a:hover,.fline .place a:focus-visible{border-color:var(--char);color:var(--char);outline:none}
+.fline{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;align-items:baseline;
+  padding:24px 0 40px;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--text-2)}
+.fline a{color:inherit;text-decoration:none;font-size:11.5px;letter-spacing:.22em;border-bottom:1px solid var(--line);padding-bottom:3px}
+.fline a:hover,.fline a:focus-visible{border-color:var(--char);color:var(--char);outline:none}
 
 .reveal{opacity:0;transform:translateY(20px);transition:opacity 1s ease,transform 1s ease}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+@media(max-width:640px){.service{text-align:left}.service h1{margin:0}.service p{margin-left:0;margin-right:0}}
 @media(max-width:640px){.contact-links{flex-direction:column;align-items:center;gap:1.7rem}}

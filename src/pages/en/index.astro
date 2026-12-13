@@ -102,6 +102,8 @@ const ld = JSON.stringify({
 .door{text-align:center;padding:0 var(--g);font-family:var(--display);font-weight:300;color:#4A4338;font-size:clamp(1rem,1.2vw,1.0625rem);line-height:1.75}
 .door.same{padding-bottom:clamp(2.5rem,6svh,4rem);font-size:.84rem;letter-spacing:.06em;color:var(--umber)}
 .about .contact{padding-top:clamp(1.6rem,4svh,2.4rem);padding-bottom:clamp(1.6rem,4svh,2.4rem)}
-@media(max-width:768px){.founder{grid-template-columns:1fr;padding-left:0;padding-right:0}.founder-txt{padding:0 var(--g)}}
+@media(max-width:768px){.founder{grid-template-columns:1fr;padding-left:0;padding-right:0}.founder-txt{padding:0 var(--side)}}
+/* на телефоне текст по левому краю, как на «О нас» */
+@media(max-width:640px){.what,.door{text-align:left;padding-left:var(--side);padding-right:var(--side)}.about .contact{text-align:left;padding-left:var(--side);padding-right:var(--side)}.about .contact-links{align-items:flex-start}}
 </style>
 </Base>

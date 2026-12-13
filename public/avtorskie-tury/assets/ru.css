@@ -184,9 +184,9 @@ strong,b{font-weight:500}
 .trip .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;font:400 14px var(--sans);color:var(--grey)}
 .arr{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;flex:none;transition:transform .4s;color:var(--ink)}
 .trip:hover .arr,.card-link:hover .arr{transform:translateX(6px)}
-.trip.ref{background:var(--ink);color:#fff;padding:28px;justify-content:space-between;min-height:240px}
-.trip.ref .tag{color:var(--soft);border-top:0;padding-top:0}
-.trip.ref p{color:var(--soft)}.trip.ref .arr{color:#fff}
+/* 13.12.2026: плитка без фото — вместо фото чёрный блок того же размера, заголовок под ним на одной высоте с соседней плиткой */
+.ref-pic{order:-1;aspect-ratio:4/3;background:var(--ink);color:#fff;display:flex;align-items:flex-start;padding:28px}
+.trip.ref.stub .ref-pic{background:#6e6e6e}
 .trip.ref .n{font-size:clamp(84px,10vw,140px);line-height:.85;font-weight:500;letter-spacing:-.05em}
 .trip.ref .n small{font-size:.25em;letter-spacing:0;margin-left:.15em}
 
@@ -240,7 +240,7 @@ strong,b{font-weight:500}
 
 /* связь: чёрный блок, фото справа */
 .cta{position:relative;margin-top:var(--sec);background:var(--ink);color:#fff;overflow:hidden;padding:clamp(80px,10vw,140px) 0}
-.cta>img{position:absolute;top:0;right:0;width:42%;height:100%;object-fit:cover}
+.cta>img{position:absolute;top:0;right:0;width:42%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(.86)}  /* белый снег не сливается с белой страницей */
 .cta .wrap{position:relative;z-index:1}
 .cta .wrap>*{max-width:min(720px,52%)}
 .cta h2{font-size:clamp(44px,min(6.4vw,12vh),100px);line-height:.98;letter-spacing:-.035em}
@@ -269,18 +269,23 @@ strong,b{font-weight:500}
 .steps li{display:flex;flex-wrap:wrap;gap:12px 48px;padding:34px 0;border-bottom:1px solid var(--line)}
 .steps .num{flex:0 0 56px;font:500 15px var(--sans);color:var(--grey);padding-top:10px}
 .steps h3{flex:0 1 300px;font-size:clamp(28px,2.6vw,36px);line-height:1.05;font-weight:500;letter-spacing:-.02em}
-.steps p{flex:1 1 420px;margin:0;color:var(--body)}
+.steps p{flex:1 1 420px;max-width:680px;margin:0;color:var(--body)}  /* строка не длиннее ~70 знаков */
 .steps li.pic{display:block;padding:0 0 34px}
 .steps li.pic img{width:100%;height:clamp(300px,42vw,620px);object-fit:cover}
 .strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:56px}
 .strip::-webkit-scrollbar{display:none}
 .strip img{flex:0 0 min(440px,80%);height:320px;object-fit:cover;scroll-snap-align:start}
+/* на компьютере три кадра видны сразу: вертикальный слева во всю высоту, два справа; листать вбок нечем */
+@media (min-width:821px){.strip:not(.grid4):has(>img:nth-child(3):last-child){display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:500px;overflow:visible}
+.strip:not(.grid4):has(>img:nth-child(3):last-child) img{width:100%;height:100%}
+.strip:not(.grid4):has(>img:nth-child(3):last-child) img:first-child{grid-row:span 2}}
 
 /* календарь */
 .cal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:64px;font:500 13px var(--sans);color:var(--grey)}
 .cal .best{height:3px;background:var(--ink);margin-bottom:10px}
 .cal i{display:block;height:96px}
 .cal .w{background:#e4e4e4}.cal .s{background:#8c8c8c}.cal .u{background:#bdbdbd}.cal .a{background:var(--ink)}
+@media (max-width:600px){.cal{font-size:10.5px;gap:3px}}  /* подписи месяцев не слипаются на телефоне */
 .legend{display:flex;flex-wrap:wrap;gap:16px 36px;margin-top:28px;font-size:16px;color:var(--body)}
 .legend span{display:flex;gap:10px;align-items:center}
 .legend i{width:14px;height:14px;display:block}
@@ -290,6 +295,10 @@ strong,b{font-weight:500}
 /* неделя: карта, бенто, дни */
 .map{border:1px solid var(--line);padding:clamp(14px,3vw,40px);overflow-x:auto}
 .map svg{display:block;width:100%;min-width:720px;height:auto}
+/* карта шире экрана телефона: открывается на середине, по краям светлая растушёвка — видно, что её можно сдвинуть */
+@media (max-width:820px){.map-box::before,.map-box::after{content:"";position:absolute;top:1px;bottom:1px;width:28px;z-index:1;pointer-events:none}
+.map-box::before{left:1px;background:linear-gradient(to right,#fff,rgba(255,255,255,0))}
+.map-box::after{right:1px;background:linear-gradient(to left,#fff,rgba(255,255,255,0))}}
 .map-legend{display:flex;flex-wrap:wrap;gap:24px;font:500 14px var(--sans);color:var(--grey);margin:0 0 20px}
 .map-legend span{display:flex;gap:10px;align-items:center}
 .bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -305,9 +314,11 @@ strong,b{font-weight:500}
 .two>section{flex:1 1 360px;min-width:0}
 .two h2{margin-bottom:18px}
 .related{display:flex;flex-wrap:wrap;gap:48px 24px}
-.related .trip{flex:1 1 420px}
+.related .trip{flex:1 1 420px;max-width:calc(50% - 12px)}  /* одна плитка — тоже в половину ширины */
+@media (max-width:900px){.related .trip{max-width:none}}
 .related .trip>span{border-top:1px solid var(--ink);padding-top:14px}
-.related .trip.ref>span{border-top:0}
+.related .trip>.ref-pic{border-top:0;padding:28px}
+.map-box{position:relative}
 
 /* хелиски */
 .y1965{position:relative;overflow:hidden}
@@ -384,10 +395,10 @@ section.deep[aria-label]{margin-top:var(--sec)}
 .rules>div:last-child{background:var(--ink);color:#e6e6e6}
 .rules ul{padding-left:18px;margin:12px 0 0}
 .rules p{margin:0}
-.river{position:relative;height:96px;margin:28px 0 58px;border-bottom:3px solid var(--ink)}
+.river{position:relative;height:96px;margin:28px 0 96px;border-bottom:3px solid var(--ink)}
 .river span{position:absolute;bottom:16px;transform:translateX(-30%);font-weight:500;font-size:15px;white-space:nowrap}
 .river i{position:absolute;bottom:-8px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
-.river .cpr{top:0;bottom:auto;font:500 13px var(--sans);color:var(--grey)}
+.river .cpr{bottom:42px;font:500 13px var(--sans);color:var(--grey)}  /* над «Мишн»: мост там же */
 .river .end{right:0;transform:none}
 .river .mouth{left:0;bottom:-34px;transform:none;font:500 13px var(--sans);color:var(--grey)}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}

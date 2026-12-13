@@ -42,7 +42,7 @@ const ld = JSON.stringify({
 <main class="about">
   <section class="service" aria-label="О нас">
     <h1>О нас</h1>
-    <p>«Семь экспедиций» работает в Ванкувере с 2009 года. Мы устраиваем трофейную рыбалку, хелиски и экспедиции в Северной Америке и за её пределами для русскоязычных семей, компаний друзей и деловых партнёров.</p>
+    <p>«Семь экспедиций» работает в Ванкувере с 2009 года. Мы устраиваем трофейную рыбалку, хели-ски и экспедиции в Северной Америке и за её пределами для русскоязычных семей, компаний друзей и деловых партнёров.</p>
     <p>За каждой экспедицией стоят месяцы подготовки, поэтому в год их всего несколько. Об этом и число в нашем названии.</p>
     <p>Обычно к нам приходят по рекомендации тех, кто уже с нами ездил. Всё начинается с разговора: кто едет, куда и зачем. А дальше мы собираем поездку под эту компанию.</p>
   </section>
@@ -60,6 +60,11 @@ const ld = JSON.stringify({
   <!-- Заглушка (владелец, 12.12.2026): блок для тех, кто проверяет компанию. Заменить настоящими данными. -->
   <p class="door" id="kontakty" style="border:1px dashed #8A8071;max-width:34rem;margin:0 auto 2.5rem;padding:1.2rem 1.5rem">Заглушка: контакты компании. Здесь будут юридическое название, адрес в Ванкувере и телефон.</p>
   <p class="door">Пишите Вадиму напрямую, он отвечает сам.</p>
+  <div class="contact-links door-links">
+    <a href="https://wa.me/17788553539">WhatsApp</a>
+    <a href="https://t.me/VadimRubinov">Telegram</a>
+    <a class="mail" href="mailto:explore@7expeditions.com">explore@7expeditions.com</a>
+  </div>
   <SiteMenu place="foot" />
 </main>
 <style is:global>
@@ -76,7 +81,8 @@ const ld = JSON.stringify({
 .about .service p+p{margin-top:1.1rem}
 .door{text-align:center;padding:0 var(--g);font-family:var(--display);font-weight:300;color:#4A4338;font-size:clamp(1rem,1.2vw,1.0625rem);line-height:1.75}
 .about .contact{padding-top:clamp(1.6rem,4svh,2.4rem)}
-.about .door:last-of-type{padding-bottom:clamp(3rem,8svh,5rem)}
-@media(max-width:768px){.founder{grid-template-columns:1fr;padding-left:0;padding-right:0}.founder-txt{padding:0 var(--g)}}
+.door-links{margin:1.8rem 0 0;padding:0 var(--side) clamp(3rem,8svh,5rem)}
+@media(max-width:768px){.founder{grid-template-columns:1fr;padding-left:0;padding-right:0}.founder-txt{padding:0 var(--side)}}
+@media(max-width:640px){.door{text-align:left;padding:0 var(--side)}.door[id]{margin:0 var(--side) 2.5rem!important}.door-links{align-items:flex-start}}
 </style>
 </Base>

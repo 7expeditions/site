@@ -1,33 +1,47 @@
 ---
 // Верх и подвал цветных страниц. Верх один на весь сайт (владелец, 13.12.2026): название слева, меню по центру
-// («Экспедиции», «О нас»), WhatsApp и Telegram словами справа. На узком экране вместо пунктов значок меню (ведёт к подвалу);
+// («Экспедиции», «О нас»), WhatsApp и Telegram словами справа; пункт текущей страницы подчёркнут.
+// На узком экране вместо пунктов три полоски: открывают меню на весь экран, как на белых страницах.
 // low — на узком экране WhatsApp и Telegram стоят внизу экрана (главная).
-// Подвал: слева страницы столбиком, справа связь, ниже строка с годом, EN и городом.
+// Подвал: слева страницы столбиком, справа связь, ниже та же строка, что на белых страницах (FOOT_LINE), и EN.
 // То же на белых страницах: SECTIONS, FOOT, header() и footer() в tools/ru/build.py. Менять в обоих местах.
 // en — английская страница: вместо пунктов ссылка RU, в подвале только нижняя строка.
 interface Props { place: 'top' | 'foot'; dark?: boolean; en?: boolean; low?: boolean }
 const { place, dark = false, en = false, low = false } = Astro.props;
+const here = Astro.url.pathname;
 const menu = [
   ['/expeditions/', 'Экспедиции'],
   ['/about/', 'О нас'],
 ];
+// значок WhatsApp — тот же, что в кнопке белых страниц (WA_ICON в tools/ru/build.py)
+const WA_PATH = 'M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.2 1.3 15.2 0 12 0 5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.6-8.3z';
+// три полоски открывают и закрывают меню на весь экран
+const MENU_JS = `(function(){var b=document.querySelector('.menu-jump'),r=document.documentElement;if(!b)return;
+function set(o){r.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}
+b.addEventListener('click',function(){set(!r.classList.contains('menu-open'))});
+document.querySelectorAll('.mnav a').forEach(function(a){a.addEventListener('click',function(){set(false)})});})();`;
 const foot = [
   ['/articles/', 'Статьи'],
   ['/faq/', 'Частые вопросы'],
   ['/partners/', 'Партнёрам'],
 ];
 ---
-{place === 'top' && (
+{place === 'top' && (<>
   <nav class:list={['menu', 'fixed-ui', { dark }]} aria-label={en ? 'Menu' : 'Меню'}>
-    {!en && menu.map(([u, t]) => <a class="menu-item" href={u}>{t}</a>)}
+    {!en && menu.map(([u, t]) => <a class="menu-item" href={u} aria-current={here === u ? 'page' : undefined}>{t}</a>)}
     {en && <a class="menu-item keep" href="/" hreflang="ru" lang="ru">RU</a>}
-    {!en && <a class="menu-jump" href="#menu" aria-label="Меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18M3 12h18M3 17.5h18" stroke="currentColor" stroke-width="1.4" fill="none" /></svg></a>}
+    {!en && <button class="menu-jump" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b-open" d="M3 6.5h18M3 12h18M3 17.5h18" stroke="currentColor" stroke-width="1.4" fill="none" /><path class="b-close" d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.4" fill="none" /></svg></button>}
   </nav>
   <nav class:list={['dock', 'fixed-ui', { dark, low }]} aria-label={en ? 'Contact' : 'Связаться'}>
     <a href="https://wa.me/17788553539">WhatsApp</a>
     <a href="https://t.me/VadimRubinov">Telegram</a>
   </nav>
-)}
+  {!en && <nav class="mnav" id="mnav" aria-label="Меню">
+    {menu.map(([u, t]) => <a href={u} aria-current={here === u ? 'page' : undefined}>{t}</a>)}
+    <a class="wa" href="https://wa.me/17788553539"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={WA_PATH} /></svg>Написать в WhatsApp</a>
+  </nav>}
+  {!en && <script is:inline set:html={MENU_JS} />}
+</>)}
 {place === 'foot' && (
   <footer class="sitefoot" id="menu">
     {!en && (
@@ -42,9 +56,9 @@ const foot = [
         </nav>
       </div>
     )}
-    <div class="fline">
-      <div>{en ? '© Seven Expeditions, 2009-2026' : '© Семь экспедиций, 2009-2026'}</div>
-      <div class="place">{en ? <a href="/" hreflang="ru" lang="ru">RU</a> : <a href="/en/" hreflang="en" lang="en">EN</a>}<span>Vancouver, Canada</span></div>
-    </div>
+    <p class="fline">
+      <span>{en ? '© Seven Expeditions, 2009-2026' : 'Семь экспедиций · Ванкувер, Британская Колумбия, Канада · с 2009 года'}</span>
+      {en ? <a href="/" hreflang="ru" lang="ru">RU</a> : <a href="/en/" hreflang="en" lang="en">EN</a>}
+    </p>
   </footer>
 )}
