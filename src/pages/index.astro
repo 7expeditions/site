@@ -7,20 +7,15 @@ import '../styles/grain.css';
 import '../styles/home.css';
 import ld from '../data/home.jsonld?raw';
 const screen = '100vw';
-// Три экрана «что мы делаем». note — абзацы текста под заголовком. Каждый ведёт на свою страницу (владелец, 13.12.2026):
-// рыбалка — на рыболовный тур, хелиски — на страницу хели-ски, экспедиции — в список, пока страницы экспедиций под заказ — заглушки.
+// Примеры наших экспедиций: три экрана, каждый — одна экспедиция и ведёт на её страницу (владелец, 14.12.2026).
+// note — подпись под названием (одна-две строки о конкретной экспедиции); пустая, пока текст не утверждён.
+// Экспедиция под заказ — заглушка: ведёт в список, пока нет её страницы.
 const screens = [
-  { title: 'Трофейная рыбалка', href: '/sturgeon-day/', note: [
-      'Трофейная рыбалка в самых удалённых уголках планеты, с безупречной организацией и лучшими местными гидами.',
-    ],
+  { title: 'Осётр на один день', href: '/sturgeon-day/', note: [],
     pic: { src: '/assets/tile-fishing.jpg', alt: 'Группа рыболовов с трофейным белым осетром в реке Фрейзер, Британская Колумбия' } },
-  { title: 'Хели-ски', href: '/heli-ski/', note: [
-      'Британская Колумбия, Аляска и Исландия. Нетронутые склоны и комфортабельные лоджи. Хели-ски в его идеальной форме для тех, кто ценит исключительность.',
-    ],
+  { title: 'Хели-ски', href: '/heli-ski/', note: [],
     pic: { src: '/assets/tile-heliski.jpg', alt: 'Вертолёт над заснеженным хребтом, лыжник на гребне перед спуском' } },
-  { title: 'Экспедиции', href: '/expeditions/', note: [
-      'Экспедиции в Канаде и за её пределами, под конкретную задачу и в нужном формате. Снегоходы, вертолёты, рафтинг, джипинг, кайты, удалённые базы и лагеря под ключ.',
-    ],
+  { title: 'Экспедиция под заказ', href: '/expeditions/', note: [],
     pic: { src: '/assets/tile-expeditions.jpg', alt: 'Палаточный лагерь экспедиции на берегу океана с чёрным вулканическим песком' } },
 ];
 ---
@@ -63,28 +58,29 @@ const screens = [
   <a class="next" href="#s1" aria-label="Дальше"></a>
 </header>
 
-{screens.map((s, i) => (
-  <section class="screen" id={`s${i + 1}`} aria-label={s.title}>
-    <Pic pic={s.pic} sizes={screen} />
-    <div class="screen-txt">
-      <h2 class="screen-title"><a href={s.href}>{s.title}</a></h2>
-      <span class="screen-rule" aria-hidden="true"></span>
-      {s.note.map(t => <p class="screen-note">{t}</p>)}
-    </div>
-    <a class="next" href={`#s${i + 2}`} aria-label="Дальше"></a>
-  </section>
-))}
-
-<div class="last" id="s4">
-<section class="service reveal" aria-label="Кто мы">
+<section class="service intro reveal" id="s1" aria-label="Кто мы">
   <h1>С 2009 года создаём экспедиции в Канаде и за её пределами</h1>
   <p>За каждой стоят месяцы подготовки, поэтому наша команда проводит лишь несколько каждый год. Мы разрабатываем каждую экспедицию под ваш график, стандарты и стиль. От сезонных рекомендаций и брони лучших локаций до организации ВИП-лагерей, индивидуальной логистики, разрешений, личных шеф-поваров и эксклюзивных возможностей.</p>
 </section>
 
+<section class="examples" aria-labelledby="ex-title">
+<h2 class="examples-title" id="ex-title">Примеры наших экспедиций</h2>
+{screens.map((s, i) => (
+  <section class="screen" id={`s${i + 2}`} aria-label={s.title}>
+    <Pic pic={s.pic} sizes={screen} />
+    <div class="screen-txt">
+      <h3 class="screen-title"><a href={s.href}>{s.title}</a></h3>
+      {s.note.length > 0 && <span class="screen-rule" aria-hidden="true"></span>}
+      {s.note.map(t => <p class="screen-note">{t}</p>)}
+    </div>
+    <a class="next" href={i < screens.length - 1 ? `#s${i + 3}` : '#all'} aria-label="Дальше"></a>
+  </section>
+))}
+</section>
 
+<p class="all" id="all"><a href="/expeditions/">Все экспедиции</a></p>
 
 <SiteMenu place="foot" />
-</div>
 
 <script is:inline>
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.2});
