@@ -37,10 +37,10 @@ CSS_V = '13'
 # Верх один на весь сайт (владелец, 13.12.2026): название прописными с разрядкой слева, меню по центру, WhatsApp и Telegram словами справа;
 # подвал: слева страницы столбиком, справа связь. Тот же вид на цветных страницах: src/components/SiteMenu.astro и src/styles/home.css.
 # Структура сайта (владелец, 12.12.2026): разделов нет. Меню: «Экспедиции» (один список всего, что мы делаем) и «О нас».
-# Статьи, частые вопросы и «Партнёрам» — в подвале. То же меню и подвал на цветных страницах: src/components/SiteMenu.astro.
+# Статьи и частые вопросы — в подвале («Партнёрам» вернуть, когда страница будет готова). То же меню и подвал на цветных страницах: src/components/SiteMenu.astro.
 # Список экспедиций (порядок плиток, заглушки) — src/data/expeditions.json; сама страница списка — src/pages/expeditions/index.astro.
 SECTIONS = [('Экспедиции', '/expeditions/'), ('О нас', '/about/')]
-FOOT = [('Статьи', '/articles/'), ('Частые вопросы', '/faq/'), ('Партнёрам', '/partners/')]
+FOOT = [('Статьи', '/articles/'), ('Частые вопросы', '/faq/')]  # «Партнёрам» вернуть, когда страница будет готова (15.12.2026)
 BRAND = 'Семь экспедиций'
 FOOT_LINE = 'Семь экспедиций · Ванкувер, Британская Колумбия, Канада · с 2009 года'
 ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": BRAND, "url": SITE + "/"}
@@ -68,10 +68,10 @@ PAGES = {
         itinerary=['Ванкувер', 'Река Фрейзер', 'Мишн', 'Хоуп'],
         layout=[('measure', 'белый осётр'), ('steps', 'как проходит день'), ('deep_gallery', 'правила'), ('calendar', 'когда ехать'),
                 ('cols', ['кому подходит', 'что взять с собой']), ('faq', 'частые вопросы'), ('related', 'больше одного дня')],
-        index=False),  # открыть для поиска вместе с переадресацией старой страницы (после сверки 15.12.2026)
+        index=False),  # закрыта и убрана из меню и списков (владелец, 15.12.2026: не экспедиция, место решим позже)
     'freyzer-tofino': dict(short='Неделя: Фрейзер и Тофино', path='public/fraser-tofino/index.html', url='/fraser-tofino/', section='/expeditions/', crumb=('Экспедиции', '/expeditions/'),
         hero='kanyon-dzhet', hero_alt='След лодки с водомётом в каньоне Фрейзера, удилища на корме, горы и облака',
-        cta_img='tofino-bereg', related=['/sturgeon-day/', '/white-sturgeon/'],
+        cta_img='tofino-bereg', related=['/heli-ski/', '/white-sturgeon/'],
         wa='«Неделя рыбалки: Фрейзер и Тофино»', index=True,
         layout=[('map', ''), ('bento', 'река', dict(label='Дни 1 - 4')), ('bento', 'океан', dict(light=True, label='Дни 5 - 7')),
                 ('days', 'программа по дням'), ('cols', ['что можно поменять', 'почему'], dict(light=False))]),
@@ -84,7 +84,7 @@ PAGES = {
                 ('plain', 'наш опыт'), ('plain', 'логистика'), ('faq', 'частые вопросы'), ('sources', 'источники')]),
     'belyy-osetr': dict(short='Белый осётр', path='public/white-sturgeon/index.html', url='/white-sturgeon/', section=None, crumb=('Статьи', '/articles/'),
         hero='osetr-osen', hero_alt='Трое рыболовов в реке Фрейзер держат огромного белого осетра перед отпуском',
-        related=['/sturgeon-day/', '/fraser-tofino/'], updated_iso='2026-12-09',
+        related=['/fraser-tofino/'], updated_iso='2026-12-09',
         wa='справки «Белый осётр реки Фрейзер»', index=True, article=True, stats=STATS,
         about={"@type": "Thing", "name": "Белый осётр", "alternateName": "Acipenser transmontanus",
                "sameAs": ["https://en.wikipedia.org/wiki/White_sturgeon"]}),
@@ -460,7 +460,7 @@ def cta(wa, img=None):
 
 def head_html(meta, doc, ld):
     url = SITE + meta['url']
-    robots = 'noindex, nofollow'  # раздел закрыт от поиска до решения владельца; meta['index'] пока не используется
+    robots = 'index, follow' if meta.get('index') else 'noindex, nofollow'  # открыта для поиска, если index=True в PAGES (владелец, 15.12.2026)
     alt = ''.join(f'\n<link rel="alternate" hreflang="{h}" href="{u}">' for h, u in meta.get('alternates', []))
     ldjson = '\n'.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     h = meta.get('hero')

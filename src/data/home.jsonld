@@ -2,6 +2,20 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": "https://7expeditions.com/#website",
+      "url": "https://7expeditions.com/",
+      "name": "Семь экспедиций",
+      "alternateName": [
+        "7 Expeditions",
+        "Seven Expeditions"
+      ],
+      "inLanguage": "ru",
+      "publisher": {
+        "@id": "https://7expeditions.com/#org"
+      }
+    },
+    {
       "@type": "Person",
       "@id": "https://7expeditions.com/#vadim",
       "name": "Вадим Рубинов",
@@ -42,15 +56,7 @@
         },
         {
           "@type": "Place",
-          "name": "Новая Шотландия, Канада"
-        },
-        {
-          "@type": "Place",
-          "name": "Центральная Канада"
-        },
-        {
-          "@type": "Place",
-          "name": "Техас, США"
+          "name": "Исландия"
         }
       ],
       "availableLanguage": [
@@ -59,6 +65,7 @@
       ],
       "alternateName": [
         "7 Expeditions",
+        "Seven Expeditions",
         "7Expeditions",
         "7expeditions"
       ],
@@ -78,8 +85,7 @@
       "provider": {
         "@id": "https://7expeditions.com/#org"
       },
-      "description": "Экспедиции по Северной Америке под одну группу: белый осётр на реке Фрейзер, лосось и океанская рыбалка в Британской Колумбии и на Аляске, синий тунец в Атлантике, хелиски, экспедиционные маршруты. Логистика, разрешения, гиды и снаряжение внутри.",
-      "areaServed": "Северная Америка",
+      "description": "Экспедиции под одну группу: белый осётр на реке Фрейзер, лосось и океанская рыбалка в Британской Колумбии, хелиски, экспедиционные маршруты. Логистика, разрешения, гиды и снаряжение внутри.",
       "availableLanguage": [
         "ru",
         "en"

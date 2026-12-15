@@ -9,7 +9,7 @@ const ld = page.jsonld ? JSON.stringify(page.jsonld, null, 2).replace(/<\//g, '<
 ---
 <title>{title}</title>
 {page.description && <meta name="description" content={page.description}>}
-{page.robots && <meta name="robots" content={page.robots}>}
+<meta name="robots" content={page.robots || 'noindex, nofollow'}>
 {page.canonical && <link rel="canonical" href={page.canonical}>}
 {og.title && <meta property="og:type" content="website">}
 {brand && og.title && <meta property="og:site_name" content={SITE}>}
