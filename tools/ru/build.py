@@ -68,7 +68,7 @@ PAGES = {
         itinerary=['Ванкувер', 'Река Фрейзер', 'Мишн', 'Хоуп'],
         layout=[('measure', 'белый осётр'), ('steps', 'как проходит день'), ('deep_gallery', 'правила'), ('calendar', 'когда ехать'),
                 ('cols', ['кому подходит', 'что взять с собой']), ('faq', 'частые вопросы'), ('related', 'больше одного дня')],
-        index=False),  # закрыта и убрана из меню и списков (владелец, 15.12.2026: не экспедиция, место решим позже)
+        index=True),  # открыта для поиска, но в меню и списках её нет, пока не решено её место (владелец, 15.12.2026)
     'freyzer-tofino': dict(short='Неделя: Фрейзер и Тофино', path='public/fraser-tofino/index.html', url='/fraser-tofino/', section='/expeditions/', crumb=('Экспедиции', '/expeditions/'),
         hero='kanyon-dzhet', hero_alt='След лодки с водомётом в каньоне Фрейзера, удилища на корме, горы и облака',
         cta_img='tofino-bereg', related=['/heli-ski/', '/white-sturgeon/'],

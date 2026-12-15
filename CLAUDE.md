@@ -42,7 +42,7 @@
 - Видео хиро (`public/assets/hero.mp4`): без звуковой дорожки, H.264 yuv420p, ≤ 6 МБ, poster обязателен.
 
 ## Поиск
-- Открыты: главная, `/expeditions/`, `/about/`, `/en/`, `/fraser-tofino/`, `/heli-ski/`, `/white-sturgeon/`, `/what-is-heli-ski/`, `/faq/`, `/articles/`. Остальное закрыто: `/sturgeon-day/`, заглушки, лендинги, служебные.
+- Открыты: главная, `/expeditions/`, `/about/`, `/en/`, `/fraser-tofino/`, `/heli-ski/`, `/white-sturgeon/`, `/what-is-heli-ski/`, `/faq/`, `/articles/`, `/sturgeon-day/` (в меню и списках её нет, пока не решено место; владелец, 15.12.2026). Остальное закрыто: заглушки, лендинги, служебные.
 - Белую страницу открывает `index=True` в `PAGES`; лендинг закрыт, пока в YAML нет открывающего `robots`.
 - Карту сайта после сборки пишет `tools/sitemap.mjs`: в ней только открытые страницы.
 - Открыл страницу — отправь её в IndexNow: `curl "https://api.indexnow.org/indexnow?url=https://7expeditions.com/<адрес>/&key=b6a9ccfa06d13dead87abf7bed65326d"` (ключ лежит в `public/`).
