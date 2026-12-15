@@ -435,7 +435,7 @@ def footer(wa, cta_off=False, docs=None):
     mbar = '' if cta_off else f'<div class="mbar hide" id="mbar">{wa_btn(wa)}</div>'
     return f'''<footer class="foot"><div class="wrap">
 <div class="fcols"><nav aria-label="Страницы сайта">{links}</nav>
-<nav aria-label="Связаться"><a href="{wa}" rel="nofollow">WhatsApp</a><a href="https://t.me/{TG}" rel="nofollow">Telegram</a><a class="mail" href="mailto:explore@7expeditions.com">explore@7expeditions.com</a></nav></div>
+<nav aria-label="Связаться"><a href="{wa}" rel="nofollow">WhatsApp</a><a href="https://t.me/{TG}" rel="nofollow">Telegram</a><a class="mail" href="mailto:explore@7expeditions.com">explore@7expeditions.com</a><a href="https://needguide.net/view_guide.php?user_id=6273">Мы на needguide.ru</a></nav></div>
 <p class="small"><span>{FOOT_LINE}</span><a href="/en/" hreflang="en" lang="en">EN</a></p>
 </div></footer>
 {mbar}
