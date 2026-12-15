@@ -4,7 +4,7 @@
 
 Запуск из корня репозитория: python3 tools/ru/build.py
 Тексты страниц — content/<имя>.txt (сверху title/description, после --- текст),
-свойства страниц и меню — ниже в PAGES, MENU, TILES.
+свойства страниц и меню — ниже в PAGES, SECTIONS, FOOT, TILES.
 
 Разметка текста:
   # Заголовок H1 / SUB: строка под ним / LEAD: абзац на фото

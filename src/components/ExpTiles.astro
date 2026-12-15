@@ -1,6 +1,6 @@
 ---
 // Плитки экспедиций: фото и название. Список и порядок — src/data/expeditions.json.
-// Записи со "stub": true (заглушка) и "hidden": true в список не выводятся, пока страница закрыта (владелец, 15.12.2026).
+// Записи со "stub": true (заглушка) и "hidden": true в список не выводятся (владелец, 15.12.2026).
 interface Item { url: string; name: string; img?: string; alt?: string; stub?: boolean; hidden?: boolean }
 interface Props { items: Item[] }
 const items = Astro.props.items.filter(e => !e.stub && !e.hidden);
