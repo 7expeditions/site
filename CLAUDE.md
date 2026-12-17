@@ -20,7 +20,7 @@
 - Цветные страницы (главная, `/expeditions/`, `/about/`, `/en/`, 404, служебная `/catalogue/`) — Astro: `src/pages/…`, стили `src/styles/home.css`.
 - Белые страницы (экспедиции, статьи, `/faq/`, заглушки) — сборщик `tools/ru/`: тексты `tools/ru/content/`, свойства `PAGES` в `build.py`, стили `public/avtorskie-tury/assets/ru.css`, подробности в `tools/ru/README.md`. Собранные `public/<адрес>/index.html` пишет `build.py`, руками их не править.
 - Лендинги под группы `/expeditions/<адрес>/` — `src/content/landings/<адрес>.yaml`. Поля — `src/content.config.ts`, правила — `src/lib/rules.ts`, разметка — `src/components/landing/*`, стили — `src/styles/landing.css`. Образцы — `src/content/examples/`, посмотреть: `KEEP_EXAMPLES=1 npm run build`, адрес `/x-examples/<имя>/`.
-- Четыре старых лендинга — готовый HTML в `public/expeditions/<адрес>/index.html`.
+- Четыре лендинга готовым HTML, без YAML: правятся прямо в `public/expeditions/<адрес>/index.html`.
 - Список и порядок экспедиций — `src/data/expeditions.json` (`"stub": true` — заглушка, `"hidden": true` — скрыта). Главная: экраны — `screens` в `src/pages/index.astro`, JSON-LD — `src/data/home.jsonld`.
 - Таблицу всех страниц `/catalogue/` (`src/data/catalogue.html`) ведут руками: добавил, закрыл или убрал страницу — поправь строку.
 - Адреса английские. Прежний адрес или удалённая страница — переадресация (`REDIRECTS` в `tools/ru/build.py`, `src/pages/fishing/`): хостинг продолжает отдавать удалённые файлы.
