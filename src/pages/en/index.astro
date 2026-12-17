@@ -1,13 +1,16 @@
 ---
 // Английская страница о компании (владелец, 13.12.2026): для поставщиков, которым приходит наш запрос.
 // Ссылка на неё — EN в нижней строке сайта и в подписи писем. Название по-английски словом: Seven Expeditions.
-// Факты те же, что на «О нас» и на страницах экспедиций; новых нет.
+// Факты те же, что на «О нас» и на страницах экспедиций; новых нет. Вид как у «О нас» (владелец, 17.12.2026): стили src/styles/about.css.
 import Base from '../../layouts/Base.astro';
 import Pic from '../../components/Pic.astro';
 import SiteMenu from '../../components/SiteMenu.astro';
 import '../../styles/tokens.css';
 import '../../styles/grain.css';
 import '../../styles/home.css';
+import '../../styles/about.css';
+const I = (n: string) => `/about/img/${n}`;
+const heroes = Array.from({ length: 15 }, (_, i) => I(`geroi-${String(i + 1).padStart(2, '0')}.jpg`));
 const ld = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'AboutPage',
@@ -44,65 +47,98 @@ const ld = JSON.stringify({
 <a class="logo fixed-ui dark" href="/en/" aria-label="Seven Expeditions"><span class="w1">SEVEN&nbsp;</span><span class="w2">EXPEDITIONS</span></a>
 <SiteMenu place="top" dark en />
 
-<main class="about en">
-  <section class="service" aria-label="About us">
-    <h1>Seven Expeditions</h1>
-    <p>Seven Expeditions is a Vancouver company. Since 2009 we have organised trophy fishing, heli-skiing and expeditions in North America and beyond for Russian-speaking guests: families, groups of friends and business partners.</p>
-    <p>Every expedition takes months of preparation, so we run only a few each year. That is what the number in our name stands for.</p>
-    <p>Each trip is built for one private group. We book the lodges, guides, boats and helicopters ourselves, so if you have received an enquiry from us, it comes on behalf of such a group.</p>
+<main class="ab">
+  <header class="ab-wrap ab-intro">
+    <h1>About us</h1>
+    <p class="ab-lead">Seven Expeditions is a Vancouver company. Since 2009 we have organised trophy fishing, heli-skiing and expeditions in North America and beyond for Russian-speaking families, groups of friends and business partners.</p>
+  </header>
+
+  <figure class="ab-wrap ab-wide">
+    <Pic pic={{ src: I('kosa-frejzer-2015.jpg'), m: I('kosa-frejzer-2015-m.jpg'), alt: 'Five jet boats at a sandbar on the Fraser River, anglers in waders, guides setting a table for lunch' }} sizes="(max-width:1440px) 100vw, 1328px" msizes="100vw" eager />
+  </figure>
+
+  <section class="ab-wrap ab-nums" aria-label="In numbers">
+    <div><b>2009</b><span>founded in Vancouver</span></div>
+    <div><b>Hundreds</b><span>of expeditions</span></div>
+    <div><b>Thousands</b><span>of guests</span></div>
+    <div><b>Year-round</b><span>expeditions in every season</span></div>
   </section>
 
-  <section class="what" aria-label="What we do">
-    <h2>What we do</h2>
-    <ul>
-      <li>White sturgeon on the Fraser River, British Columbia</li>
-      <li>Salmon and halibut in the Pacific off Tofino, Vancouver Island</li>
-      <li>Heli-skiing in British Columbia, Alaska and Iceland</li>
-      <li>Custom expeditions in Canada and beyond</li>
-    </ul>
-  </section>
-
-  <section class="founder" aria-label="Founder">
-    <div class="founder-pic"><Pic pic={{ src: '/about/img/vadim.jpg', alt: 'Vadim Rubinov in a boat holding a chinook salmon' }} sizes="(max-width:768px) 100vw, 34rem" /></div>
-    <div class="founder-txt">
-      <h2>Vadim Rubinov</h2>
-      <p class="role">Founder</p>
-      <p>Born in Siberia, raised in Leningrad. In the mountains since childhood: school hiking trips first, serious ski routes later. Served in the airborne forces.</p>
-      <p>A nuclear geophysicist by training and a ski coach by vocation. In 2009 he moved to Vancouver and founded Seven Expeditions.</p>
+  <section class="ab-wrap ab-what" aria-labelledby="ab-what-h">
+    <h2 id="ab-what-h">What we do</h2>
+    <div class="ab-cards">
+      <article>
+        <Pic pic={{ src: I('rybalka.jpg'), alt: 'Fishing from a boat at sea, the rod bent' }} sizes="(max-width:768px) 100vw, 25vw" />
+        <h3>Trophy fishing</h3>
+        <p>White sturgeon on the Fraser River, wild salmon in Alaska and Canada, bluefin tuna in the Atlantic, pike, walleye and muskie on northern lakes.</p>
+      </article>
+      <article>
+        <Pic pic={{ src: I('heli.jpg'), alt: 'Skiers on a ridge above the sea' }} sizes="(max-width:768px) 100vw, 25vw" />
+        <h3>Heli-skiing</h3>
+        <p>British Columbia, Alaska and Iceland: untracked slopes, a private helicopter, lodges and all the logistics.</p>
+      </article>
+      <article>
+        <Pic pic={{ src: I('snegohod.jpg'), alt: 'A snowmobile in deep snow' }} sizes="(max-width:768px) 100vw, 25vw" />
+        <h3>Turnkey adventures</h3>
+        <p>Snowmobiles, helicopters, rafting, off-road trips, kiting, remote bases. Every part is chosen for the job.</p>
+      </article>
+      <article>
+        <Pic pic={{ src: I('sobytiya.jpg'), alt: 'Expedition guests by the Independence shuttle on a Boeing 747 at Space Center Houston, Texas' }} sizes="(max-width:768px) 100vw, 25vw" />
+        <h3>Events and travel</h3>
+        <p>Family trips, anniversaries, get-togethers of friends and company retreats, from Canadian parks to wilderness lodges.</p>
+      </article>
     </div>
   </section>
 
-  <p class="door">Our website is in Russian. We speak Russian and English, and Vadim answers himself.</p>
-  <section class="contact" aria-label="Contact">
-    <nav class="contact-links">
+  <section class="ab-wrap ab-how" aria-labelledby="ab-how-h">
+    <h2 id="ab-how-h">How we work</h2>
+    <ol>
+      <li><h3>A few expeditions a year</h3><p>Each one takes months of preparation, so there are not many. That is what the number in our name stands for.</p></li>
+      <li><h3>A conversation first</h3><p>Who is going, where and why. Most people come to us on the recommendation of those who have already travelled with us, and we build the trip around that group.</p></li>
+      <li><h3>We take care of everything</h3><p>Logistics, permits, guides, lodges, helicopters, equipment: from the first idea to the last day. We work with dozens of lodges and local operators.</p></li>
+      <li><h3>We go with you</h3><p>Vadim Rubinov, the founder, tries to be on every expedition himself.</p></li>
+    </ol>
+  </section>
+
+  <section class="ab-wrap ab-heroes" aria-labelledby="ab-heroes-h">
+    <div class="ab-head">
+      <h2 id="ab-heroes-h">Our expedition guests</h2>
+      <span>2009-2024 · every photo was taken on our expeditions</span>
+    </div>
+    <div class="ab-grid">
+      {heroes.map((src) => <Pic pic={{ src, alt: 'Seven Expeditions guests on one of our expeditions' }} sizes="(max-width:768px) 50vw, 20vw" />)}
+    </div>
+  </section>
+
+  <section class="ab-wrap ab-founder" aria-labelledby="ab-founder-h">
+    <div class="ab-founder-txt">
+      <p class="ab-role">Founder</p>
+      <h2 id="ab-founder-h">Vadim Rubinov</h2>
+      <p>Born in Siberia, raised in Leningrad. In the mountains since childhood: school hiking trips first, serious ski routes later. Served in the airborne forces.</p>
+      <p>A nuclear geophysicist by training and a ski coach by vocation. In 2009 he moved to Vancouver and founded Seven Expeditions. That is how a hobby became his life's work.</p>
+    </div>
+    <div class="ab-founder-pics">
+      <Pic pic={{ src: I('vadim-lyzhi.jpg'), alt: 'Vadim Rubinov in the snow with skis' }} sizes="(max-width:768px) 50vw, 22vw" />
+      <Pic pic={{ src: I('vadim-osetr.jpg'), alt: 'Vadim Rubinov with a white sturgeon in the river' }} sizes="(max-width:768px) 50vw, 22vw" />
+      <Pic pic={{ src: I('vadim-chavycha.jpg'), alt: 'Vadim Rubinov in a boat with a chinook salmon' }} sizes="(max-width:768px) 50vw, 22vw" />
+      <Pic pic={{ src: I('vadim-islandiya.jpg'), alt: 'Vadim Rubinov with Icelandic horses' }} sizes="(max-width:768px) 50vw, 22vw" />
+    </div>
+  </section>
+
+  <section class="ab-wrap ab-contact" aria-label="Contact">
+    <p>Get in touch</p>
+    <p class="ab-note">If you have received an enquiry from us, it comes on behalf of a private group we are preparing a trip for. Our website is in Russian. We speak Russian and English, and Vadim answers himself.</p>
+    <div class="contact-links">
       <a class="mail" href="mailto:explore@7expeditions.com">explore@7expeditions.com</a>
       <a href="https://wa.me/17788553539">WhatsApp</a>
       <a href="https://t.me/VadimRubinov">Telegram</a>
-    </nav>
+    </div>
+    <p class="ab-city">Vancouver, British Columbia, Canada</p>
   </section>
-  <p class="door same">Seven Expeditions · 7expeditions.com · Vancouver, British Columbia, Canada</p>
   <SiteMenu place="foot" en />
 </main>
 <style is:global>
-.about .service{padding-top:clamp(8rem,22svh,12rem);padding-bottom:clamp(3rem,8svh,5rem)}
-.about .service p+p{margin-top:1.1rem}
-.what{text-align:center;padding:0 var(--g) clamp(3.5rem,9svh,5.5rem);color:#4A4338}
-.what h2,.founder-txt h2{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.08em;
-  font-size:clamp(1.1rem,1.4vw,1.35rem);line-height:1.5}
-.what ul{list-style:none;margin-top:1.4rem;font-weight:300;font-size:clamp(1rem,1.2vw,1.0625rem);line-height:1.75}
-.what li+li{margin-top:.35rem}
-.founder{display:grid;grid-template-columns:minmax(0,34rem) minmax(0,30rem);gap:clamp(2rem,5vw,4.5rem);
-  justify-content:center;align-items:center;padding:0 var(--g) clamp(3rem,8svh,5rem)}
-.founder-pic img{display:block;width:100%;height:auto}
-.founder-txt{color:#4A4338}
-.founder-txt .role{font-family:var(--body);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--umber);margin:.5rem 0 1.6rem}
-.founder-txt p{font-family:var(--display);font-weight:300;font-size:clamp(1rem,1.2vw,1.0625rem);line-height:1.75}
-.founder-txt p+p{margin-top:1rem}
-.door{text-align:center;padding:0 var(--g);font-family:var(--display);font-weight:300;color:#4A4338;font-size:clamp(1rem,1.2vw,1.0625rem);line-height:1.75}
-.door.same{padding-bottom:clamp(2.5rem,6svh,4rem);font-size:.84rem;letter-spacing:.06em;color:var(--umber)}
-.about .contact{padding-top:clamp(1.6rem,4svh,2.4rem);padding-bottom:clamp(1.6rem,4svh,2.4rem)}
-@media(max-width:768px){.founder{grid-template-columns:1fr;padding-left:0;padding-right:0}.founder-txt{padding:0 var(--side)}}
-/* на телефоне текст по левому краю, как на «О нас» */
-@media(max-width:640px){.what,.door{text-align:left;padding-left:var(--side);padding-right:var(--side)}.about .contact{text-align:left;padding-left:var(--side);padding-right:var(--side)}.about .contact-links{align-items:flex-start}}
+.ab-nums b{font-size:clamp(28px,3.4vw,52px)}  /* английские слова длиннее русских */
+.ab-contact .ab-note{max-width:40rem;margin:1.2rem auto 0;font-size:15px;line-height:1.6;color:var(--text)}
 </style>
 </Base>
