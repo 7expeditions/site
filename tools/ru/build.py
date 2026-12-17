@@ -78,7 +78,7 @@ PAGES = {
     # Образец страницы экспедиции «Репортаж»: страница настроения, без расписания и «что входит» (владелец, 17.12.2026).
     # Закрыта от поиска и не стоит в списках, владелец смотрит по ссылке. Фото от лоджей и отелей с разрешения владельца (17.12.2026).
     'zambiya': dict(short='Замбия: тигровая рыба', path='public/zambia/index.html', url='/zambia/', section='/expeditions/', crumb=('Экспедиции', '/expeditions/'),
-        hero='zambia-rybolov-gory', hero_alt='Рыболов с тигровой рыбой на Замбези, за ним горы на том берегу', hero_pos='70% 45%',
+        hero='zambia-rybolov-gory', hero_alt='Рыболов с тигровой рыбой на Замбези, за ним горы на том берегу', hero_pos='70% 30%',
         cta_img='zambia-uzhin-bush', related=['/fraser-tofino/', '/heli-ski/'],
         wa='«Замбия: тигровая рыба»', updated_iso='2026-12-17', brief_last=True,
         measure=dict(img='zambia-tigr-lodka', alt='Рыболов в лодке держит тигровую рыбу, Нижний Замбези', big='7', unit='кг', say='Столько весит удачный трофей. Рекорд - 11.'),
