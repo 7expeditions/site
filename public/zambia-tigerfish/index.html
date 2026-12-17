@@ -21,9 +21,14 @@
 <link rel="stylesheet" href="/avtorskie-tury/assets/ru.css?v=13">
 <style>
 /* Страница-рассказ об экспедиции (новый вид, 17.12.2026): дизайн «Репортажа», вместо программы сцены и фото */
-.z-hero .txt{flex:1 1 360px}.z-hero .pic{flex:1 1 360px}
-.z-hero .pic img{object-position:50% 40%}
-@media (max-width:820px){.z-hero .pic{min-height:min(72svh,620px)}.z-hero .pic img{object-position:96% 30%}}
+.z-cover{position:relative;height:calc(100vh - 80px);height:calc(100svh - 80px);min-height:520px;color:#fff;overflow:hidden}
+.z-cover picture,.z-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.z-cover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,0));pointer-events:none}
+.z-cover .ov{position:absolute;left:0;right:0;bottom:0;z-index:1;padding-bottom:clamp(28px,6vh,56px);text-align:center}
+.z-cover .crumbs{margin:0 0 18px;font:400 15px var(--sans);color:rgba(255,255,255,.8)}.z-cover .crumbs a{text-decoration:none}
+.z-cover h1{font-size:clamp(32px,3.6vw,52px);line-height:1.05;letter-spacing:-.02em}
+.z-cover .lead{max-width:620px;margin:14px auto 0;font-size:clamp(15px,1.2vw,18px);line-height:1.45}
+@media (max-width:820px){.z-cover img{object-position:50% 50%}.z-cover{height:calc(100svh - 64px)}}
 .z-sc .wrap{display:flex;flex-wrap:wrap;gap:24px 80px}
 .z-sc .hd{flex:1 1 380px}
 .z-sc .tx{flex:1 1 520px;max-width:700px;font-size:clamp(19px,1.45vw,21px);line-height:1.6;font-weight:300;color:var(--body)}
@@ -64,14 +69,12 @@
 <nav class="mnav" id="mnav" aria-label="Меню"><a href="/expeditions/" aria-current="page">Экспедиции</a><a href="/about/">О нас</a><a class="btn btn-r" href="https://wa.me/17788553539" rel="nofollow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.2 1.3 15.2 0 12 0 5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.6-8.3z"/></svg><span>Написать в WhatsApp</span></a></nav>
 </header>
 <main id="main">
-<section class="ref-hero z-hero">
-<div class="txt">
-<p class="crumbs"><a href="/">Семь экспедиций</a> / <a href="/expeditions/">Экспедиции</a></p>
-<p class="latin">Замбия</p>
+<section class="z-cover">
+<picture><source media="(max-width: 820px)" srcset="/avtorskie-tury/img/zambia-cover-m-800.webp 800w, /avtorskie-tury/img/zambia-cover-m-960.webp 960w" sizes="100vw"><img class="ph" src="/avtorskie-tury/img/zambia-cover-1440.webp" srcset="/avtorskie-tury/img/zambia-cover-800.webp 800w, /avtorskie-tury/img/zambia-cover-1440.webp 1440w" sizes="100vw" alt="Рыбак на лодке держит тайгерфиш, за ним Замбези и горы на дальнем берегу" fetchpriority="high" decoding="async"></picture>
+<div class="wrap ov">
 <h1>Тайгерфиш на Нижнем Замбези</h1>
 <p class="lead">Восемь дней в Замбии: два дня у водопада Виктория, затем лодж на берегу Замбези, рыбалка и сафари.</p>
 </div>
-<div class="pic"><picture><source media="(max-width: 820px)" srcset="/avtorskie-tury/img/zambia-cover-m-800.webp 800w, /avtorskie-tury/img/zambia-cover-m-960.webp 960w" sizes="100vw"><img class="ph" src="/avtorskie-tury/img/zambia-cover-1440.webp" srcset="/avtorskie-tury/img/zambia-cover-800.webp 800w, /avtorskie-tury/img/zambia-cover-1440.webp 1440w" sizes="(max-width: 820px) 100vw, 50vw" alt="Рыбак на лодке держит тайгерфиш, за ним Замбези и горы на дальнем берегу" fetchpriority="high" decoding="async"></picture></div>
 </section>
 
 <section class="standfirst"><div class="wrap"><p>Тайгерфиш атакует приманку стремительно, а после поклёвки часто выпрыгивает из воды. Места, где ловят эту рыбу, можно пересчитать примерно по пальцам. И все они находятся в Африке.</p></div></section>
