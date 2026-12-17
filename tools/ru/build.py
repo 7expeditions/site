@@ -944,8 +944,8 @@ REDIRECTS.update({f'public/{x}/index.html': '/expeditions/' for x in (
 REDIRECTS.update({f'public/{x}/index.html': '/articles/' for x in ('tunets', 'losos', 'paltus', 'reka-freyzer', 'tofino')})
 # Временная «О нас» перенесена на /about/ 17.12.2026.
 REDIRECTS['public/about-new/index.html'] = '/about/'
-# Удалённая страница: хостинг отдаёт удалённые файлы, адрес отправляет на «Экспедиции» (владелец 17.12.2026).
-REDIRECTS['public/zambia/index.html'] = '/expeditions/'
+# Прежний адрес /zambia/ ведёт на страницу Замбии /zambia-tigerfish/ (владелец 17.12.2026).
+REDIRECTS['public/zambia/index.html'] = '/zambia-tigerfish/'
 # Тестовый лендинг defis-landing-2027 удалён 17.12.2026 (владелец: «тест, мусор»).
 REDIRECTS['public/expeditions/defis-landing-2027/index.html'] = '/expeditions/'
 # Адреса до 13.12.2026 (транслит): отправляют на английские.
