@@ -1048,6 +1048,8 @@ REDIRECTS.update({f'public/{x}/index.html': '/expeditions/' for x in (
 REDIRECTS.update({f'public/{x}/index.html': '/articles/' for x in ('tunets', 'losos', 'paltus', 'reka-freyzer', 'tofino')})
 # Временная «О нас» перенесена на /about/ 17.12.2026.
 REDIRECTS['public/about-new/index.html'] = '/about/'
+# Удалённая страница: хостинг отдаёт удалённые файлы, адрес отправляет на «Экспедиции» (владелец 17.12.2026).
+REDIRECTS['public/zambia/index.html'] = '/expeditions/'
 # Адреса до 13.12.2026 (транслит): отправляют на английские.
 REDIRECTS.update({f'public/{a}/index.html': f'/{b}/' for a, b in (
     ('osetr-na-den', 'sturgeon-day'), ('freyzer-tofino', 'fraser-tofino'), ('belyy-osetr', 'white-sturgeon'),
