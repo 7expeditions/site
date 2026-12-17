@@ -58,7 +58,8 @@ PAGES = {
         related=['/white-sturgeon/', '/what-is-heli-ski/'], wa='страницы «Статьи»', index=True),
     'voprosy': dict(short='Частые вопросы', path='public/faq/index.html', url='/faq/', kind='faq', section=None, hero=None,
         wa='страницы «Частые вопросы»', index=True, updated_iso='2026-12-11'),
-    'osetr-na-den': dict(short='Осётр на один день', path='public/sturgeon-day/index.html', url='/sturgeon-day/', section='/expeditions/', crumb=('Экспедиции', '/expeditions/'),
+    # handmade: страница-рассказ, рукописный HTML в public/sturgeon-day/ (владелец 17.12.2026); сборщик её не пишет, текст из content/ нужен только плиткам.
+    'osetr-na-den': dict(handmade=True, index=True, short='Осётр на один день', path='public/sturgeon-day/index.html', url='/sturgeon-day/', section='/expeditions/', crumb=('Экспедиции', '/expeditions/'),
         hero='osetr-troe-gory', hero_alt='Трое в реке Фрейзер держат крупного белого осетра, за ними горы со снегом',
         cta_img='vyvazhivanie-vershina', related=['/fraser-tofino/', '/white-sturgeon/'],
         wa='«Рыбалка на осетра на один день»', hero_y='62%', updated_iso='2026-12-09',
