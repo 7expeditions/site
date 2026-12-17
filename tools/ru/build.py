@@ -1046,6 +1046,8 @@ REDIRECTS.update({f'public/{x}/index.html': '/expeditions/' for x in (
     'dalnyaya-rybalka-3', 'primer-ekspeditsii-1', 'primer-ekspeditsii-2', 'primer-ekspeditsii-3',
     'otchety/primer-1', 'otchety/primer-2', 'otchety/primer-3')})
 REDIRECTS.update({f'public/{x}/index.html': '/articles/' for x in ('tunets', 'losos', 'paltus', 'reka-freyzer', 'tofino')})
+# Временная «О нас» перенесена на /about/ 17.12.2026.
+REDIRECTS['public/about-new/index.html'] = '/about/'
 # Адреса до 13.12.2026 (транслит): отправляют на английские.
 REDIRECTS.update({f'public/{a}/index.html': f'/{b}/' for a, b in (
     ('osetr-na-den', 'sturgeon-day'), ('freyzer-tofino', 'fraser-tofino'), ('belyy-osetr', 'white-sturgeon'),
