@@ -75,15 +75,6 @@ PAGES = {
         wa='«Неделя рыбалки: Фрейзер и Тофино»', index=True,
         layout=[('map', ''), ('bento', 'река', dict(label='Дни 1 - 4')), ('bento', 'океан', dict(light=True, label='Дни 5 - 7')),
                 ('days', 'программа по дням'), ('cols', ['что можно поменять', 'почему'], dict(light=False))]),
-    # Образец страницы экспедиции «Репортаж»: страница настроения, без расписания и «что входит» (владелец, 17.12.2026).
-    # Закрыта от поиска и не стоит в списках, владелец смотрит по ссылке. Фото от лоджей и отелей с разрешения владельца (17.12.2026).
-    'zambiya': dict(short='Замбия: тигровая рыба', path='public/zambia/index.html', url='/zambia/', section='/expeditions/', crumb=('Экспедиции', '/expeditions/'),
-        hero='zambia-tigr-zuby', hero_alt='Тигровая рыба в руках у рыболова в лодке, Нижний Замбези', hero_pos='18% 60%',
-        cta_img='zambia-uzhin-bush', related=['/fraser-tofino/', '/heli-ski/'],
-        wa='«Замбия: тигровая рыба»', updated_iso='2026-12-17', brief_last=True,
-        measure=dict(img='zambia-tigr-lodka', alt='Рыболов в лодке держит тигровую рыбу, Нижний Замбези', big='7', unit='кг', say='Столько весит удачный трофей. Рекорд - 11.'),
-        layout=[('chapter', 'сначала водопад'), ('measure', 'теперь рыба'), ('bento', 'лодж на берегу'), ('bento', 'день без удочек', dict(light=True)),
-                ('chapter', 'финал', dict(notitle=True))]),
     'heliski': dict(short='Хели-ски', path='public/heli-ski/index.html', url='/heli-ski/', section='/expeditions/', crumb=('Экспедиции', '/expeditions/'), updated_iso='2026-12-10',
         hero='heli-vertolet-oblaka', hero_alt='Вертолёт над заснеженной вершиной среди облаков',
         cta_img='heli-sklon-fjord', related=['/what-is-heli-ski/'],
@@ -504,7 +495,7 @@ def hero_pic(meta):
     """Фото первого экрана во всю ширину; подпись повторяет alt и скрыта от экранного диктора."""
     if not meta.get('hero'):
         return ''
-    img = picture(meta['hero'], meta['hero_alt'], '100vw', eager=True, style='object-position:' + meta.get('hero_pos', 'center ' + meta.get('hero_y', '50%')))
+    img = picture(meta['hero'], meta['hero_alt'], '100vw', eager=True, style='object-position:center ' + meta.get('hero_y', '50%'))
     return f'<figure class="hero-pic"><div class="wrap">{img}<figcaption aria-hidden="true">{esc(meta["hero_alt"])}</figcaption></div></figure>'
 
 
@@ -654,23 +645,19 @@ def lay_steps(sec, meta, docs):
 
 
 def lay_measure(sec, meta, docs):
-    """Рыба в цифрах: текст, настоящее фото рыбы и крупная цифра; с fish и man в measure ещё мерная полоса «человек — рыба» в одном масштабе.
-    Фото из GALLERY раздела идут лентой ниже."""
+    """Рыба в цифрах: текст, настоящее фото человека рядом с осетром и мерная полоса «человек — осётр» в одном масштабе."""
     m = meta['measure']
-    bars = ''
-    if m.get('fish'):
-        k = m['man'] / m['fish'] * 100
-        fmt = lambda cm: f'{cm // 100},{cm % 100:02d} м'
-        ticks = ''.join(f'<span style="left:{x * 100 / m["fish"]:.3f}%">{x // 100}{" м" if x else ""}</span>' for x in range(0, m['fish'] + 1, 100))
-        bars = (f'<div class="bars" role="img" aria-label="В одном масштабе: человек {fmt(m["man"])}, осётр {fmt(m["fish"])}">'
-                f'<p style="width:{k:.2f}%"><span>Человек</span><b>{fmt(m["man"])}</b></p><i style="width:{k:.2f}%"></i>'
-                f'<p><span>Осётр</span><b>{fmt(m["fish"])}</b></p><i class="fish"></i>'
-                f'<div class="ruler">{ticks}</div></div>')
-    strip = ''.join('<div class="strip">' + ''.join(picture(n, a, '(max-width: 600px) 80vw, 440px') for n, a in g) + '</div>' for g in blocks_of(sec, 'gallery'))
+    k = m['man'] / m['fish'] * 100
+    fmt = lambda cm: f'{cm // 100},{cm % 100:02d} м'
+    ticks = ''.join(f'<span style="left:{x * 100 / m["fish"]:.3f}%">{x // 100}{" м" if x else ""}</span>' for x in range(0, m['fish'] + 1, 100))
+    bars = (f'<div class="bars" role="img" aria-label="В одном масштабе: человек {fmt(m["man"])}, осётр {fmt(m["fish"])}">'
+            f'<p style="width:{k:.2f}%"><span>Человек</span><b>{fmt(m["man"])}</b></p><i style="width:{k:.2f}%"></i>'
+            f'<p><span>Осётр</span><b>{fmt(m["fish"])}</b></p><i class="fish"></i>'
+            f'<div class="ruler">{ticks}</div></div>')
     return (f'<section class="sec"><div class="wrap"><div class="row"><h2 class="l">{inline(sec["title"])}</h2><div class="muted read">{paras(sec)}</div></div>'
             f'<div class="measure"><figure>{picture(m["img"], m["alt"], "(max-width: 900px) 100vw, 58vw")}<figcaption>{esc(m["alt"])}</figcaption></figure>'
             f'<div class="side"><p class="big">{m["big"]}<span>{m["unit"]}</span></p><p class="say">{esc(m["say"])}</p>{bars}</div></div>'
-            f'{strip}</div></section>' + review_bands(sec))
+            f'</div></section>' + review_bands(sec))
 
 
 def lay_faq(sec, meta, docs):
@@ -807,26 +794,6 @@ def lay_descent(sec, meta, docs):
             f'<ol class="descent">{"".join(items)}</ol>{trio}</div></section>' + review_bands(sec))
 
 
-def lay_chapter(sec, meta, docs, label='', notitle=False):
-    """Глава репортажа: заголовок и текст, под ними фото раздела: три — в ряд (.trio), одно — во всю ширину с подписью, иначе лентой.
-    notitle: заголовок раздела в тексте служебный (например «Финал»), на странице его нет."""
-    imgs = [x for g in blocks_of(sec, 'gallery') for x in g] + [v for k, v in sec['blocks'] if k == 'img']
-    eb = f'<p class="eyebrow">{esc(label)}</p>' if label else ''
-    h2 = '' if notitle else f'<h2 class="l">{inline(sec["title"])}</h2>'
-    text = f'<div class="row"><div>{eb}{h2}</div><div class="muted read">{paras(sec)}</div></div>'
-    if len(imgs) == 1:
-        n, a = imgs[0]
-        fig = f'<figure class="hero-pic"><div class="wrap">{picture(n, a, "100vw")}<figcaption aria-hidden="true">{esc(a)}</figcaption></div></figure>'
-        return f'<section class="sec"><div class="wrap">{text}</div>{fig}</section>' + review_bands(sec)
-    elif len(imgs) == 3:
-        pics = '<div class="trio">' + ''.join(picture(n, a, '(max-width: 900px) 100vw, 33vw') for n, a in imgs) + '</div>'
-    elif imgs:
-        pics = '<div class="strip">' + ''.join(picture(n, a, '(max-width: 600px) 80vw, 440px') for n, a in imgs) + '</div>'
-    else:
-        pics = ''
-    return f'<section class="sec"><div class="wrap">{text}{pics}</div></section>' + review_bands(sec)
-
-
 def lay_photo_split(sec, meta, docs, img='', alt=''):
     return (f'<section class="photo-split"><div class="pic">{picture(img, alt, "(max-width: 900px) 100vw, 50vw")}</div>'
             f'<div class="txt"><h2>{inline(sec["title"])}</h2><div class="muted read" style="font-size:18px">{paras(sec)}</div></div></section>' + review_bands(sec))
@@ -850,7 +817,7 @@ def lay_sources(sec, meta, docs):
 
 LAYOUTS = dict(sources=lay_sources, measure=lay_measure, faq=lay_faq, split_scale=lay_split_scale, steps=lay_steps, deep_gallery=lay_deep_gallery, calendar=lay_calendar,
                related=lay_related, bento=lay_bento, days=lay_days, year=lay_year, descent=lay_descent,
-               photo_split=lay_photo_split, forest=lay_forest, chapter=lay_chapter, plain=lambda sec, meta, docs: generic(sec))
+               photo_split=lay_photo_split, forest=lay_forest, plain=lambda sec, meta, docs: generic(sec))
 
 
 def page(meta, doc, all_docs):
@@ -873,8 +840,7 @@ def page(meta, doc, all_docs):
 </div></section>
 {hero_pic(meta)}
 {standfirst(doc)}'''
-    # brief_last: справка «Коротко» не под первым фото, а в конце страницы, перед связью (страница-репортаж, владелец 17.12.2026)
-    out, used = ([hero] if meta.get('brief_last') else [hero, facts]), {id(short)}
+    out, used = [hero, facts], {id(short)}
     for step in meta.get('layout', []):
         kind, keys = step[0], step[1]
         opts = step[2] if len(step) > 2 else {}
@@ -894,8 +860,6 @@ def page(meta, doc, all_docs):
             continue
         used.add(id(s))
         out.append(LAYOUTS[kind](s, meta, all_docs, **opts))
-    if meta.get('brief_last') and facts:
-        out.append(facts)
     rest = [s for s in doc['sections'] if id(s) not in used and s['title']]
     out.extend(generic(s) for s in rest)
     if 'related' not in [st[0] for st in meta.get('layout', [])] and meta.get('related'):

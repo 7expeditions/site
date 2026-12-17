@@ -24,7 +24,7 @@
 | Вид | Страницы | Где править |
 |---|---|---|
 | Цветные (Astro) | главная, `/expeditions/`, `/about/`, `/en/`, 404, служебный `/catalogue/` | `src/pages/…`, стили `src/styles/home.css` |
-| Белые «Репортаж» | экспедиции `/fraser-tofino/`, `/heli-ski/`, `/sturgeon-day/`, `/zambia/` (образец страницы-репортажа, закрыта, по ссылке); статьи `/articles/`, `/white-sturgeon/`, `/what-is-heli-ski/`; `/faq/`; заглушки | тексты `tools/ru/content/`, свойства `PAGES` в `tools/ru/build.py`, стили `public/avtorskie-tury/assets/ru.css`; подробности в `tools/ru/README.md` |
+| Белые «Репортаж» | экспедиции `/fraser-tofino/`, `/heli-ski/`, `/sturgeon-day/`; статьи `/articles/`, `/white-sturgeon/`, `/what-is-heli-ski/`; `/faq/`; заглушки | тексты `tools/ru/content/`, свойства `PAGES` в `tools/ru/build.py`, стили `public/avtorskie-tury/assets/ru.css`; подробности в `tools/ru/README.md` |
 | Лендинги под группы | `/expeditions/<адрес>/` | `src/content/landings/<адрес>.yaml` |
 | Старые лендинги как есть | `public/expeditions/<адрес>/index.html` (alberta-rockies-indigenous, alberta-rockies-alaska-indigenous, tuna-chinook-2027-21g, northeast-us-tuna-chinook) | готовый HTML |
 
