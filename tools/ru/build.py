@@ -19,7 +19,7 @@
   [текст](/адрес/), **жирный**
 Фото — public/avtorskie-tury/img/<имя>-800.webp и -1600.webp, стили и шрифт — public/avtorskie-tury/assets/.
 """
-import html, json, os, re, urllib.parse
+import html, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CONTENT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'content')
@@ -126,9 +126,6 @@ TILES = {
     '/what-is-heli-ski/': dict(img='heli-lyzhnik', alt='Лыжник на склоне под скалистой вершиной'),
     '/heli-ski/': dict(img='heli-vertolet-sneg', alt='Вертолёт для хелиски на снежном склоне под вершиной'),
     '/faq/': dict(img=None, alt=''),
-    '/kanada/': dict(img='osetr-pyatero', alt='Пятеро в реке Фрейзер держат огромного белого осетра, за ними лес и горы, у берега лодка'),
-    '/rybalka/': dict(img='vyvazhivanie-kanyon', alt='Вываживание осетра в каньоне у Хоупа'),
-    '/expeditions/': dict(img='ekspeditsiya-lager', alt='Палаточный лагерь экспедиции на берегу океана с чёрным вулканическим песком'),
 }
 
 REVIEWS = [  # настоящие отзывы со страницы /we-speak-russian, дословно; ссылка только проверенная (8.12.2026)
@@ -160,17 +157,6 @@ def plain(s):
 def wa_link(label):
     """Просто открывает чат в WhatsApp, без заготовленного текста (владелец 09.12.2026)."""
     return f'https://wa.me/{WA}'
-
-
-def picture(name, alt, sizes='100vw', eager=False, style=''):
-    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    st = f' style="{style}"' if style else ''
-    return (f'<img src="/avtorskie-tury/img/{name}-1600.webp" srcset="/avtorskie-tury/img/{name}-800.webp 800w, /avtorskie-tury/img/{name}-1600.webp 1600w" '
-            f'sizes="{sizes}" alt="{esc(alt)}" {load} decoding="async"{st}>')
-
-
-def wa_btn(wa, text='Написать в WhatsApp', cls='btn btn-wa'):
-    return f'<a class="{cls}" href="{wa}" rel="nofollow">{WA_ICON}{text}</a>'
 
 
 # ---------- разбор текста ----------
@@ -535,96 +521,6 @@ def shell(meta, doc, wa, body, cta_off=False, cls='', docs=None):
 '''
 
 
-def tile(url, title, text, tag_l, tag_r, foot, cls='photo', sizes='(max-width: 760px) 100vw, 50vw', all_docs=None):
-    cfg = TILES[url]
-    if not cfg['img']:
-        return (f'<a class="trip ref" href="{url}"><span class="tag"><span>{esc(tag_l)}</span></span>'
-                f'<span><h3>{esc(title)}</h3><p>{inline(text)}</p></span><span class="foot" style="border:0;padding:0;margin:0;justify-content:flex-end">{ARR}</span></a>')
-    return (f'<a class="trip {cls}" href="{url}">{picture(cfg["img"], cfg["alt"], sizes, cls="ph")}'
-            f'<span class="tag"><span>{esc(tag_l)}</span><span>{esc(tag_r)}</span></span>'
-            f'<span><h3>{esc(title)}</h3><p>{inline(text)}</p><span class="foot"><span>{esc(foot)}</span>{ARR}</span></span></a>')
-
-
-# ---------- главная ----------
-def home(meta, doc):
-    wa = wa_link(meta['wa'])
-    out = [f'''<section class="hero"><div class="wrap"><div class="hh">
-<h1>{inline(doc['h1'])}</h1>
-<div class="side"><p class="sub">{inline(doc['sub'])}</p>
-<div class="actions"><a class="btn btn-g" href="#poezdki">Все поездки</a></div></div>
-</div></div></section>
-{hero_pic(meta)}
-{standfirst(doc)}''',
-           f'''<section class="sec scale" aria-label="Самый крупный осётр у наших гостей" style="border-bottom:1px solid rgba(255,255,255,.1)"><div class="wrap">
-<div class="row"><p class="big">3,20<span>м</span></p><p class="say it">Такой длины был самый большой осётр, которого поймали наши гости.</p></div>
-{scale_svg()}
-</div></section>''']
-    fish, heli, work = sec_by(doc, 'рыбалка'), sec_by(doc, 'хелиски'), sec_by(doc, 'как мы работаем')
-    rev = sec_by(doc, 'отзывы')
-    if fish:
-        urls = ['/sturgeon-day/', '/fraser-tofino/', '/white-sturgeon/']
-        cs = list(zip(urls, fish['cards']))
-        def mk(n, u, c, cls, sizes):
-            m = c['meta'] + ['', '']
-            if not TILES[u]['img']:
-                return tile(u, c['title'], c['text'], m[0], '', '', all_docs=None)
-            return tile(u, c['title'], c['text'], f'{n:02d}', m[0], m[1], cls, sizes)
-        big = mk(1, *cs[0], 'big', '(max-width: 1100px) 100vw, 60vw') if cs else ''
-        rest = ''.join(mk(n, u, c, 'photo', '(max-width: 760px) 100vw, 40vw') for n, (u, c) in enumerate(cs[1:], 2))
-        out.append(f'''<section class="sec" id="poezdki"><div class="wrap">
-<div class="intro"><div><p class="eyebrow">01</p><h2 class="xl">{esc(fish['title'])}</h2></div><div class="muted">{paras(fish)}</div></div>
-<div class="tiles">{big}<div class="col">{rest}</div></div>
-</div></section>''')
-        out.append(f'<div class="pano">{picture("dzhet-na-reke", "Лодка с водомётом на реке Фрейзер, лес и горы", "100vw")}</div>')
-    if heli:
-        ps = [v for k, v in heli['blocks'] if k == 'p']
-        first, rest = (re.split(r'(?<=\.)\s', ps[0], maxsplit=1) + [''])[:2] if ps else ('', '')
-        more = ''.join(f'<p>{inline(x)}</p>' for x in ([rest] if rest else []) + ps[1:])
-        c = heli['cards'][0] if heli['cards'] else None
-        card = ''
-        if c:
-            card = (f'<a class="card-link" href="/heli-ski/"><span class="pic">{picture(TILES["/heli-ski/"]["img"], TILES["/heli-ski/"]["alt"], "200px")}</span>'
-                    f'<span class="txt"><b>{esc(c["title"])}</b><span class="muted">{inline(c["text"])}</span><span class="meta">{esc(" · ".join(c["meta"]))}{ARR}</span></span></a>')
-        out.append(f'''<section class="sec light heli-home" id="heliski"><div class="wrap"><div class="row">
-<div><p class="eyebrow">02</p><h2 class="xl">{esc(heli['title'])}</h2>
-<p class="it" style="margin:32px 0 0;max-width:540px;font-size:clamp(22px,2vw,29px);line-height:1.3;color:var(--blue)">{inline(first)}</p>
-<div class="muted" style="margin-top:24px;max-width:560px">{more}</div>{card}</div>
-<div class="tall">{picture("heli-pukhlyak", "Лыжник в глубоком пухляке", "(max-width: 900px) 100vw, 45vw")}</div>
-</div></div></section>''')
-    if work:
-        ps = [v for k, v in work['blocks'] if k == 'p']
-        body, ours, yours, note = [], None, None, None
-        for p in ps:
-            m = re.match(r'^В Канаде всё на нас: (.+?)\.\s+(.*?)\s*От вас нужны только (.+?)\.$', p)
-            if m:
-                ours = [x.strip() for x in m.group(1).split(',')]
-                if m.group(2):
-                    body.append(m.group(2))
-                yours = m.group(3).split(', ')
-                yours = yours[:-1] + yours[-1].rsplit(' и ', 1)
-            elif p.startswith('И всё общение'):
-                note = p
-            else:
-                body.append(p)
-        cap = lambda x: x[:1].upper() + x[1:]
-        boxes = ''
-        if ours and yours:
-            boxes = (f'<div class="boxes"><div class="dark"><p class="eyebrow">В Канаде всё на нас</p><ul>{"".join(f"<li>{esc(cap(x))}</li>" for x in ours)}</ul></div>'
-                     f'<div class="line"><p class="eyebrow">От вас нужны только</p><ul>{"".join(f"<li>{esc(cap(x))}</li>" for x in yours)}</ul>'
-                     + (f'<p class="note it">{inline(note)}</p>' if note else '') + '</div></div>')
-        else:
-            body = ps
-        out.append(f'''<section class="sec light" style="padding-top:0"><div class="wrap"><div class="work row">
-<div><p class="eyebrow">03</p><h2 class="l" style="margin-bottom:28px">{esc(work['title'])}</h2><div class="muted" style="max-width:580px">{''.join(f'<p>{inline(x)}</p>' for x in body)}</div></div>
-<div>{boxes}</div></div></div></section>''')
-    if rev:
-        out.append(f'''<section class="sec deep"><div class="wrap"><h2 class="l" style="margin-bottom:56px">{esc(rev['title'])}</h2>
-<div class="quotes">{''.join(quote(n, 's' if n == 0 else '') for n in range(len(REVIEWS)))}</div></div></section>''')
-    out.append(cta(wa, 'kanyon-dzhet'))
-    return shell(meta, doc, wa, '\n'.join(out), cls='home')
-
-
-# ---------- страница поездки ----------
 def lay_split_scale(sec, meta, docs):
     return (f'<section class="sec"><div class="wrap"><div class="row"><h2 class="l">{inline(sec["title"])}</h2><div class="muted read">{paras(sec)}</div></div>'
             f'<div class="scale inline">{scale_svg()}</div></div></section>' + review_bands(sec))
@@ -1036,7 +932,7 @@ def slug(s):
 
 PAGES_BY_URL = {m['url']: m for m in PAGES.values()}
 DOCS = {}
-KINDS = dict(home=lambda meta, doc, docs: home(meta, doc), hub=hub, faq=faq_page, stub=stub_page)
+KINDS = dict(hub=hub, faq=faq_page, stub=stub_page)
 
 
 REDIRECTS = {x: '/expeditions/' for x in ('public/avtorskie-tury/index.html', 'public/kanada/index.html',
@@ -1050,6 +946,8 @@ REDIRECTS.update({f'public/{x}/index.html': '/articles/' for x in ('tunets', 'lo
 REDIRECTS['public/about-new/index.html'] = '/about/'
 # Удалённая страница: хостинг отдаёт удалённые файлы, адрес отправляет на «Экспедиции» (владелец 17.12.2026).
 REDIRECTS['public/zambia/index.html'] = '/expeditions/'
+# Тестовый лендинг defis-landing-2027 удалён 17.12.2026 (владелец: «тест, мусор»).
+REDIRECTS['public/expeditions/defis-landing-2027/index.html'] = '/expeditions/'
 # Адреса до 13.12.2026 (транслит): отправляют на английские.
 REDIRECTS.update({f'public/{a}/index.html': f'/{b}/' for a, b in (
     ('osetr-na-den', 'sturgeon-day'), ('freyzer-tofino', 'fraser-tofino'), ('belyy-osetr', 'white-sturgeon'),
