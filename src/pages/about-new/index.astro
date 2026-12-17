@@ -65,7 +65,7 @@ const ld = JSON.stringify({
     <div><b>2009</b><span>год основания, Ванкувер</span></div>
     <div><b>Сотни</b><span>экспедиций</span></div>
     <div><b>Тысячи</b><span>гостей</span></div>
-    <div><b>Круглый год</b><span>осётр — круглый год, хели-ски — с декабря по июнь</span></div>
+    <div><b>Весь год</b><span>экспедиции в любой сезон</span></div>
   </section>
 
   <section class="ab-wrap ab-what" aria-labelledby="ab-what-h">
@@ -87,7 +87,7 @@ const ld = JSON.stringify({
         <p>Снегоходы, вертолёты, рафтинг, джипинг, кайты, удалённые базы. Каждый элемент подбираем под задачу.</p>
       </article>
       <article>
-        <Pic pic={{ src: I('lednik.jpg'), alt: 'Двое на леднике у вездехода, горы за ними' }} sizes="(max-width:768px) 100vw, 25vw" />
+        <Pic pic={{ src: I('sobytiya.jpg'), alt: 'Гости экспедиции у шаттла Independence на Boeing 747 в Космическом центре Хьюстона, Техас' }} sizes="(max-width:768px) 100vw, 25vw" />
         <h3>События и путешествия</h3>
         <p>Семейные поездки, юбилеи, встречи друзей, выезды компаний: от канадских парков до лоджей в дикой природе.</p>
       </article>
@@ -118,8 +118,9 @@ const ld = JSON.stringify({
     <div class="ab-founder-txt">
       <p class="ab-role">Основатель</p>
       <h2 id="ab-founder-h">Вадим Рубинов</h2>
-      <p>Родился в Сибири, вырос в Ленинграде. С детства в горах: сначала школьные походы, потом серьёзные лыжные маршруты. Служил в ВДВ.</p>
-      <p>По образованию геофизик-ядерщик, по призванию горнолыжный тренер. В 2009 году переехал в Ванкувер и основал «Семь экспедиций». Так хобби стало делом жизни.</p>
+      <p>Родился в Сибири, вырос в Ленинграде. Горы — с детства: сначала школьные походы, потом серьёзные лыжные маршруты. Служил в ВДВ.</p>
+      <p>По образованию геофизик-ядерщик, по призванию горнолыжный тренер. Рыбалка, лыжи и дальние поездки долго были увлечением, пока в 2009 году Вадим не переехал в Ванкувер и не основал «Семь экспедиций». Так хобби стало делом жизни.</p>
+      <p>С тех пор он старается сам ехать в каждую экспедицию: стоит с гостями на реке, поднимается с ними на склон, живёт в тех же лоджах. Поэтому о каждом месте, куда мы зовём, он рассказывает не по чужим описаниям, а по тому, что видел сам.</p>
     </div>
     <div class="ab-founder-pics">
       <Pic pic={{ src: I('vadim-lyzhi.jpg'), alt: 'Вадим Рубинов на снегу с лыжами' }} sizes="(max-width:768px) 50vw, 22vw" />
@@ -130,7 +131,7 @@ const ld = JSON.stringify({
   </section>
 
   <section class="ab-wrap ab-contact" aria-label="Связаться">
-    <p>Пишите Вадиму напрямую, он отвечает сам.</p>
+    <p>Напишите, куда и с кем хотите поехать.</p>
     <div class="contact-links">
       <a href="https://wa.me/17788553539">WhatsApp</a>
       <a href="https://t.me/VadimRubinov">Telegram</a>
@@ -155,7 +156,7 @@ const ld = JSON.stringify({
 .ab-wide img{aspect-ratio:21/9;object-fit:cover}
 @media(orientation:portrait){.ab-wide img{aspect-ratio:4/5}}
 .ab-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem;margin-top:clamp(4rem,9svh,6rem);padding-top:1.5rem;border-top:1px solid var(--ink)}
-.ab-nums b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(34px,4.2vw,64px);line-height:1;letter-spacing:-.03em}
+.ab-nums b{display:block;white-space:nowrap;font-family:var(--display);font-weight:600;font-size:clamp(34px,4.2vw,64px);line-height:1;letter-spacing:-.03em}
 .ab-nums span{display:block;margin-top:.7rem;font-size:15px;line-height:1.45;color:var(--text)}
 .ab-what,.ab-how,.ab-heroes,.ab-founder{margin-top:clamp(6rem,14svh,9rem)}
 .ab-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.5rem 1.5rem;margin-top:2.5rem}
