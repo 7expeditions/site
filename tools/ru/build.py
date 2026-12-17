@@ -69,7 +69,8 @@ PAGES = {
         layout=[('measure', 'белый осётр'), ('steps', 'как проходит день'), ('deep_gallery', 'правила'), ('calendar', 'когда ехать'),
                 ('cols', ['кому подходит', 'что взять с собой']), ('faq', 'частые вопросы'), ('related', 'больше одного дня')],
         index=True),  # открыта для поиска, но в меню и списках её нет, пока не решено её место (владелец, 15.12.2026)
-    'freyzer-tofino': dict(short='Неделя: Фрейзер и Тофино', path='public/fraser-tofino/index.html', url='/fraser-tofino/', section='/expeditions/', crumb=('Экспедиции', '/expeditions/'),
+    # handmade: страница-рассказ, рукописный HTML в public/fraser-tofino/ (владелец 17.12.2026); сборщик её не пишет, текст из content/ нужен только плиткам.
+    'freyzer-tofino': dict(handmade=True, short='Неделя: Фрейзер и Тофино', path='public/fraser-tofino/index.html', url='/fraser-tofino/', section='/expeditions/', crumb=('Экспедиции', '/expeditions/'),
         hero='kanyon-dzhet', hero_alt='След лодки с водомётом в каньоне Фрейзера, удилища на корме, горы и облака',
         cta_img='tofino-bereg', related=['/heli-ski/', '/white-sturgeon/'],
         wa='«Неделя рыбалки: Фрейзер и Тофино»', index=True,
@@ -946,6 +947,8 @@ REDIRECTS.update({f'public/{x}/index.html': '/articles/' for x in ('tunets', 'lo
 REDIRECTS['public/about-new/index.html'] = '/about/'
 # Прежний адрес /zambia/ ведёт на страницу Замбии /zambia-tigerfish/ (владелец 17.12.2026).
 REDIRECTS['public/zambia/index.html'] = '/zambia-tigerfish/'
+# Временный адрес новой «Фрейзер и Тофино» (17.12.2026): страница переехала на /fraser-tofino/.
+REDIRECTS['public/fraser-tofino-new/index.html'] = '/fraser-tofino/'
 # Тестовый лендинг defis-landing-2027 удалён 17.12.2026 (владелец: «тест, мусор»).
 REDIRECTS['public/expeditions/defis-landing-2027/index.html'] = '/expeditions/'
 # Адреса до 13.12.2026 (транслит): отправляют на английские.
@@ -962,6 +965,8 @@ def main():
         f = os.path.join(CONTENT, key + '.txt')
         docs[meta['url']] = parse(open(f, encoding='utf-8').read()) if os.path.exists(f) else stub_doc(meta)
     for key, meta in PAGES.items():
+        if meta.get('handmade'):
+            continue
         doc = docs[meta['url']]
         out = os.path.join(ROOT, meta['path'])
         os.makedirs(os.path.dirname(out), exist_ok=True)
