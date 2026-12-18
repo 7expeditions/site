@@ -950,13 +950,15 @@ REDIRECTS['public/about-new/index.html'] = '/about/'
 REDIRECTS['public/zambia/index.html'] = '/zambia-tigerfish/'
 # Временный адрес новой «Фрейзер и Тофино» (17.12.2026): страница переехала на /fraser-tofino/.
 REDIRECTS['public/fraser-tofino-new/index.html'] = '/fraser-tofino/'
+# Заглушка «Рыбалка на тунца в Атлантике» заменена страницей /tuna-chinook/ (владелец 18.12.2026).
+REDIRECTS['public/bluefin-tuna/index.html'] = '/tuna-chinook/'
 # Тестовый лендинг defis-landing-2027 удалён 17.12.2026 (владелец: «тест, мусор»).
 REDIRECTS['public/expeditions/defis-landing-2027/index.html'] = '/expeditions/'
 # Адреса до 13.12.2026 (транслит): отправляют на английские.
 REDIRECTS.update({f'public/{a}/index.html': f'/{b}/' for a, b in (
     ('osetr-na-den', 'sturgeon-day'), ('freyzer-tofino', 'fraser-tofino'), ('belyy-osetr', 'white-sturgeon'),
     ('chto-takoe-heli-ski', 'what-is-heli-ski'), ('stati', 'articles'), ('voprosy', 'faq'), ('partneram', 'partners'),
-    ('rybalka-na-tuntsa', 'bluefin-tuna'), ('dalnyaya-rybalka-2', 'fishing-2'),
+    ('rybalka-na-tuntsa', 'tuna-chinook'), ('dalnyaya-rybalka-2', 'fishing-2'),
     ('ekspeditsiya-1', 'expedition-1'), ('ekspeditsiya-2', 'expedition-2'), ('ekspeditsiya-3', 'expedition-3'))})
 
 
