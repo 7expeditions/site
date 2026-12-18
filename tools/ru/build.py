@@ -57,9 +57,9 @@ PAGES = {
     'stati': dict(short='Статьи', path='public/articles/index.html', url='/articles/', kind='hub', section=None, hero=None,
         related=['/white-sturgeon/', '/what-is-heli-ski/'], wa='страницы «Статьи»', index=True),
     'voprosy': dict(short='Частые вопросы', path='public/faq/index.html', url='/faq/', kind='faq', section=None, hero=None,
-        wa='страницы «Частые вопросы»', index=True, updated_iso='2026-12-11'),
+        wa='страницы «Частые вопросы»', index=True, updated_iso='2026-12-18'),
     # handmade: страница-рассказ, рукописный HTML в public/sturgeon-day/ (владелец 17.12.2026); сборщик её не пишет, текст из content/ нужен только плиткам.
-    'osetr-na-den': dict(handmade=True, index=True, short='Осётр на один день', path='public/sturgeon-day/index.html', url='/sturgeon-day/', section='/expeditions/', crumb=('Экспедиции', '/expeditions/'),
+    'osetr-na-den': dict(handmade=True, short='Осётр на один день', path='public/sturgeon-day/index.html', url='/sturgeon-day/', section='/expeditions/', crumb=('Экспедиции', '/expeditions/'),
         hero='osetr-troe-gory', hero_alt='Трое в реке Фрейзер держат крупного белого осетра, за ними горы со снегом',
         cta_img='vyvazhivanie-vershina', related=['/fraser-tofino/', '/white-sturgeon/'],
         wa='«Рыбалка на осетра на один день»', hero_y='62%', updated_iso='2026-12-09',
@@ -69,7 +69,7 @@ PAGES = {
         itinerary=['Ванкувер', 'Река Фрейзер', 'Мишн', 'Хоуп'],
         layout=[('measure', 'белый осётр'), ('steps', 'как проходит день'), ('deep_gallery', 'правила'), ('calendar', 'когда ехать'),
                 ('cols', ['кому подходит', 'что взять с собой']), ('faq', 'частые вопросы'), ('related', 'больше одного дня')],
-        index=True),  # открыта для поиска, но в меню и списках её нет, пока не решено её место (владелец, 15.12.2026)
+        index=True),  # открыта для поиска, в списке экспедиций последней (владелец, 17.12.2026)
     # handmade: страница-рассказ, рукописный HTML в public/fraser-tofino/ (владелец 17.12.2026); сборщик её не пишет, текст из content/ нужен только плиткам.
     'freyzer-tofino': dict(handmade=True, short='Неделя: Фрейзер и Тофино', path='public/fraser-tofino/index.html', url='/fraser-tofino/', section='/expeditions/', crumb=('Экспедиции', '/expeditions/'),
         hero='kanyon-dzhet', hero_alt='След лодки с водомётом в каньоне Фрейзера, удилища на корме, горы и облака',
