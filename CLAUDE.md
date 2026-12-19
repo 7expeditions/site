@@ -17,13 +17,13 @@
 Откат — `git revert` нужных коммитов и пуш в `main`. Историю `main` не переписывать (`push --force` нельзя), веток на GitHub не создавать: удалить их может только владелец.
 
 ## Где что править
-- Цветные страницы (главная, `/expeditions/`, `/about/`, `/en/`, 404, служебная `/catalogue/`) — Astro: `src/pages/…`, стили `src/styles/home.css`.
+- Цветные страницы (главная, `/expeditions/`, `/about/`, `/en/`, 404) — Astro: `src/pages/…`, стили `src/styles/home.css`.
 - Белые страницы (экспедиции, статьи, `/faq/`, заглушки) — сборщик `tools/ru/`: тексты `tools/ru/content/`, свойства `PAGES` в `build.py`, стили `public/avtorskie-tury/assets/ru.css`, подробности в `tools/ru/README.md`. Собранные `public/<адрес>/index.html` пишет `build.py`, руками их не править.
 - Лендинги под группы `/expeditions/<адрес>/` — `src/content/landings/<адрес>.yaml`. Поля — `src/content.config.ts`, правила — `src/lib/rules.ts`, разметка — `src/components/landing/*`, стили — `src/styles/landing.css`. Образцы — `src/content/examples/`, посмотреть: `KEEP_EXAMPLES=1 npm run build`, адрес `/x-examples/<имя>/`.
 - Страница-рассказ об экспедиции (новый вид, владелец, 17.12.2026): дизайн белых страниц, вместо программы сцены и фото. `/zambia-tigerfish/`, `/fraser-tofino/`, `/great-north/`, `/sturgeon-day/`, `/iceland-heli-ski/`, `/alberta-national-parks/`, `/tuna-chinook/` и `/arnhem-land-barramundi/` — рукописный HTML в `public/<адрес>/index.html`, правится прямо в файле. Сборщик такую страницу не пишет: у `/fraser-tofino/` и `/sturgeon-day/` в `PAGES` стоит `handmade=True`, её текст в `content/` нужен только плиткам других страниц.
 - Четыре лендинга готовым HTML, без YAML: правятся прямо в `public/expeditions/<адрес>/index.html`.
 - Список и порядок экспедиций — `src/data/expeditions.json` (`"stub": true` — заглушка, `"hidden": true` — скрыта). Главная: экраны — `screens` в `src/pages/index.astro`, JSON-LD — `src/data/home.jsonld`.
-- Таблицу всех страниц `/catalogue/` (`src/data/catalogue.html`) ведут руками: добавил, закрыл или убрал страницу — поправь строку.
+- Таблицу всех страниц ведут руками: добавил, закрыл или убрал страницу — поправь строку в `catalogue.html` репозитория `7expeditions/base`. Каталог служебный и открывается только после входа: https://office.7expeditions.com/catalogue; прежний `/catalogue/` сайта переадресует туда.
 - Адреса английские. Прежний адрес или удалённая страница — переадресация (`REDIRECTS` в `tools/ru/build.py`, `src/pages/fishing/`): хостинг продолжает отдавать удалённые файлы.
 - Верх и подвал заданы дважды: `src/components/SiteMenu.astro` + `home.css` и `SECTIONS`, `FOOT`, `header()`, `footer()` в `build.py` + `ru.css`. Менять в обоих местах; боковое поле тоже (`--side` в `tokens.css` = `--pad` в `ru.css`).
 - Имя компании — «Семь экспедиций», на `/en/` — Seven Expeditions. Лендинги пока ставят во вкладку и превью «7 Expeditions» (`Head.astro`).

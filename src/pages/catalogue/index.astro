@@ -1,13 +1,13 @@
 ---
-// Служебный каталог страниц (закрыт в robots.txt). Таблица — src/data/catalogue.html.
-import Base from '../../layouts/Base.astro';
-import '../../styles/catalogue.css';
-import body from '../../data/catalogue.html?raw';
+// Каталог страниц переехал на экран базы, за вход (владелец, 19.12.2026): таблица — catalogue.html в репозитории 7expeditions/base.
 ---
-<Base charset="UTF-8" fonts="none">
-<Fragment slot="head">
-<title>Каталог страниц | Семь экспедиций</title>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive">
-</Fragment>
-<Fragment set:html={body} />
-</Base>
+<meta http-equiv="refresh" content="0; url=https://office.7expeditions.com/catalogue">
+<title>Семь экспедиций</title>
+</head>
+<body><a href="https://office.7expeditions.com/catalogue">Каталог страниц</a></body>
+</html>
