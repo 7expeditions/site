@@ -1,6 +1,6 @@
 ---
 // «Экспедиции»: мозаика на светлом фоне (дизайн «Мозаика · светлый фон, разнообразная сетка», владелец, 19.12.2026).
-// Список, названия, подписи и фото плиток — src/data/expeditions.json; номер плитки — место в этом списке.
+// Список, названия, подписи (только место) и фото плиток — src/data/expeditions.json.
 // Порядок и размер плиток в сетке — LAYOUT ниже; плитка, которой там нет, встаёт в конец на треть ширины.
 import fs from 'node:fs';
 import Base from '../../layouts/Base.astro';
@@ -24,7 +24,6 @@ const LAYOUT: [string, number, boolean?, boolean?][] = [
   ['/tuna-chinook/', 4, true],
   ['/arnhem-land-barramundi/', 8, false, true],
 ];
-const num = (e: Item) => String(items.indexOf(e) + 1).padStart(2, '0');
 const placed = LAYOUT.map(([u, span, tall, big]) => ({ e: items.find(x => x.url === u), span, tall, big })).filter(t => t.e) as { e: Item; span: number; tall?: boolean; big?: boolean }[];
 const tiles = [...placed, ...items.filter(e => !LAYOUT.some(([u]) => u === e.url)).map(e => ({ e, span: 4, tall: false, big: false }))];
 
@@ -72,7 +71,7 @@ const WA = 'https://wa.me/17788553539';
     {tiles.map(({ e, span, tall, big }) => (
       <a class:list={['xm-tile', { tall, big }]} style={`--span:${span}`} href={e.url}>
         {e.img && <img src={src(e.img)} srcset={set(e.img)} sizes={`(max-width:900px) 100vw, ${Math.round(span / 12 * 100)}vw`} alt={e.alt} loading="lazy" decoding="async" />}
-        <span class="xm-top"><span>{e.kind}</span><span>{num(e)}</span></span>
+        <span class="xm-top"><span>{e.kind}</span></span>
         <span class="xm-bottom">
           <span class="xm-name">{e.name}</span>
           {e.meta && <span class="xm-meta">{e.meta}</span>}
@@ -84,7 +83,7 @@ const WA = 'https://wa.me/17788553539';
   <a class="xm-own" href={WA}>
     <img src={src('tofino-bereg')} srcset={set('tofino-bereg')} sizes="100vw" alt="Берег у Тофино, острова в утренней дымке" loading="lazy" decoding="async" />
     <span class="xm-own-txt">
-      <span class="xm-own-kind">Под заказ · {String(items.length + 1).padStart(2, '0')}</span>
+      <span class="xm-own-kind">Под заказ</span>
       <span class="xm-own-name">Ваша экспедиция</span>
       <span class="xm-own-note">Маршрут, сроки и состав под вашу компанию. От одного дня на реке до большой экспедиции.</span>
     </span>
