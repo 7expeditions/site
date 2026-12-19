@@ -1,37 +1,106 @@
 ---
-// «Экспедиции»: один список всего, что мы делаем (владелец, 12.12.2026). Только плитки, без вводных текстов.
+// «Экспедиции»: мозаика на светлом фоне (дизайн «Мозаика · светлый фон, разнообразная сетка», владелец, 19.12.2026).
+// Список, названия, подписи и фото плиток — src/data/expeditions.json; номер плитки — место в этом списке.
+// Порядок и размер плиток в сетке — LAYOUT ниже; плитка, которой там нет, встаёт в конец на треть ширины.
+import fs from 'node:fs';
 import Base from '../../layouts/Base.astro';
 import SiteMenu from '../../components/SiteMenu.astro';
-import ExpTiles from '../../components/ExpTiles.astro';
-import items from '../../data/expeditions.json';
+import list from '../../data/expeditions.json';
 import '../../styles/tokens.css';
 import '../../styles/grain.css';
 import '../../styles/home.css';
+
+interface Item { url: string; name: string; kind?: string; meta?: string; img?: string; alt?: string; stub?: boolean; hidden?: boolean }
+const items = (list as Item[]).filter(e => !e.stub && !e.hidden);
+// колонки из 12, tall — две строки, big — крупное название
+const LAYOUT: [string, number, boolean?, boolean?][] = [
+  ['/fraser-tofino/', 7, false, true],
+  ['/heli-ski/', 5],
+  ['/zambia-tigerfish/', 4, true],
+  ['/great-north/', 8, false, true],
+  ['/iceland-heli-ski/', 4],
+  ['/alberta-national-parks/', 4],
+  ['/sturgeon-day/', 8, false, true],
+  ['/tuna-chinook/', 4, true],
+  ['/arnhem-land-barramundi/', 8, false, true],
+];
+const num = (e: Item) => String(items.indexOf(e) + 1).padStart(2, '0');
+const placed = LAYOUT.map(([u, span, tall, big]) => ({ e: items.find(x => x.url === u), span, tall, big })).filter(t => t.e) as { e: Item; span: number; tall?: boolean; big?: boolean }[];
+const tiles = [...placed, ...items.filter(e => !LAYOUT.some(([u]) => u === e.url)).map(e => ({ e, span: 4, tall: false, big: false }))];
+
+// srcset из тех ширин, что есть в папке
+const IMG = 'public/avtorskie-tury/img/';
+const set = (n: string) => [800, 1200, 1440, 1600].filter(w => fs.existsSync(`${IMG}${n}-${w}.webp`)).map(w => `/avtorskie-tury/img/${n}-${w}.webp ${w}w`).join(', ');
+const src = (n: string) => `/avtorskie-tury/img/${n}-800.webp`;
+const WA = 'https://wa.me/17788553539';
 ---
 <Base charset="UTF-8" fonts="geo">
 <Fragment slot="head">
 <title>Экспедиции | Семь экспедиций</title>
-<meta name="description" content="С 2009 года создаём экспедиции в Канаде и за её пределами.">
+<meta name="description" content="Примеры наших экспедиций: рыбалка, хели-ски и путешествия в Канаде, США, Исландии, Замбии и Австралии. Каждую собираем под вашу компанию.">
 <link rel="canonical" href="https://7expeditions.com/expeditions/">
 <meta property="og:site_name" content="Семь экспедиций">
 <meta property="og:title" content="Экспедиции | Семь экспедиций">
-<meta property="og:description" content="С 2009 года создаём экспедиции в Канаде и за её пределами.">
+<meta property="og:description" content="Примеры наших экспедиций: рыбалка, хели-ски и путешествия. Каждую собираем под вашу компанию.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://7expeditions.com/expeditions/">
 <meta property="og:image" content="https://7expeditions.com/og-home.jpg">
 <meta property="og:locale" content="ru_RU">
 </Fragment>
 
-<div class="band band-top fixed-ui dark" aria-hidden="true"></div>
-<a class="logo fixed-ui dark" href="/" aria-label="Семь экспедиций — на главную"><span class="w1">СЕМЬ&nbsp;</span><span class="w2">ЭКСПЕДИЦИЙ</span></a>
-<SiteMenu place="top" dark />
+<div class="band band-top fixed-ui" aria-hidden="true"></div>
+<a class="logo fixed-ui" href="/" aria-label="Семь экспедиций — на главную"><span class="w1">СЕМЬ&nbsp;</span><span class="w2">ЭКСПЕДИЦИЙ</span></a>
+<SiteMenu place="top" />
 
-<main class="xlist">
-  <h1>Экспедиции</h1>
-  <ExpTiles items={items} />
+<header class="xm-hero">
+  <img src={src('gn-kaskawulsh')} srcset={set('gn-kaskawulsh')} sizes="100vw" alt="Ледник Кэскавулш в национальном парке Клуэйн с воздуха, Юкон" fetchpriority="high" decoding="async" />
+  <h1><b>Примеры</b><br />наших экспедиций</h1>
+</header>
+
+<main class="xm">
+  <section class="xm-intro">
+    <p class="xm-lead">Здесь лишь несколько маршрутов, по которым мы уже провели наших гостей.</p>
+    <div class="xm-txt">
+      <p>От недели на реках Британской Колумбии до хели-ски над фьордами Исландии и баррамунди на севере Австралии.</p>
+      <p>Многие поездки остаются за кадром: наши гости ценят приватность. И ни одна экспедиция не повторяется - каждую мы собираем заново, под ваши интересы, сроки и компанию.</p>
+      <p>Задумали что-то своё или ищете идею - напишите нам.</p>
+      <a class="xm-btn" href={WA}>Написать →</a>
+    </div>
+  </section>
+
+  <div class="xm-grid">
+    {tiles.map(({ e, span, tall, big }) => (
+      <a class:list={['xm-tile', { tall, big }]} style={`--span:${span}`} href={e.url}>
+        {e.img && <img src={src(e.img)} srcset={set(e.img)} sizes={`(max-width:900px) 100vw, ${Math.round(span / 12 * 100)}vw`} alt={e.alt} loading="lazy" decoding="async" />}
+        <span class="xm-top"><span>{e.kind}</span><span>{num(e)}</span></span>
+        <span class="xm-bottom">
+          <span class="xm-name">{e.name}</span>
+          {e.meta && <span class="xm-meta">{e.meta}</span>}
+        </span>
+      </a>
+    ))}
+  </div>
+
+  <a class="xm-own" href={WA}>
+    <img src={src('tofino-bereg')} srcset={set('tofino-bereg')} sizes="100vw" alt="Берег у Тофино, острова в утренней дымке" loading="lazy" decoding="async" />
+    <span class="xm-own-txt">
+      <span class="xm-own-kind">Под заказ · {String(items.length + 1).padStart(2, '0')}</span>
+      <span class="xm-own-name">Ваша экспедиция</span>
+      <span class="xm-own-note">Маршрут, сроки и состав под вашу компанию. От одного дня на реке до большой экспедиции.</span>
+    </span>
+    <span class="xm-own-btn">Написать в WhatsApp →</span>
+  </a>
 </main>
 
-
-
 <SiteMenu place="foot" />
+
+<script is:inline>
+// Лого и меню: светлые над фото, тёмные над светлым фоном (как на главной).
+const ui=[...document.querySelectorAll('.fixed-ui')];
+const tone=()=>ui.forEach(el=>{const r=el.getBoundingClientRect(),y=r.top+r.height/2;
+  const onPhoto=[...document.querySelectorAll('.xm-hero,.xm-grid,.xm-own')].some(s=>{const b=s.getBoundingClientRect();return y>=b.top&&y<=b.bottom});
+  el.classList.toggle('dark',!onPhoto)});
+let t=0;addEventListener('scroll',()=>{if(!t){t=requestAnimationFrame(()=>{tone();t=0})}},{passive:true});
+addEventListener('resize',tone);tone();
+</script>
 </Base>

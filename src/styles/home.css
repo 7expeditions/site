@@ -184,3 +184,54 @@ body{background:var(--bg);color:var(--char);font-family:var(--body);
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
 @media(max-width:640px){.service{text-align:left}.service h1{margin:0}.service p{margin-left:0;margin-right:0}}
 @media(max-width:640px){.contact-links{flex-direction:column;align-items:center;gap:1.7rem}}
+
+/* «Экспедиции»: мозаика на светлом фоне (владелец, 19.12.2026). */
+.xm-hero{position:relative;height:min(800px,100svh);overflow:hidden;background:var(--umber)}
+.xm-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.82) saturate(.92)}
+.xm-hero::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.22)}
+.xm-hero h1{position:absolute;z-index:1;left:var(--side-x);right:var(--side-x);top:50%;transform:translateY(-60%);margin:0;
+  font-family:var(--display);font-size:clamp(26px,2.6vw,44px);font-weight:300;letter-spacing:.2em;line-height:1.5;text-transform:uppercase;
+  color:var(--ivory);text-shadow:0 0 2px rgba(0,0,0,.5),0 2px 28px rgba(0,0,0,.45)}
+.xm-hero h1 b{font-weight:500}
+.xm{color:var(--ink);font-family:var(--body)}
+.xm-intro{max-width:1440px;margin:0 auto;box-sizing:border-box;padding:clamp(64px,10vw,112px) var(--side) clamp(56px,9vw,104px);
+  display:flex;flex-wrap:wrap;gap:40px 96px;justify-content:space-between}
+.xm-lead{flex:1 1 420px;max-width:600px;margin:0;font-size:clamp(28px,3vw,40px);font-weight:300;letter-spacing:-.02em;line-height:1.2}
+.xm-txt{flex:1 1 380px;max-width:560px;display:flex;flex-direction:column;gap:20px;font-size:18px;font-weight:300;line-height:1.6;color:var(--text)}
+.xm-txt p{margin:0}
+.xm-btn{align-self:flex-start;display:inline-flex;align-items:center;min-height:52px;margin-top:8px;padding:0 28px;border:1px solid var(--ink);
+  color:var(--ink);text-decoration:none;font-size:13px;letter-spacing:.24em;text-transform:uppercase;transition:background .3s,color .3s}
+.xm-btn:hover,.xm-btn:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+.xm-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:520px;gap:8px;padding:8px}
+.xm-tile{grid-column:span var(--span);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;
+  padding:32px;color:var(--bg);background:#24201A;text-decoration:none}
+.xm-tile.tall{grid-row:span 2}
+.xm-tile img,.xm-own img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xm-tile img{transition:transform 1s ease}
+.xm-tile:hover img,.xm-tile:focus-visible img{transform:scale(1.04)}
+.xm-tile::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(14,13,11,.55) 0%,rgba(14,13,11,0) 26%,rgba(14,13,11,0) 42%,rgba(14,13,11,.88) 100%)}
+.xm-top,.xm-bottom{position:relative;z-index:1}
+.xm-top{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.28em;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.xm-bottom{display:flex;flex-direction:column;gap:12px}
+.xm-name{font-size:40px;font-weight:500;letter-spacing:-.025em;line-height:1.02}
+.xm-tile.big .xm-name{font-size:52px}
+.xm-meta{font-size:15px;font-weight:300;line-height:1.4;opacity:.92}
+.xm-own{position:relative;margin:0 8px 8px;overflow:hidden;min-height:380px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:32px;padding:48px var(--side);color:var(--bg);text-decoration:none}
+.xm-own::after{content:"";position:absolute;inset:0;background:rgba(14,13,11,.55)}
+.xm-own-txt,.xm-own-btn{position:relative;z-index:1}
+.xm-own-txt{display:flex;flex-direction:column;gap:14px;max-width:720px}
+.xm-own-kind{font-size:12px;letter-spacing:.28em;text-transform:uppercase}
+.xm-own-name{font-size:clamp(40px,4.5vw,64px);font-weight:500;letter-spacing:-.04em;line-height:1}
+.xm-own-note{font-size:18px;font-weight:300;line-height:1.5}
+.xm-own-btn{display:inline-flex;align-items:center;min-height:56px;padding:0 32px;background:var(--bg);color:#0E0D0B;
+  font-size:13px;letter-spacing:.24em;font-weight:500;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){.xm-tile img{transition:none}}
+@media(max-width:1200px){.xm-name{font-size:32px}.xm-tile.big .xm-name{font-size:44px}}
+@media(max-width:900px){
+  .xm-grid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+  .xm-tile,.xm-tile.tall{grid-column:auto;grid-row:auto;min-height:460px}
+  .xm-tile{padding:24px}
+  .xm-name,.xm-tile.big .xm-name{font-size:clamp(30px,8vw,40px)}
+}
