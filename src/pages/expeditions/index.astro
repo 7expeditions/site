@@ -94,10 +94,10 @@ const WA = 'https://wa.me/17788553539';
 <SiteMenu place="foot" />
 
 <script is:inline>
-// Лого и меню: светлые над фото, тёмные над светлым фоном (как на главной).
+// Лого и меню: прозрачные и светлые над первым кадром, ниже на светлой полосе, как на «О нас» (владелец, 19.12.2026).
 const ui=[...document.querySelectorAll('.fixed-ui')];
 const tone=()=>ui.forEach(el=>{const r=el.getBoundingClientRect(),y=r.top+r.height/2;
-  const onPhoto=[...document.querySelectorAll('.xm-hero,.xm-grid,.xm-own')].some(s=>{const b=s.getBoundingClientRect();return y>=b.top&&y<=b.bottom});
+  const onPhoto=[...document.querySelectorAll('.xm-hero')].some(s=>{const b=s.getBoundingClientRect();return y>=b.top&&y<=b.bottom});
   el.classList.toggle('dark',!onPhoto)});
 let t=0;addEventListener('scroll',()=>{if(!t){t=requestAnimationFrame(()=>{tone();t=0})}},{passive:true});
 addEventListener('resize',tone);tone();

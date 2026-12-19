@@ -93,10 +93,10 @@ document.querySelectorAll('.reveal')[0]?.classList.add('in');
 const dock=document.querySelector('.dock'),end=document.querySelector('.sitefoot');
 const bb=document.querySelector('.band-bottom');
 new IntersectionObserver(([e])=>{dock.classList.toggle('off',e.isIntersecting);bb.classList.toggle('off',e.isIntersecting)}).observe(end);
-// Лого и контакты: светлые над фото, тёмные над светлым фоном.
+// Лого и контакты: прозрачные и светлые над первым кадром, ниже на светлой полосе, как на «О нас» (владелец, 19.12.2026).
 const ui=[...document.querySelectorAll('.fixed-ui')];
 const tone=()=>ui.forEach(el=>{const r=el.getBoundingClientRect(),y=r.top+r.height/2;
-  const onPhoto=[...document.querySelectorAll('.hero,.screen')].some(s=>{const b=s.getBoundingClientRect();return y>=b.top&&y<=b.bottom});
+  const onPhoto=[...document.querySelectorAll('.hero')].some(s=>{const b=s.getBoundingClientRect();return y>=b.top&&y<=b.bottom});
   el.classList.toggle('dark',!onPhoto)});
 let t=0;addEventListener('scroll',()=>{if(!t){t=requestAnimationFrame(()=>{tone();t=0})}},{passive:true});
 addEventListener('resize',tone);tone();
