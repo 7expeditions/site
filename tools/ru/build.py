@@ -99,14 +99,13 @@ PAGES = {
 
 # Плитки поездок (главная и «ещё поездки»)
 # Заглушки (владелец, 12.12.2026: «если чего-то не хватает, ставь заглушки»): экспедиции с "stub": true
-# в src/data/expeditions.json и страница «Партнёрам». Появился настоящий текст — убрать "stub" из списка,
+# в src/data/expeditions.json. Появился настоящий текст — убрать "stub" из списка,
 # страницу завести в PAGES с текстом в content/.
 T_EXP = ['Что это было: место, рыба или маршрут', 'Свои фото и ролик', 'Как это устроено и что можно поменять', 'Частые вопросы']
 EXPEDITIONS = json.load(open(os.path.join(ROOT, 'src/data/expeditions.json'), encoding='utf-8'))
-STUBS = [(e['url'], 'экспедиция', e['name'], ('Экспедиции', '/expeditions/'), T_EXP, []) for e in EXPEDITIONS if e.get('stub')] + [
-    ('/partners/', 'страница для партнёров', 'Партнёрам', None,
-     ['Кто мы: одна страница для банка, консьержа, клуба', 'Примеры поездок без цен', 'Как мы работаем с партнёром', 'Контакт для партнёров'], []),
-]
+# Заглушки /fishing-2/, /expedition-1/…/expedition-3/ и «Партнёрам» удалены 19.12.2026 (владелец: «временные страницы, совсем не нужны»),
+# их адреса переадресуют (REDIRECTS ниже).
+STUBS = [(e['url'], 'экспедиция', e['name'], ('Экспедиции', '/expeditions/'), T_EXP, []) for e in EXPEDITIONS if e.get('stub')]
 STUB_URLS = {x[0] for x in STUBS}
 for _u, _kind, _name, _crumb, _will, _rel in STUBS:
     PAGES['stub' + _u.strip('/').replace('/', '-')] = dict(
@@ -956,12 +955,15 @@ REDIRECTS['public/fraser-tofino-new/index.html'] = '/fraser-tofino/'
 REDIRECTS['public/bluefin-tuna/index.html'] = '/tuna-chinook/'
 # Тестовый лендинг defis-landing-2027 удалён 17.12.2026 (владелец: «тест, мусор»).
 REDIRECTS['public/expeditions/defis-landing-2027/index.html'] = '/expeditions/'
+# Заглушки удалены 19.12.2026 (владелец: «временные страницы, совсем не нужны»).
+REDIRECTS.update({f'public/{x}/index.html': '/expeditions/' for x in (
+    'fishing-2', 'expedition-1', 'expedition-2', 'expedition-3', 'dalnyaya-rybalka-2', 'ekspeditsiya-1', 'ekspeditsiya-2', 'ekspeditsiya-3')})
+REDIRECTS.update({f'public/{x}/index.html': '/' for x in ('partners', 'partneram')})
 # Адреса до 13.12.2026 (транслит): отправляют на английские.
 REDIRECTS.update({f'public/{a}/index.html': f'/{b}/' for a, b in (
     ('osetr-na-den', 'sturgeon-day'), ('freyzer-tofino', 'fraser-tofino'), ('belyy-osetr', 'white-sturgeon'),
-    ('chto-takoe-heli-ski', 'what-is-heli-ski'), ('stati', 'articles'), ('voprosy', 'faq'), ('partneram', 'partners'),
-    ('rybalka-na-tuntsa', 'tuna-chinook'), ('dalnyaya-rybalka-2', 'fishing-2'),
-    ('ekspeditsiya-1', 'expedition-1'), ('ekspeditsiya-2', 'expedition-2'), ('ekspeditsiya-3', 'expedition-3'))})
+    ('chto-takoe-heli-ski', 'what-is-heli-ski'), ('stati', 'articles'), ('voprosy', 'faq'),
+    ('rybalka-na-tuntsa', 'tuna-chinook'))})
 
 
 def main():
