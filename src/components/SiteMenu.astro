@@ -20,19 +20,19 @@ const MENU_JS = `(function(){var b=document.querySelector('.menu-jump'),r=docume
 function set(o){r.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}
 b.addEventListener('click',function(){set(!r.classList.contains('menu-open'))});
 document.querySelectorAll('.mnav a').forEach(function(a){a.addEventListener('click',function(){set(false)})});})();`;
-// Верх при прокрутке (владелец, 19.12.2026): вниз — прячется (nav-hid), вверх — узкая светлая полоса с названием
-// и тремя полосками (nav-c, только где есть три полоски). У самого верха — обычный верх. Стили — в конце блока верха в home.css.
+// Верх при прокрутке (владелец, 19.12.2026): вниз — прячется (nav-hid), вверх — то же меню на светлой полосе (nav-c).
+// У самого верха — обычный верх. Стили — в конце блока верха в home.css.
 // Направление берём из колеса, пальца и клавиш, а не из сдвига страницы: на главной кадры доводятся
 // прокруткой сами (scroll-snap), и доводка назад не должна показывать меню.
-const NAV_JS = `(function(){var r=document.documentElement,c=!!document.querySelector('.menu-jump'),k=r.classList,ty=null;
-function go(d){if(k.contains('menu-open'))return;if(d>0){if(r.scrollHeight>innerHeight+80)k.add('nav-hid')}else{if(c&&scrollY>80)k.add('nav-c');k.remove('nav-hid')}}
+const NAV_JS = `(function(){var r=document.documentElement,k=r.classList,ty=null;
+function go(d){if(k.contains('menu-open'))return;if(d>0){if(r.scrollHeight>innerHeight+80)k.add('nav-hid')}else{if(scrollY>80)k.add('nav-c');k.remove('nav-hid')}}
 addEventListener('wheel',function(e){if(Math.abs(e.deltaY)>2)go(e.deltaY)},{passive:true});
 addEventListener('touchstart',function(e){ty=e.touches[0].clientY},{passive:true});
 addEventListener('touchmove',function(e){if(ty===null)return;var d=ty-e.touches[0].clientY;if(Math.abs(d)>12){go(d);ty=e.touches[0].clientY}},{passive:true});
 addEventListener('keydown',function(e){if(e.target!==document.body&&e.target!==r)return;var x=e.key;
 if(x=='ArrowDown'||x=='PageDown'||x=='End'||(x==' '&&!e.shiftKey))go(1);else if(x=='ArrowUp'||x=='PageUp'||x=='Home'||(x==' '&&e.shiftKey))go(-1)});
 addEventListener('scroll',function(){var y=scrollY;if(y<=80)k.remove('nav-c');if(y<=0)k.remove('nav-hid')},{passive:true});
-if(c&&scrollY>80)k.add('nav-c');})();`;
+if(scrollY>80)k.add('nav-c');})();`;
 const foot = [
   ['/articles/', 'Статьи'],
   ['/faq/', 'Частые вопросы'],
