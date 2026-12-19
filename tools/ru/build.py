@@ -428,8 +428,10 @@ def footer(wa, cta_off=False, docs=None):
 </div></footer>
 {mbar}
 <script>
-(function(){{var t=document.getElementById('top'),b=t.querySelector('.burger'),m=document.getElementById('mbar');
-function s(){{t.classList.toggle('solid',window.scrollY>40);if(m)m.classList.toggle('hide',window.scrollY<120)}}
+(function(){{var t=document.getElementById('top'),b=t.querySelector('.burger'),m=document.getElementById('mbar'),y0=window.scrollY,w=0;
+function s(){{var y=window.scrollY,d=y-y0,f=y>40;if(m)m.classList.toggle('hide',y<120);
+if(f!==t.classList.contains('solid')){{t.classList.toggle('solid',f);w=Date.now()+500;if(f&&d>0)t.classList.add('hid')}}
+if(!f){{t.classList.remove('hid');y0=y;return}}if(Date.now()<w){{y0=y;return}}if(Math.abs(d)<6||t.classList.contains('menu-open'))return;t.classList.toggle('hid',d>0);y0=y}}
 s();window.addEventListener('scroll',s,{{passive:true}});
 b.addEventListener('click',function(){{var o=t.classList.toggle('menu-open');b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}});
 t.querySelectorAll('.mnav a').forEach(function(a){{a.addEventListener('click',function(){{t.classList.remove('menu-open');document.body.style.overflow=''}})}});}})();
