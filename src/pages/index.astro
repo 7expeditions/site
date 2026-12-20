@@ -7,20 +7,19 @@ import '../styles/grain.css';
 import '../styles/home.css';
 import ld from '../data/home.jsonld?raw';
 const screen = '100vw';
-// Примеры наших экспедиций: три экрана, каждый — одна экспедиция и ведёт на её страницу (владелец, 14.12.2026).
-// «Осётр на один день» убран (владелец, 15.12.2026); на его месте «Неделя: Фрейзер и Тофино», подпись ждёт текста.
-// note — подпись под названием (одна-две строки о конкретной экспедиции); пустая, пока текст не утверждён.
-// Экспедиция под заказ — заглушка: ведёт в список, пока нет её страницы.
+// «Что мы делаем» (владелец, 20.12.2026, макет «Главная: варианты блока «Что мы делаем»», вариант 2, разделение 8 px):
+// четыре экрана во всю ширину, не кликабельные — без ссылок и стрелок. Названия и тексты дословно из «О нас».
 const screens = [
-  { title: 'Неделя: Фрейзер и Тофино', href: '/fraser-tofino/', note: [],
-    pic: { src: '/assets/tile-fishing.jpg', alt: 'Группа рыболовов с трофейным белым осетром в реке Фрейзер, Британская Колумбия' } },
-  { title: 'Хели-ски', href: '/heli-ski/', note: [
-      'Британская Колумбия, Аляска и север Исландии, с декабря по июнь. От одного дня до недели, вертолёт только для вашей компании.',
-    ],
+  { title: 'Трофейная рыбалка', note: 'Белый осётр реки Фрейзер, дикий лосось на Аляске и в Канаде, синий тунец в Атлантике, щука, судак и маскинонг северных озёр.',
+    pic: { src: '/assets/osetr-gigant.webp', alt: 'Рыболов стоит в реке Фрейзер рядом с огромным белым осетром' } },
+  { title: 'Хели-ски', note: 'Британская Колумбия, Аляска и Исландия: нетронутые склоны, частный вертолёт, лоджи, вся логистика.',
     pic: { src: '/assets/tile-heliski.jpg', alt: 'Вертолёт над заснеженным хребтом, лыжник на гребне перед спуском' } },
-  { title: 'Экспедиция под заказ', href: '/expeditions/', note: [],
-    pic: { src: '/assets/tile-expeditions.jpg', alt: 'Палаточный лагерь экспедиции на берегу океана с чёрным вулканическим песком' } },
+  { title: 'Приключения под ключ', note: 'Снегоходы, вертолёты, рафтинг, джипинг, кайты, удалённые базы. Каждый элемент подбираем под задачу.',
+    pic: { src: '/assets/zambia-heli.webp', alt: 'Водопад Виктория и ущелье Замбези с вертолёта' } },
+  { title: 'События и путешествия', note: 'Семейные поездки, юбилеи, встречи друзей, выезды компаний: от канадских парков до лоджей в дикой природе.',
+    pic: { src: '/assets/tofino-ostrova-gora.webp', alt: 'Залив Клейоквот у Тофино: острова с лесом и гора в облаках' } },
 ];
+const WA = 'https://wa.me/17788553539';
 ---
 <Base charset="UTF-8" fonts="geo">
 <Fragment slot="head">
@@ -67,21 +66,27 @@ const screens = [
 </section>
 
 <section class="examples" aria-labelledby="ex-title">
-<h2 class="examples-title" id="ex-title">Примеры наших экспедиций</h2>
-{screens.map((s, i) => (
-  <section class="screen" id={`s${i + 2}`} aria-label={s.title}>
+<h2 class="examples-title" id="ex-title">Что мы делаем</h2>
+<div class="screens">
+{screens.map((s) => (
+  <section class="screen" aria-label={s.title}>
     <Pic pic={s.pic} sizes={screen} />
     <div class="screen-txt">
-      <h3 class="screen-title"><a href={s.href}>{s.title}</a></h3>
-      {s.note.length > 0 && <span class="screen-rule" aria-hidden="true"></span>}
-      {s.note.map(t => <p class="screen-note">{t}</p>)}
+      <h3 class="screen-title">{s.title}</h3>
+      <span class="screen-rule" aria-hidden="true"></span>
+      <p class="screen-note">{s.note}</p>
     </div>
-    <a class="next" href={i < screens.length - 1 ? `#s${i + 3}` : '#all'} aria-label="Дальше"></a>
   </section>
 ))}
+</div>
 </section>
 
-<p class="all" id="all"><a href="/expeditions/">Все экспедиции</a></p>
+<p class="all" id="all"><a href="/expeditions/">Примеры экспедиций →</a></p>
+
+<section class="ask" aria-label="Связаться">
+  <p>Задумали что-то своё или ищете идею — напишите нам.</p>
+  <a class="ask-btn" href={WA}>Написать</a>
+</section>
 
 <SiteMenu place="foot" />
 
