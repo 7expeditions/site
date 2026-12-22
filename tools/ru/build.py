@@ -84,7 +84,7 @@ PAGES = {
                 ('days', 'программа по дням'), ('cols', ['что можно поменять', 'почему'], dict(light=False))]),
     'heliski': dict(short='Хели-ски', path='public/heli-ski/index.html', url='/heli-ski/', section='/expeditions/', crumb=('Экспедиции', '/expeditions/'), updated_iso='2026-12-10',
         hero='heli-vertolet-oblaka', hero_alt='Вертолёт над заснеженной вершиной среди облаков',
-        cta_img='heli-sklon-fjord',
+        cta_img='heli-sklon-fjord', cta_alt='Лыжник на целинном склоне над фьордом и посёлком',
         wa='«Хели-ски туры»', index=True, itinerary=['Британская Колумбия', 'Аляска', 'Исландия', 'Камчатка'],
         layout=[('plain', 'где кататься'), ('plain', 'как идут дни'),
                 ('photo_split', 'свой вертолёт', dict(img='heli-vertolet-sneg', alt='Вертолёт для хелиски на снежном склоне под вершиной')),
@@ -442,8 +442,8 @@ t.querySelectorAll('.mnav a').forEach(function(a){{a.addEventListener('click',fu
 </script>'''
 
 
-def cta(wa, img=None):
-    pic = picture(img, '', '100vw') if img else ''
+def cta(wa, img=None, alt=''):
+    pic = picture(img, alt, '100vw') if img else ''
     return f'''<section class="cta" id="svyaz">{pic}<div class="wrap">
 <h2>Спросить о поездке</h2>
 <p>Напишите в WhatsApp, сколько вас, когда хотите поехать и что вас интересует. Ответим по-русски.</p>
@@ -772,7 +772,7 @@ def page(meta, doc, all_docs):
         out.append(group_tiles(meta, all_docs))
     # отдельной строкой ниже плиток, чтобы не читалась как подпись к одной из них (13.12.2026)
     out.append(f'<div class="wrap"><p class="updated dark-updated" style="margin:0;padding:clamp(56px,6vw,88px) 0 0">Обновлено: {UPDATED}</p></div>')
-    out.append(cta(wa, meta.get('cta_img')))
+    out.append(cta(wa, meta.get('cta_img'), meta.get('cta_alt', '')))
     return shell(meta, doc, wa, '\n'.join(out))
 
 
@@ -789,7 +789,7 @@ def hub(meta, doc, all_docs):
 {standfirst(doc) if doc.get('lead') else ''}
 {stub_note(meta)}
 {group_tiles(meta, all_docs)}
-{cta(wa, meta.get('cta_img'))}'''
+{cta(wa, meta.get('cta_img'), meta.get('cta_alt', ''))}'''
     return shell(meta, doc, wa, out)
 
 
