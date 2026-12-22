@@ -84,7 +84,7 @@ PAGES = {
                 ('days', 'программа по дням'), ('cols', ['что можно поменять', 'почему'], dict(light=False))]),
     'heliski': dict(short='Хели-ски', path='public/heli-ski/index.html', url='/heli-ski/', section='/expeditions/', crumb=('Экспедиции', '/expeditions/'), updated_iso='2026-12-10',
         hero='heli-vertolet-oblaka', hero_alt='Вертолёт над заснеженной вершиной среди облаков',
-        cta_img='heli-sklon-fjord', related=['/what-is-heli-ski/'],
+        cta_img='heli-sklon-fjord',
         wa='«Хели-ски туры»', index=True, itinerary=['Британская Колумбия', 'Аляска', 'Исландия', 'Камчатка'],
         layout=[('plain', 'где кататься'), ('plain', 'как идут дни'),
                 ('photo_split', 'свой вертолёт', dict(img='heli-vertolet-sneg', alt='Вертолёт для хелиски на снежном склоне под вершиной')),
