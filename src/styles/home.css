@@ -202,7 +202,7 @@ html:not(.menu-open).nav-hid :is(.logo,.menu,.dock,.band-top){opacity:0;visibili
   padding:24px 0 40px;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--text-2)}
 .fline a{color:inherit;text-decoration:none;font-size:11.5px;letter-spacing:.22em;border-bottom:1px solid var(--line);padding-bottom:3px}
 .fline a:hover,.fline a:focus-visible{border-color:var(--char);color:var(--char);outline:none}
-.fline .fr{display:flex;gap:28px}  /* «Вход» в рабочий экран и EN (владелец, 19.12.2026) */
+.fline .fr{display:flex;flex-wrap:wrap;gap:14px 28px}  /* «Вход» в рабочий экран и EN (владелец, 19.12.2026) */
 
 .reveal{opacity:0;transform:translateY(20px);transition:opacity 1s ease,transform 1s ease}
 .reveal.in{opacity:1;transform:none}

@@ -27,7 +27,7 @@ SITE = 'https://7expeditions.com'
 WA = '17788553539'
 UPDATED = 'декабрь 2026'
 UPDATED_ISO = '2026-12-08'
-CSS_V = '13'
+CSS_V = '14'
 
 # Дизайн v4 «Репортаж» (9.12.2026): белый фон, чёрный текст, все фото чёрно-белые (фильтр в ru.css), шрифт Geologica.
 # Первый экран: заголовок и кнопка, под ними фото во всю ширину с подписью (подпись = alt), под фото вводный абзац.
@@ -58,6 +58,11 @@ PAGES = {
         related=['/white-sturgeon/', '/what-is-heli-ski/'], wa='страницы «Статьи»', index=True),
     'voprosy': dict(short='Частые вопросы', path='public/faq/index.html', url='/faq/', kind='faq', section=None, hero=None,
         wa='страницы «Частые вопросы»', index=True, updated_iso='2026-12-18'),
+    # Обязательные страницы (владелец, 22.12.2026); ссылки на них — в нижней строке подвала.
+    'privacy': dict(short='Конфиденциальность', path='public/privacy/index.html', url='/privacy/', kind='legal', section=None, hero=None,
+        wa='страницы «Конфиденциальность»', index=True, updated_iso='2026-12-22'),
+    'terms': dict(short='Условия использования', path='public/terms/index.html', url='/terms/', kind='legal', section=None, hero=None,
+        wa='страницы «Условия использования»', index=True, updated_iso='2026-12-22'),
     # handmade: страница-рассказ, рукописный HTML в public/sturgeon-day/ (владелец 17.12.2026); сборщик её не пишет, текст из content/ нужен только плиткам.
     'osetr-na-den': dict(handmade=True, short='Осётр на один день', path='public/sturgeon-day/index.html', url='/sturgeon-day/', section='/expeditions/', crumb=('Экспедиции', '/expeditions/'),
         hero='osetr-troe-gory', hero_alt='Трое в реке Фрейзер держат крупного белого осетра, за ними горы со снегом',
@@ -423,7 +428,7 @@ def footer(wa, cta_off=False, docs=None):
     return f'''<footer class="foot"><div class="wrap">
 <div class="fcols"><nav aria-label="Страницы сайта">{links}</nav>
 <nav aria-label="Связаться"><a href="{wa}" rel="nofollow">WhatsApp</a><a href="https://t.me/{TG}" rel="nofollow">Telegram</a><a class="mail" href="mailto:explore@7expeditions.com">explore@7expeditions.com</a></nav></div>
-<p class="small"><span>{FOOT_LINE}</span><span class="fr"><a href="https://office.7expeditions.com/" rel="nofollow">Вход</a><a href="/en/" hreflang="en" lang="en">EN</a></span></p>
+<p class="small"><span>{FOOT_LINE}</span><span class="fr"><a href="/privacy/">Конфиденциальность</a><a href="/terms/">Условия</a><a href="https://office.7expeditions.com/" rel="nofollow">Вход</a><a href="/en/" hreflang="en" lang="en">EN</a></span></p>
 </div></footer>
 {mbar}
 <script>
@@ -805,6 +810,35 @@ def faq_page(meta, doc, all_docs):
     return shell(meta, doc, wa, out)
 
 
+# ---------- конфиденциальность и условия ----------
+# Кнопка меняет тот же выбор ('ym-ok' в localStorage), что и плашка о cookies; его читает счётчик в tools/metrika.mjs.
+COOKIE_BTN = '''<p><button class="btn" type="button" id="ym-btn">Выключить статистику</button> <span id="ym-st" role="status"></span></p>
+<script>(function(){var b=document.getElementById('ym-btn'),s=document.getElementById('ym-st');
+function on(){return typeof window.ym==='function'}
+b.textContent=on()?'Выключить статистику / Turn off':'Включить статистику / Turn on';s.textContent=on()?'Сейчас включена / On':'Сейчас выключена / Off';
+b.addEventListener('click',function(){var o=on();try{localStorage.setItem('ym-ok',o?'0':'1');
+if(o){Object.keys(localStorage).forEach(function(k){if(k.indexOf('_ym')===0)localStorage.removeItem(k)});
+document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n.indexOf('_ym')===0)['','; domain=.7expeditions.com'].forEach(function(d){document.cookie=n+'=; path=/; max-age=0'+d})})}
+}catch(e){}location.reload()})})();</script>'''
+
+
+def legal_page(meta, doc, all_docs):
+    """Конфиденциальность и условия: заголовок и разделы текстом, без кнопки WhatsApp."""
+    wa = wa_link(meta['wa'])
+    secs = ''.join(generic(s) for s in doc['sections'] if s['title'])
+    secs = secs.replace('<p>COOKIE-BTN</p>', COOKIE_BTN)
+    head, en, tail = secs.rpartition('<section class="sec">')
+    secs = f'{head}<section class="sec" id="en" lang="en">{tail}'  # последний раздел — английский
+    out = f'''<section class="hero"><div class="wrap">
+{crumbs(meta)}
+<div class="hh"><h1>{inline(doc['h1'])}</h1>
+<div class="side"><p class="sub">{inline(doc['sub'])}</p></div></div>
+</div></section>
+{secs}
+<div class="wrap"><p class="updated" style="padding-bottom:48px">Обновлено: {UPDATED}</p></div>'''
+    return shell(meta, doc, wa, out, cta_off=True)
+
+
 # ---------- справка ----------
 def cite(html_):
     return re.sub(r'\s?((?:\[\d+\])+)', lambda m: '<sup>' + ' '.join(re.findall(r'\d+', m.group(1))) + '</sup>', html_)
@@ -935,7 +969,7 @@ def slug(s):
 
 PAGES_BY_URL = {m['url']: m for m in PAGES.values()}
 DOCS = {}
-KINDS = dict(hub=hub, faq=faq_page, stub=stub_page)
+KINDS = dict(hub=hub, faq=faq_page, stub=stub_page, legal=legal_page)
 
 
 REDIRECTS = {x: '/expeditions/' for x in ('public/avtorskie-tury/index.html', 'public/kanada/index.html',

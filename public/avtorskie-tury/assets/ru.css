@@ -231,7 +231,7 @@ strong,b{font-weight:500}
 .foot .fcols a.mail{text-transform:none;letter-spacing:.08em;font-size:13.5px}
 .foot a{color:var(--ink);text-decoration:none;padding-bottom:6px;border-bottom:1px solid transparent;transition:border-color .4s}.foot a:hover,.foot a:focus-visible{border-bottom-color:currentColor;outline:none}
 .foot .small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin:56px 0 0;padding-top:24px;border-top:1px solid var(--line);font:400 14px var(--sans);color:var(--grey)}
-.foot .small .fr{display:flex;gap:28px}  /* «Вход» в рабочий экран и EN (владелец, 19.12.2026) */
+.foot .small .fr{display:flex;flex-wrap:wrap;gap:14px 28px}  /* «Вход» в рабочий экран и EN (владелец, 19.12.2026) */
 .foot .small a{color:var(--grey);letter-spacing:.22em;font-size:11.5px;border-bottom-color:var(--line);padding-bottom:3px}
 @media (max-width:640px){.foot .fcols{flex-direction:column;gap:42px}.foot .fcols nav+nav{align-items:flex-start}}
 .mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:15;display:none;transition:transform .3s}
