@@ -1,33 +1,30 @@
-title: Конфиденциальность и cookies | Семь экспедиций
-description: Какие данные собирает сайт «Семь экспедиций», зачем нужны cookies Яндекс Метрики, как от них отказаться и куда писать о своих данных.
+title: Политика конфиденциальности | Семь экспедиций
+description: Политика конфиденциальности сайта 7expeditions.com.
 ---
-# Ваши данные
-SUB: Какие данные мы получаем, зачем они нам и как их удалить
+# Политика конфиденциальности
 
-## Кто отвечает
-За ваши данные отвечает Вадим Рубинов, «Семь экспедиций» (Seven Expeditions), Ванкувер, Британская Колумбия, Канада. По любым вопросам о них пишите: [explore@7expeditions.com](mailto:explore@7expeditions.com).
+## 1. Общие положения
+Настоящая политика описывает обработку персональных данных посетителей сайта 7expeditions.com и клиентов «Семь экспедиций» (Seven Expeditions), Ванкувер, Канада (далее - мы). Контакт по вопросам персональных данных: explore@7expeditions.com.
 
-## Что мы получаем
-- Когда вы нам пишете: ваше имя, телефон или почту и саму переписку. Она нужна, чтобы ответить вам и подготовить поездку. WhatsApp, Telegram и почтовые службы обрабатывают сообщения по своим правилам.
-- Когда вы едете с нами: данные участников, без которых поездку не организовать, например имена и паспортные данные. Их мы просим отдельно и передаём только тем, кому они нужны для этой поездки: гидам, лоджам, перевозчикам.
-- Когда вы смотрите сайт: статистику посещений, о ней ниже. Форм и регистрации для посетителей на сайте нет.
-Ваши данные мы не продаём.
+## 2. Данные и цели обработки
+При обращении к нам мы получаем имя, контактные данные и содержание переписки и используем их для ответа и организации поездок. Для организации поездки могут запрашиваться дополнительные данные участников, в том числе паспортные; они передаются поставщикам услуг в объёме, необходимом для поездки. Обработка ведётся на основании согласия, для подготовки и выполнения договорённостей с клиентом, а также в силу требований закона.
 
-## Cookies и статистика
-Посещения считает Яндекс Метрика. Она сохраняет в вашем браузере cookies на срок до года и показывает нам, какие страницы открывают, откуда на них пришли, с какого устройства и нажимали ли на WhatsApp, Telegram или почту. Имени и переписки в статистике нет. Полные IP-адреса не сохраняются, запись действий на экране выключена.
-Эти данные обрабатывает Яндекс, они могут храниться в России. Подробнее - в [политике Яндекса](https://yandex.com/legal/confidential).
-Посетителей из Евросоюза и Великобритании мы сначала спрашиваем и без согласия статистику не включаем; страну определяем по часовому поясу браузера. Из любой страны её можно выключить здесь:
+## 3. Cookies
+Для статистики посещений сайт использует сервис Яндекс Метрика (Яндекс), который сохраняет в браузере cookies на срок до одного года и получает сведения о просмотренных страницах, источнике перехода, устройстве и нажатиях на ссылки. Полные IP-адреса не сохраняются. Данные могут обрабатываться за пределами страны посетителя, в том числе в России. Там, где это требуется, cookies используются с согласия посетителя. Изменить выбор:
 COOKIE-BTN
-Сам ваш выбор мы храним только в вашем браузере.
 
-## Сколько храним
-Переписку и данные поездки храним, пока они нужны для работы с вами и пока этого требует закон. Потом удаляем.
+## 4. Хранение
+Переписка и материалы поездок хранятся в архиве для ведения дел и организации последующих поездок.
 
-## Ваши права
-Вы можете узнать, какие данные о вас у нас есть, исправить их, попросить удалить или отозвать согласие. Напишите на [explore@7expeditions.com](mailto:explore@7expeditions.com). Если ответ вас не устроит, можно обратиться к [комиссару по защите данных Британской Колумбии](https://www.oipc.bc.ca/), а в Европе - в надзорный орган своей страны.
+## 5. Права
+В случаях и порядке, предусмотренных применимым законом, вы можете запросить доступ к своим данным, их исправление, удаление или ограничение обработки, отозвать согласие, а также воспользоваться правом на обращение в надзорный орган. Запросы принимаются по адресу, указанному в пункте 1.
 
-## In English
-Vadim Rubinov, Seven Expeditions, Vancouver, British Columbia, Canada, is responsible for your data. Contact for all privacy questions: [explore@7expeditions.com](mailto:explore@7expeditions.com).
-If you write to us, we keep your name, contact details and messages in order to reply and prepare a trip. If you travel with us, we ask separately for the details the trip requires, such as names and passport data, and share them only with those who need them for that trip: guides, lodges, carriers. We do not sell your data and delete it when it is no longer needed for our work with you or required by law.
-Visits are counted by Yandex Metrica. It stores cookies in your browser for up to one year and shows us which pages are opened, where visitors came from, the type of device and clicks on WhatsApp, Telegram or email. Full IP addresses are not stored and screen recording is off. The data is processed by Yandex and may be stored in Russia, see [its privacy policy](https://yandex.com/legal/confidential). Visitors from the EU and the UK, identified by browser time zone, are asked first, and nothing is counted without consent. You can switch it on or off with the button above at any time.
-You may ask to see, correct or delete your data, or withdraw consent. You may also complain to the [Information and Privacy Commissioner for British Columbia](https://www.oipc.bc.ca/) or, in Europe, to your national data protection authority.
+## 6. Изменения
+Мы можем обновлять эту политику. Действует версия, размещённая на этой странице.
+
+## Privacy policy
+This policy covers visitors of 7expeditions.com and clients of Seven Expeditions, Vancouver, Canada. Contact for personal data matters: explore@7expeditions.com.
+When you contact us, we receive your name, contact details and correspondence and use them to reply and to organise trips. Further participant details, including passport data, may be requested for a trip and are passed to service providers to the extent the trip requires. Processing is based on consent, on preparing and performing arrangements with the client, and on legal requirements.
+The site uses Yandex Metrica (Yandex) for visit statistics. It stores cookies for up to one year and receives data on pages viewed, referral source, device and link clicks. Full IP addresses are not stored. Data may be processed outside your country, including in Russia. Where required, cookies are used with consent; the choice can be changed in section 3 above.
+Correspondence and trip records are kept in our archive for business records and for organising further trips.
+Where and as provided by applicable law, you may request access to, correction, deletion or restriction of your data, withdraw consent, or exercise the right to contact a supervisory authority. We may update this policy; the version on this page applies.

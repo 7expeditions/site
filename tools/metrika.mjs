@@ -26,6 +26,7 @@ function set(x){try{localStorage.setItem('ym-ok',x)}catch(e){}d.remove();if(x===
 b[0].onclick=function(){set('1')};b[1].onclick=function(){set('0')}})})();</script>\n`;
 };
 const pages = [...readFileSync(join(DIST, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].slice(SITE.length));
+if (!pages.includes('/privacy/')) pages.push('/privacy/');  // закрыта от поиска, но кнопке отказа нужен счётчик
 for (const p of pages) {
   const file = join(DIST, p, 'index.html');
   const html = readFileSync(file, 'utf8');

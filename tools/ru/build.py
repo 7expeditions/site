@@ -58,11 +58,11 @@ PAGES = {
         related=['/white-sturgeon/', '/what-is-heli-ski/'], wa='страницы «Статьи»', index=True),
     'voprosy': dict(short='Частые вопросы', path='public/faq/index.html', url='/faq/', kind='faq', section=None, hero=None,
         wa='страницы «Частые вопросы»', index=True, updated_iso='2026-12-18'),
-    # Обязательные страницы (владелец, 22.12.2026); ссылки на них — в нижней строке подвала.
-    'privacy': dict(short='Конфиденциальность', path='public/privacy/index.html', url='/privacy/', kind='legal', section=None, hero=None,
-        wa='страницы «Конфиденциальность»', index=True, updated_iso='2026-12-22'),
+    # Обязательные страницы (владелец, 22.12.2026); ссылки на них — в нижней строке подвала; от поиска закрыты.
+    'privacy': dict(short='Политика конфиденциальности', path='public/privacy/index.html', url='/privacy/', kind='legal', section=None, hero=None,
+        wa='страницы «Конфиденциальность»', index=False, updated_iso='2026-12-22'),
     'terms': dict(short='Условия использования', path='public/terms/index.html', url='/terms/', kind='legal', section=None, hero=None,
-        wa='страницы «Условия использования»', index=True, updated_iso='2026-12-22'),
+        wa='страницы «Условия использования»', index=False, updated_iso='2026-12-22'),
     # handmade: страница-рассказ, рукописный HTML в public/sturgeon-day/ (владелец 17.12.2026); сборщик её не пишет, текст из content/ нужен только плиткам.
     'osetr-na-den': dict(handmade=True, short='Осётр на один день', path='public/sturgeon-day/index.html', url='/sturgeon-day/', section='/expeditions/', crumb=('Экспедиции', '/expeditions/'),
         hero='osetr-troe-gory', hero_alt='Трое в реке Фрейзер держат крупного белого осетра, за ними горы со снегом',
@@ -812,7 +812,7 @@ def faq_page(meta, doc, all_docs):
 
 # ---------- конфиденциальность и условия ----------
 # Кнопка меняет тот же выбор ('ym-ok' в localStorage), что и плашка о cookies; его читает счётчик в tools/metrika.mjs.
-COOKIE_BTN = '''<p><button class="btn" type="button" id="ym-btn">Выключить статистику</button> <span id="ym-st" role="status"></span></p>
+COOKIE_BTN = '''<p><button type="button" id="ym-btn">Выключить статистику</button> <span id="ym-st" role="status"></span></p>
 <script>(function(){var b=document.getElementById('ym-btn'),s=document.getElementById('ym-st');
 function on(){return typeof window.ym==='function'}
 b.textContent=on()?'Выключить статистику / Turn off':'Включить статистику / Turn on';s.textContent=on()?'Сейчас включена / On':'Сейчас выключена / Off';
@@ -823,20 +823,17 @@ document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n
 
 
 def legal_page(meta, doc, all_docs):
-    """Конфиденциальность и условия: заголовок и разделы текстом, без кнопки WhatsApp."""
-    wa = wa_link(meta['wa'])
-    secs = ''.join(generic(s) for s in doc['sections'] if s['title'])
-    secs = secs.replace('<p>COOKIE-BTN</p>', COOKIE_BTN)
-    head, en, tail = secs.rpartition('<section class="sec">')
-    secs = f'{head}<section class="sec" id="en" lang="en">{tail}'  # последний раздел — английский
-    out = f'''<section class="hero"><div class="wrap">
-{crumbs(meta)}
-<div class="hh"><h1>{inline(doc['h1'])}</h1>
-<div class="side"><p class="sub">{inline(doc['sub'])}</p></div></div>
-</div></section>
-{secs}
-<div class="wrap"><p class="updated" style="padding-bottom:48px">Обновлено: {UPDATED}</p></div>'''
-    return shell(meta, doc, wa, out, cta_off=True)
+    """Политика и условия: сплошной мелкий текст без оформления (владелец, 22.12.2026: не выпячивать). Последний раздел — английский."""
+    secs = [s for s in doc['sections'] if s['title']]
+    out = ''
+    for s in secs:
+        body = ''.join(COOKIE_BTN if v == 'COOKIE-BTN' else f'<p>{inline(v)}</p>' for k, v in s['blocks'] if k == 'p')
+        out += f'<section{" id=en lang=en" if s is secs[-1] else ""}><h2>{esc(s["title"])}</h2>{body}</section>'
+    body = f'''<style>.legal{{max-width:680px;padding-top:140px;padding-bottom:60px;font:400 13px/1.6 var(--sans);color:var(--grey)}}
+.legal h1,.legal h2{{font:500 13px/1.6 var(--sans);letter-spacing:0;margin:18px 0 2px;color:inherit}}.legal p{{margin:0 0 6px;font-size:13px}}
+.legal button{{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}}.legal #en{{margin-top:36px}}</style>
+<div class="wrap"><div class="legal"><h1>{esc(doc['h1'])}</h1>{out}<p style="margin-top:18px">Обновлено: {UPDATED}</p></div></div>'''
+    return shell(meta, doc, wa_link(meta['wa']), body, cta_off=True)
 
 
 # ---------- справка ----------
