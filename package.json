@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node tools/sitemap.mjs",
+    "build": "astro build && node tools/sitemap.mjs && node tools/metrika.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
