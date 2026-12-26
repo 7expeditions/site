@@ -234,10 +234,15 @@ strong,b{font-weight:500}
 .foot .small .fr{display:flex;flex-wrap:wrap;gap:14px 28px}  /* «Вход» в рабочий экран и EN (владелец, 19.12.2026) */
 .foot .small a{color:var(--grey);letter-spacing:.22em;font-size:11.5px;border-bottom-color:var(--line);padding-bottom:3px}
 @media (max-width:640px){.foot .fcols{flex-direction:column;gap:42px}.foot .fcols nav+nav{align-items:flex-start}}
-.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:15;display:none;transition:transform .3s}
-.mbar .btn{width:100%;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.mbar.hide{transform:translateY(140%)}
-@media (max-width:820px){.mbar{display:block}.foot{padding-bottom:110px}}
+/* телефон: WhatsApp и Telegram словами на полосе внизу экрана, как .dock и .band-bottom на главной (home.css).
+   Не видна над первым кадром и там, где связь уже на экране: раздел «Как связаться» и подвал. */
+.mbar{display:none}
+@media (max-width:768px){
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:15;height:calc(58px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;
+    display:flex;align-items:center;justify-content:center;gap:3rem;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;white-space:nowrap;transition:opacity .4s,visibility .4s}
+  .mbar a{color:var(--ink);text-decoration:none;padding:12px 0}
+  .mbar.hide{opacity:0;visibility:hidden}
+}
 
 /* страница поездки: день по шагам */
 .steps{margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}

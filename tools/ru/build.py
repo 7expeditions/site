@@ -27,7 +27,7 @@ SITE = 'https://7expeditions.com'
 WA = '17788553539'
 UPDATED = 'декабрь 2026'
 UPDATED_ISO = '2026-12-08'
-CSS_V = '14'
+CSS_V = '15'
 
 # Дизайн v4 «Репортаж» (9.12.2026): белый фон, чёрный текст, все фото чёрно-белые (фильтр в ru.css), шрифт Geologica.
 # Первый экран: заголовок и кнопка, под ними фото во всю ширину с подписью (подпись = alt), под фото вводный абзац.
@@ -424,7 +424,7 @@ def header(meta, wa):
 def footer(wa, cta_off=False, docs=None):
     docs = docs or {}
     links = ''.join(f'<a href="{u}">{esc(n)}</a>' for n, u in SECTIONS + FOOT)
-    mbar = '' if cta_off else f'<div class="mbar hide" id="mbar">{wa_btn(wa)}</div>'
+    mbar = '' if cta_off else f'<nav class="mbar hide" id="mbar" aria-label="Связаться"><a href="{wa}" rel="nofollow">WhatsApp</a><a href="https://t.me/{TG}" rel="nofollow">Telegram</a></nav>'
     return f'''<footer class="foot"><div class="wrap">
 <div class="fcols"><nav aria-label="Страницы сайта">{links}</nav>
 <nav aria-label="Связаться"><a href="{wa}" rel="nofollow">WhatsApp</a><a href="https://t.me/{TG}" rel="nofollow">Telegram</a><a class="mail" href="mailto:explore@7expeditions.com">explore@7expeditions.com</a></nav></div>
@@ -432,8 +432,8 @@ def footer(wa, cta_off=False, docs=None):
 </div></footer>
 {mbar}
 <script>
-(function(){{var t=document.getElementById('top'),b=t.querySelector('.burger'),m=document.getElementById('mbar'),y0=window.scrollY,w=0;
-function s(){{var y=window.scrollY,d=y-y0,f=y>40;if(m)m.classList.toggle('hide',y<120);
+(function(){{var t=document.getElementById('top'),b=t.querySelector('.burger'),m=document.getElementById('mbar'),e=document.getElementById('svyaz')||document.querySelector('.foot'),y0=window.scrollY,w=0;
+function s(){{var y=window.scrollY,d=y-y0,f=y>40;if(m)m.classList.toggle('hide',y<innerHeight*.7||e.getBoundingClientRect().top<innerHeight);
 if(f!==t.classList.contains('solid')){{t.classList.toggle('solid',f);w=Date.now()+500;if(f&&d>0)t.classList.add('hid')}}
 if(!f){{t.classList.remove('hid');y0=y;return}}if(Date.now()<w){{y0=y;return}}if(Math.abs(d)<6||t.classList.contains('menu-open'))return;t.classList.toggle('hid',d>0);y0=y}}
 s();window.addEventListener('scroll',s,{{passive:true}});

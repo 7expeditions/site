@@ -49,7 +49,8 @@ const WA = 'https://wa.me/17788553539';
 
 <div class="band band-top fixed-ui" aria-hidden="true"></div>
 <a class="logo fixed-ui" href="/" aria-label="Семь экспедиций — на главную"><span class="w1">СЕМЬ&nbsp;</span><span class="w2">ЭКСПЕДИЦИЙ</span></a>
-<SiteMenu place="top" />
+<div class="band band-bottom fixed-ui" aria-hidden="true"></div>
+<SiteMenu place="top" low />
 
 <header class="xm-hero">
   <img src={src('gn-kaskawulsh')} srcset={set('gn-kaskawulsh')} sizes="100vw" alt="Ледник Кэскавулш в национальном парке Клуэйн с воздуха, Юкон" fetchpriority="high" decoding="async" />
@@ -90,6 +91,10 @@ const WA = 'https://wa.me/17788553539';
 <SiteMenu place="foot" />
 
 <script is:inline>
+// WhatsApp и Telegram внизу экрана (телефон), как на главной: прячутся, когда виден призыв с кнопкой или подвал.
+const low=[document.querySelector('.dock'),document.querySelector('.band-bottom')],own=document.querySelector('.xm-own');
+const hideLow=()=>low.forEach(el=>el.classList.toggle('off',own.getBoundingClientRect().top<innerHeight));
+addEventListener('scroll',hideLow,{passive:true});addEventListener('resize',hideLow);hideLow();
 // Лого и меню: прозрачные и светлые над первым кадром, ниже на светлой полосе, как на «О нас» (владелец, 19.12.2026).
 const ui=[...document.querySelectorAll('.fixed-ui')];
 const tone=()=>ui.forEach(el=>{const r=el.getBoundingClientRect(),y=r.top+r.height/2;
