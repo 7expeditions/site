@@ -72,7 +72,12 @@
       "founder": {
         "@id": "https://7expeditions.com/#vadim"
       },
-      "email": "explore@7expeditions.com"
+      "email": "explore@7expeditions.com",
+      "sameAs": [
+        "https://www.youtube.com/@sevenexpeditions",
+        "https://www.instagram.com/sevenexpeditions/",
+        "https://www.facebook.com/sevenexpeditions"
+      ]
     },
     {
       "@type": "Service",
