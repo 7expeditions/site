@@ -990,6 +990,9 @@ REDIRECTS['public/expeditions/defis-landing-2027/index.html'] = '/expeditions/'
 REDIRECTS.update({f'public/{x}/index.html': '/expeditions/' for x in (
     'fishing-2', 'expedition-1', 'expedition-2', 'expedition-3', 'dalnyaya-rybalka-2', 'ekspeditsiya-1', 'ekspeditsiya-2', 'ekspeditsiya-3')})
 REDIRECTS.update({f'public/{x}/index.html': '/' for x in ('partners', 'partneram')})
+# Варианты для сравнения удалены 30.12.2026: ведут на основные страницы (владелец 31.12.2026).
+REDIRECTS.update({f'public/{a}/index.html': f'/{b}/' for a, b in (
+    ('iceland-heli-ski-2', 'iceland-heli-ski'), ('iceland-heli-ski-3', 'iceland-heli-ski'), ('fraser-tofino-1', 'fraser-tofino'))})
 # Адреса до 13.12.2026 (транслит): отправляют на английские.
 REDIRECTS.update({f'public/{a}/index.html': f'/{b}/' for a, b in (
     ('osetr-na-den', 'sturgeon-day'), ('freyzer-tofino', 'fraser-tofino'), ('belyy-osetr', 'white-sturgeon'),
