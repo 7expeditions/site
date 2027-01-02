@@ -224,6 +224,7 @@ this.replaceWith(f)});
 .ld .page p+h2{margin-top:60px}
 .ld .page p{font-size:18px;line-height:1.75;color:var(--text);text-wrap:pretty}
 .ld .page p+p{margin-top:18px}
+.ld .page:not(.contact) p{text-align:justify;hyphens:auto;hyphenate-limit-chars:6 3 3}  /* по ширине (владелец, 2.01.2027); переносы — чтобы не было дыр между словами */
 .ld .page .lead{font-size:26px;font-weight:300;line-height:1.5;letter-spacing:-.005em;color:var(--ink)}
 .ld .page .lead+p{margin-top:36px}
 .ld .film{position:relative;aspect-ratio:16/9;max-height:calc(100svh - var(--edge));width:100%;background:#100E0B;color:var(--ivory)}
@@ -256,5 +257,7 @@ this.replaceWith(f)});
   .ld .page{padding:56px 14px}
   .ld .page h2{font-size:24px;margin-bottom:16px}.ld .page p{font-size:17px;line-height:1.7}.ld .page .lead{font-size:21px}
   .ld .film svg{width:64px;height:64px}
+  .ld .page:not(.contact) p{text-wrap:wrap;hyphenate-limit-chars:5 2 2}
 }
+@media(max-width:359px){.ld .page:not(.contact) p{text-align:left}}  /* в такой узкой колонке по ширине остаются дыры */
 </style>
